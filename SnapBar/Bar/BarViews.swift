@@ -299,6 +299,9 @@ struct ResultCard: View {
                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(header.tint.gradient))
                 Text(header.title)
                     .font(.system(size: 13, weight: .semibold))
+                if model.isStreaming {
+                    ProgressView().controlSize(.mini)
+                }
                 Spacer()
                 CloseButton(action: model.close)
             }
@@ -331,6 +334,8 @@ struct ResultCard: View {
                     }
                 }
             }
+            .disabled(model.isStreaming)
+            .opacity(model.isStreaming ? 0.45 : 1)
         }
         .padding(12)
         .frame(width: 400)

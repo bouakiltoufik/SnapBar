@@ -6,6 +6,7 @@ struct AISettings: View {
     @AppStorage(Prefs.provider) private var provider = AIProvider.local.rawValue
     @AppStorage(Prefs.localBaseURL) private var localBaseURL = Prefs.defaultLocalBaseURL
     @AppStorage(Prefs.localModel) private var localModel = Prefs.defaultLocalModel
+    @AppStorage(Prefs.warmUpModel) private var warmUpModel = true
     @AppStorage(Prefs.claudeModel) private var claudeModel = Prefs.defaultClaudeModel
 
     @State private var testState: TestState = .idle
@@ -34,6 +35,11 @@ struct AISettings: View {
                     TextField("Adresse", text: $localBaseURL, prompt: Text(Prefs.defaultLocalBaseURL))
                     TextField("Modèle", text: $localModel, prompt: Text(Prefs.defaultLocalModel))
                     APIKeyField(provider: .local, placeholder: "Facultative")
+                    Toggle(isOn: $warmUpModel) {
+                        Text("Réveiller le modèle à l'avance")
+                        Text("Dès qu'une sélection apparaît ou que « Écrire » s'ouvre, SnapBar demande au serveur "
+                            + "de recharger le modèle s'il dort : la réponse arrive sans les 5 à 10 s de réveil.")
+                    }
                 }
             } else {
                 Section("Claude") {

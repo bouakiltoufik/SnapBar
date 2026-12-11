@@ -62,6 +62,8 @@ final class ComposeController {
     /// Le haut de la fenêtre reste fixe : elle grandit vers le bas.
     private var topEdge: CGFloat = 0
     private var resignObserver: NSObjectProtocol?
+    /// App où renvoyer le texte (celle qui était au premier plan à l'ouverture).
+    private var target: NSRunningApplication?
 
     private let width: CGFloat = 640
 
@@ -89,17 +91,38 @@ final class ComposeController {
     }
 
     func open() async {
-        let frontApp = NSWorkspace.shared.frontmostApplication
-        let isSelf = frontApp?.processIdentifier == ProcessInfo.processInfo.processIdentifier
+        LocalClient.warmUp()
+        let frontApp = Self.frontApp()
+        let bundleID = frontApp?.bundleIdentifier ?? ""
         var selection: String?
-        if UserDefaults.standard.bool(forKey: Prefs.composeUseSelection), Accessibility.isTrusted, !isSelf {
+        if UserDefaults.standard.bool(forKey: Prefs.composeUseSelection), Accessibility.isTrusted, frontApp != nil {
             selection = SelectionReader.readViaAccessibility()?.text
-            if selection == nil, Prefs.useCopyFallback, frontApp?.bundleIdentifier != "com.apple.finder" {
+            // Pas de ⌘C simulé dans le Finder ni dans un bureau à distance (⌘ n'y est pas Ctrl).
+            if selection == nil, Prefs.useCopyFallback, bundleID != "com.apple.finder",
+               !Prefs.remoteApps.contains(bundleID)
+            {
                 selection = await SelectionReader.readViaCopy()
             }
         }
-        model.prepare(selection: selection, appName: isSelf ? nil : frontApp?.localizedName)
+        target = frontApp
+        model.prepare(selection: selection, appName: frontApp?.localizedName)
         show()
+    }
+
+    /// Ouvre la fenêtre avec le texte lu sur l'écran (« Capturer le texte »).
+    func open(captured text: String, from app: NSRunningApplication?) {
+        target = app
+        let notice = text.isEmpty
+            ? "Aucun texte trouvé dans la zone. Réessaie avec une zone plus grande ou plus nette."
+            : "Texte lu sur l'écran : vérifie-le, puis corrige-le ou transforme-le."
+        model.prepare(selection: text, appName: app?.localizedName, notice: notice)
+        show()
+    }
+
+    /// App au premier plan, sauf SnapBar elle-même.
+    static func frontApp() -> NSRunningApplication? {
+        let app = NSWorkspace.shared.frontmostApplication
+        return app?.processIdentifier == ProcessInfo.processInfo.processIdentifier ? nil : app
     }
 
     /// Affiche la fenêtre en haut de l'écran où se trouve la souris, comme Spotlight.
@@ -134,11 +157,25 @@ final class ComposeController {
     }
 
     /// Ferme la fenêtre puis colle le texte dans l'app d'origine (qui a retrouvé le clavier).
+    /// Ferme la fenêtre, revient à l'app d'origine et y envoie le texte :
+    /// collage classique, ⌃V dans un bureau à distance, ou frappe touche par touche si choisi.
     private func insert(_ text: String) {
         hide()
+        let target = target
         Task {
+            if let target, !target.isActive {
+                target.activate()
+                try? await Task.sleep(for: .milliseconds(250))
+            }
             try? await Task.sleep(for: .milliseconds(120))
-            TextInjector.replaceSelection(with: text)
+            let isRemote = Prefs.remoteApps.contains(target?.bundleIdentifier ?? "")
+            if isRemote, Prefs.typeInRemoteApps {
+                await KeyTyper.type(text)
+            } else if isRemote {
+                TextInjector.pasteInRemoteApp(text)
+            } else {
+                TextInjector.replaceSelection(with: text)
+            }
         }
     }
 

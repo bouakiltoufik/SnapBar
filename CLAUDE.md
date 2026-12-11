@@ -7,13 +7,15 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - `xcodebuild -scheme SnapBar -configuration Debug -derivedDataPath build build | xcbeautify`
 - Lancer : `open build/Build/Products/Debug/SnapBar.app`
 - Installateur : `./scripts/make-dmg.sh` → `dist/SnapBar-<version>.dmg` (Release universelle, signature ad hoc ; version dans `project.yml`).
-- Signature ad hoc : après chaque recompilation, macOS peut redemander la permission Accessibilité.
+- Signature : `Config/Signing.xcconfig` (ad hoc par défaut) ; sur ce Mac, `Config/Local.xcconfig` (non versionné) utilise le certificat local « SnapBar Dev » du trousseau, pour que macOS garde les permissions (Accessibilité, Enregistrement de l'écran) entre les compilations. Sans ce fichier, chaque recompilation fait perdre les permissions.
 
 ## Architecture
 - `Selection/` : détection de la sélection (souris globale) et lecture du texte (API d'accessibilité, puis ⌘C en secours).
 - `Bar/` : `PanelController` (NSPanel non activant, ne vole pas le focus), `BarModel` (état + actions), `BarViews` (design).
 - `AI/` : `AIClient` → `LocalClient` (serveur local compatible OpenAI, par défaut Splash sur http://127.0.0.1:8080/v1, modèle qwen4-35b) ou `ClaudeClient` (API Anthropic en HTTP).
 - `Compose/` : fenêtre « Écrire » (⌃⌘E) : `ComposeController` (NSPanel non activant qui prend le clavier, colle dans l'app d'origine), `ComposeModel` (modes Écrire / Demander, actions IA, historique), `ComposeViews`, `TextDiff` (différences mot à mot).
+- `Capture/` : « Capturer le texte » (⌃⌘T) : sélection de zone (`screencapture -i`), lecture du texte (Vision, hors ligne), ouverture dans « Écrire ». Permission « Enregistrement de l'écran ». Test : `--args -SnapBarOCR image.png` → `image.png.txt`.
+- `System/KeyTyper` : frappe touche par touche (bureaux à distance, `Prefs.remoteApps`) ; dans ces apps le collage se fait avec ⌃V.
 - `Actions/` : `ActionStore` (actions de la barre : ordre + activation ; actions IA intégrées et perso, épinglage), stocké en JSON dans UserDefaults.
 - `Settings/` : onglets Général, Actions (ordre, épinglage, éditeur d'action IA), IA, À propos.
 - `System/` : réglages (UserDefaults), raccourci global (Carbon), trousseau (clés API), simulation clavier et sauvegarde du presse-papiers.

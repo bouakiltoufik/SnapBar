@@ -32,6 +32,8 @@ final class AppState {
     static let shared = AppState()
 
     var accessibilityGranted = Accessibility.isTrusted
+    var screenCaptureGranted = ScreenTextCapture.hasPermission
+    @ObservationIgnored var isCapturing = false
     let panel = PanelController()
     let compose = ComposeController()
     @ObservationIgnored private lazy var monitor = SelectionMonitor(panel: panel)
@@ -39,12 +41,16 @@ final class AppState {
     func start() {
         if !Accessibility.isTrusted { Accessibility.prompt() }
         HotkeyManager.shared.onCompose = { [weak self] in self?.toggleCompose() }
+        HotkeyManager.shared.onCapture = { [weak self] in self?.captureText() }
         monitor.start()
+        if runOCRDebugIfRequested() { return }
         showDemoIfRequested()
         // Met à jour l'état de la permission (l'utilisateur peut l'accorder à tout moment).
         Task {
             while true {
                 try? await Task.sleep(for: .seconds(2))
+                let screen = ScreenTextCapture.hasPermission
+                if screen != screenCaptureGranted { screenCaptureGranted = screen }
                 let trusted = Accessibility.isTrusted
                 if trusted != accessibilityGranted {
                     accessibilityGranted = trusted
@@ -119,6 +125,22 @@ extension AppState {
         ))
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-ask.png"))
+
+        compose.hide()
+        compose.open(
+            captured: "Merci de valider le devis avant vendredi, le client attend notre retour pour lancer la commande.",
+            from: nil
+        )
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-capture.png"))
+
+        // Texte capturé très long : le champ doit défiler sans déborder sur le reste.
+        compose.hide()
+        compose.open(captured: Array(repeating: "Une longue ligne de texte capturée sur l'écran pour vérifier "
+                + "que le champ défile au lieu de déborder sur l'en-tête et les actions.", count: 14)
+            .joined(separator: "\n"), from: nil)
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-long.png"))
         compose.hide()
     }
 
@@ -187,7 +209,11 @@ struct MenuBarContent: View {
     @AppStorage(Prefs.composeModifiers) private var composeModifiers = Prefs.defaultHotkeyModifiers
     @AppStorage(Prefs.composeDisplay) private var composeDisplay = "E"
 
+    @AppStorage(Prefs.captureModifiers) private var captureModifiers = Prefs.defaultHotkeyModifiers
+    @AppStorage(Prefs.captureDisplay) private var captureDisplay = "T"
+
     private var composeShortcut: String { HotkeyManager.label(modifiers: composeModifiers, key: composeDisplay) }
+    private var captureShortcut: String { HotkeyManager.label(modifiers: captureModifiers, key: captureDisplay) }
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
@@ -197,6 +223,7 @@ struct MenuBarContent: View {
         Divider()
 
         Button("Écrire… (\(composeShortcut))") { state.toggleCompose() }
+        Button("Capturer le texte… (\(captureShortcut))") { state.captureText() }
 
         Divider()
 

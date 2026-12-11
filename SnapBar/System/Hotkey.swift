@@ -9,6 +9,8 @@ final class HotkeyManager {
     var onPress: (() -> Void)?
     /// Raccourci de la fenêtre « Écrire ».
     var onCompose: (() -> Void)?
+    /// Raccourci « Capturer le texte ».
+    var onCapture: (() -> Void)?
     private var refs: [UInt32: EventHotKeyRef] = [:]
     private var handlerInstalled = false
 
@@ -23,6 +25,7 @@ final class HotkeyManager {
     private static let slots = [
         Slot(id: 1, enabled: Prefs.hotkeyEnabled, keyCode: Prefs.hotkeyKeyCode, modifiers: Prefs.hotkeyModifiers),
         Slot(id: 2, enabled: Prefs.composeEnabled, keyCode: Prefs.composeKeyCode, modifiers: Prefs.composeModifiers),
+        Slot(id: 3, enabled: Prefs.captureEnabled, keyCode: Prefs.captureKeyCode, modifiers: Prefs.captureModifiers),
     ]
 
     /// (Ré)enregistre les raccourcis d'après les réglages.
@@ -46,6 +49,7 @@ final class HotkeyManager {
         switch id {
         case 1: onPress?()
         case 2: onCompose?()
+        case 3: onCapture?()
         default: break
         }
     }

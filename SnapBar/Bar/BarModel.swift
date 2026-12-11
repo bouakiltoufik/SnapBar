@@ -118,6 +118,9 @@ final class BarModel {
         task = nil
     }
 
+    /// Vrai pendant que la réponse de l'IA arrive (boutons de la carte en attente).
+    var isStreaming = false
+
     func setMode(_ newMode: Mode) {
         withAnimation(.snappy(duration: 0.2)) { mode = newMode }
     }
@@ -207,7 +210,10 @@ final class BarModel {
             default: return false
             }
         case let .result(_, text, canReplace):
-            if isReturn, canReplace {
+            if isStreaming {
+                guard code == kVK_Escape else { return true }
+                close()
+            } else if isReturn, canReplace {
                 replaceSelection(with: text)
             } else if isReturn {
                 copyResult(text)
@@ -367,10 +373,21 @@ final class BarModel {
         let text = selection.text
         let editable = selection.isEditable
         let mayReplace = item.replaces && selection.mayBeEditable
+        // Remplacement direct dans le champ : on attend le texte complet. Sinon, la carte se remplit en direct.
+        let showsCard = !(item.replaces && editable && !forceCard)
+        var onPartial: AIClient.Partial?
+        if showsCard {
+            onPartial = { [weak self] partial in
+                guard let self else { return }
+                showPartial(partial, header: header, canReplace: mayReplace)
+            }
+        }
         task?.cancel()
         task = Task {
+            defer { isStreaming = false }
             do {
-                let output = try await AIClient.run(instruction: item.instruction, text: text)
+                let output = try await AIClient.run(instruction: item.instruction, text: text, onPartial: onPartial)
+                isStreaming = false
                 guard !Task.isCancelled else { return }
                 if item.replaces, editable, !forceCard {
                     replaceSelection(with: output)
@@ -385,6 +402,17 @@ final class BarModel {
     }
 
     // MARK: - Résultats
+
+    /// Affiche la réponse en cours d'arrivée (la première fois avec l'animation habituelle).
+    private func showPartial(_ partial: String, header: BarHeader, canReplace: Bool) {
+        guard task?.isCancelled == false else { return }
+        if isStreaming {
+            if case .result = mode { mode = .result(header, text: partial, canReplace: canReplace) }
+        } else if case .loading = mode {
+            isStreaming = true
+            setMode(.result(header, text: partial, canReplace: canReplace))
+        }
+    }
 
     func replaceSelection(with text: String) {
         hideNow()

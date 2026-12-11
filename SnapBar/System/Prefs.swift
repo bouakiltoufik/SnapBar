@@ -78,6 +78,7 @@ enum Prefs {
     static let provider = "provider"
     static let localBaseURL = "localBaseURL"
     static let localModel = "localModel"
+    static let warmUpModel = "warmUpModel"
     static let claudeModel = "claudeModel"
     static let searchEngine = "searchEngine"
     static let customSearchURL = "customSearchURL"
@@ -94,6 +95,11 @@ enum Prefs {
     static let composeMode = "composeMode"
     static let composeUseSelection = "composeUseSelection"
     static let composeHistory = "composeHistory"
+    static let captureEnabled = "captureEnabled"
+    static let captureKeyCode = "captureKeyCode"
+    static let captureModifiers = "captureModifiers"
+    static let captureDisplay = "captureDisplay"
+    static let remoteInsert = "remoteInsert"
     static let barSize = "barSize"
     static let menuBarIcon = "menuBarIcon"
     static let theme = "theme"
@@ -107,6 +113,16 @@ enum Prefs {
     static let defaultHotkeyModifiers = Int(NSEvent.ModifierFlags([.control, .command]).rawValue)
     /// ⌃⌘E par défaut pour la fenêtre « Écrire ».
     static let defaultComposeKeyCode = 14
+    /// ⌃⌘T par défaut pour « Capturer le texte ».
+    static let defaultCaptureKeyCode = 17
+
+    /// Bureaux à distance (Windows App…) : on y colle avec ⌃V, ou on tape le texte.
+    static let remoteApps: Set<String> = [
+        "com.microsoft.rdc.macos", "com.microsoft.rdc.mac", "com.microsoft.rdc.osx.beta",
+        "com.citrix.receiver.icaviewer.mac", "com.vmware.horizon", "com.p5sys.jump.mac.viewer",
+        "com.parallels.client",
+    ]
+    static var typeInRemoteApps: Bool { string(remoteInsert, default: "paste") == "type" }
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -124,11 +140,17 @@ enum Prefs {
             hotkeyDisplay: "P",
             longPressPaste: true,
             composeEnabled: true,
+            warmUpModel: true,
             composeKeyCode: defaultComposeKeyCode,
             composeModifiers: defaultHotkeyModifiers,
             composeDisplay: "E",
             composeMode: "write",
             composeUseSelection: true,
+            captureEnabled: true,
+            captureKeyCode: defaultCaptureKeyCode,
+            captureModifiers: defaultHotkeyModifiers,
+            captureDisplay: "T",
+            remoteInsert: "paste",
             barSize: "medium",
             theme: "dark",
             position: "above",

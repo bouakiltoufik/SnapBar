@@ -14,6 +14,19 @@ enum TextInjector {
     static func copy() { press(.c) }
     static func cut() { press(.x) }
     static func paste() { press(.v) }
+
+    /// Bureaux à distance : colle avec ⌃V (côté Windows, ⌘ n'est pas toujours traduit en Ctrl).
+    /// Le presse-papiers n'est pas restauré : Windows lit son contenu avec un léger retard.
+    static func pasteInRemoteApp(_ text: String) {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(text, forType: .string)
+        Task {
+            try? await Task.sleep(for: .milliseconds(250))
+            press(.v, flags: .maskControl)
+        }
+    }
+
     /// Efface la sélection (touche ⌫).
     static func deleteBackward() { press(.delete, flags: []) }
 

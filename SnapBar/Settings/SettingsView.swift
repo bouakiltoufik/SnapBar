@@ -101,6 +101,8 @@ struct GeneralSettings: View {
                     + "ou lui demander de rédiger. « Insérer » colle le résultat dans l'app où tu étais.")
             }
 
+            CaptureSettingsSection()
+
             Section("Apparence") {
                 Picker("Taille", selection: $barSize) {
                     Text("Petite").tag("small")

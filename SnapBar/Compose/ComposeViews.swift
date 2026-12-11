@@ -112,6 +112,14 @@ private struct ComposeEditing: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            if let notice = model.notice, model.mode == .write {
+                Label(notice, systemImage: "text.viewfinder")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(Color.teal.opacity(0.16)))
+            }
             if model.mode == .write {
                 GrowingEditor(text: $model.text, placeholder: "Écris ou colle ton texte…", focusToken: model.focusToken)
             } else {
@@ -124,6 +132,22 @@ private struct ComposeEditing: View {
 
             if case let .loading(title) = model.phase {
                 LoadingRow(title: title, provider: model.providerName)
+                if !model.partial.isEmpty {
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            Text(model.partial)
+                                .font(.system(size: 15))
+                                .lineSpacing(4)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .padding(12)
+                                .id("partial")
+                        }
+                        .frame(maxHeight: 300)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(.primary.opacity(0.05)))
+                        .onChange(of: model.partial) { proxy.scrollTo("partial", anchor: .bottom) }
+                    }
+                }
             } else if model.mode == .write {
                 FlowLayout(spacing: 7) {
                     ForEach(Array(model.actions.enumerated()), id: \.element.id) { index, item in
@@ -163,31 +187,33 @@ struct GrowingEditor: View {
     @FocusState private var focused: Bool
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            // Texte invisible qui donne la hauteur voulue.
-            Text(text.isEmpty ? " " : text + " ")
-                .font(.system(size: 15))
-                .lineSpacing(3)
-                .padding(.horizontal, 5)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .hidden()
-            if text.isEmpty {
-                Text(placeholder)
-                    .font(.system(size: 15))
-                    .foregroundStyle(.tertiary)
-                    .padding(.horizontal, 5)
-                    .allowsHitTesting(false)
+        // Texte invisible qui donne la hauteur voulue, limitée à 300 pt : au-delà, le champ défile.
+        Text(text.isEmpty ? " " : text + " ")
+            .font(.system(size: 15))
+            .lineSpacing(3)
+            .padding(.horizontal, 5)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .hidden()
+            .frame(minHeight: 72, maxHeight: 300, alignment: .top)
+            .overlay(alignment: .topLeading) {
+                ZStack(alignment: .topLeading) {
+                    if text.isEmpty {
+                        Text(placeholder)
+                            .font(.system(size: 15))
+                            .foregroundStyle(.tertiary)
+                            .padding(.horizontal, 5)
+                            .allowsHitTesting(false)
+                    }
+                    TextEditor(text: $text)
+                        .font(.system(size: 15))
+                        .lineSpacing(3)
+                        .scrollContentBackground(.hidden)
+                        .focused($focused)
+                }
             }
-            TextEditor(text: $text)
-                .font(.system(size: 15))
-                .lineSpacing(3)
-                .scrollContentBackground(.hidden)
-                .scrollIndicators(.never)
-                .focused($focused)
-        }
-        .frame(minHeight: 72, maxHeight: 300)
-        .onChange(of: focusToken, initial: true) { focused = true }
+            .clipped()
+            .onChange(of: focusToken, initial: true) { focused = true }
     }
 }
 
@@ -274,8 +300,8 @@ private struct ComposeResultView: View {
                 Spacer()
                 if result.diff != nil {
                     Picker("", selection: $model.showDiff) {
-                        Text("Différences").tag(true)
                         Text("Texte final").tag(false)
+                        Text("Différences").tag(true)
                     }
                     .pickerStyle(.segmented)
                     .labelsHidden()
@@ -367,7 +393,8 @@ private struct ComposeFooter: View {
         switch model.phase {
         case .editing:
             model.mode == .write
-                ? ["⌘↩ corriger", "⌘1–9 action", "↑ textes récents", "⇥ Demander", "esc fermer"]
+                ? ["⌘↩ corriger", "⌘1–9 action", "⌥↩ insérer tel quel", "⇧↩ copier", "↑ récents", "⇥ Demander",
+                   "esc"]
                 : ["↩ envoyer", "⇧↩ nouvelle ligne", "⇥ Écrire", "esc fermer"]
         case .loading:
             ["esc annuler"]
@@ -380,7 +407,7 @@ private struct ComposeFooter: View {
     }
 
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             ForEach(hints, id: \.self) { Text($0) }
             Spacer()
         }

@@ -94,6 +94,7 @@ final class PanelController {
             hideNow()
             return false
         }
+        if model.hasSelection { LocalClient.warmUp() }
         self.anchor = anchor
         applyAppearance()
 

@@ -38,9 +38,13 @@ final class ComposeModel {
     var text = ""
     var prompt = ""
     private(set) var phase: Phase = .editing
-    var showDiff = true
+    var showDiff = false
     var copied = false
     private(set) var targetAppName: String?
+    /// Petit message au-dessus du champ (ex. texte lu sur l'écran, à vérifier).
+    private(set) var notice: String?
+    /// Réponse en cours d'arrivée (affichée sous l'indicateur de chargement).
+    private(set) var partial = ""
     /// Change à chaque ouverture : la vue redonne le focus au champ de saisie.
     private(set) var focusToken = 0
 
@@ -89,8 +93,9 @@ final class ComposeModel {
     // MARK: - Ouverture / fermeture
 
     /// Prépare la fenêtre : reprend la sélection, ou le brouillon s'il est récent.
-    func prepare(selection: String?, appName: String?) {
+    func prepare(selection: String?, appName: String?, notice: String? = nil) {
         targetAppName = appName
+        self.notice = notice
         copied = false
         task?.cancel()
         historyIndex = nil
@@ -103,6 +108,9 @@ final class ComposeModel {
         if case .loading = phase { phase = .editing }
         if let selection, !selection.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             text = selection
+            mode = .write
+            phase = .editing
+        } else if notice != nil {
             mode = .write
             phase = .editing
         }
@@ -147,7 +155,7 @@ final class ComposeModel {
         task?.cancel()
         task = Task {
             do {
-                let output = try await AIClient.ask(request)
+                let output = try await AIClient.ask(request) { self.partial = $0 }
                 guard !Task.isCancelled else { return }
                 show(ComposeResult(title: "Réponse", icon: "sparkles", tint: .purple,
                                    output: output, diff: nil, source: .ask(request)))
@@ -196,14 +204,28 @@ final class ComposeModel {
         insert(result.output)
     }
 
+    /// ⇧↩ : copie le texte saisi (sans IA) et ferme.
+    func copyText() {
+        let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !input.isEmpty else { return NSSound.beep() }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setString(input, forType: .string)
+        close()
+    }
+
+    /// ⌥↩ : insère le texte saisi tel quel (sans IA) dans l'app d'origine.
+    func insertText() {
+        let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !input.isEmpty else { return NSSound.beep() }
+        insert(input)
+    }
+
     /// Debug / démo : affiche directement un résultat.
     func show(_ result: ComposeResult) {
         copied = false
-        if let diff = result.diff {
-            showDiff = TextDiff.similarity(diff) > 0.55 && TextDiff.changeCount(diff) > 0
-        } else {
-            showDiff = false
-        }
+        // Texte final par défaut ; les différences restent à un clic (à droite).
+        showDiff = false
         setPhase(.result(result))
     }
 
@@ -213,7 +235,7 @@ final class ComposeModel {
         task?.cancel()
         task = Task {
             do {
-                let output = try await AIClient.run(instruction: item.instruction, text: input)
+                let output = try await AIClient.run(instruction: item.instruction, text: input) { self.partial = $0 }
                 guard !Task.isCancelled else { return }
                 show(ComposeResult(
                     title: item.title, icon: item.icon, tint: item.color, output: output,
@@ -227,6 +249,7 @@ final class ComposeModel {
     }
 
     private func setPhase(_ newPhase: Phase) {
+        partial = ""
         withAnimation(.snappy(duration: 0.2)) { phase = newPhase }
     }
 
@@ -319,6 +342,14 @@ final class ComposeModel {
         }
         switch mode {
         case .write:
+            if isReturn, flags == .shift {
+                copyText()
+                return true
+            }
+            if isReturn, flags == .option {
+                insertText()
+                return true
+            }
             if command, isReturn, let first = actions.first {
                 run(first)
                 return true

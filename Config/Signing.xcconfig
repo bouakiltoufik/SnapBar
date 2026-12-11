@@ -1,0 +1,6 @@
+// Signature : ad hoc par défaut (« - »).
+// Sur le Mac de développement, Config/Local.xcconfig (non versionné) choisit le certificat local
+// « SnapBar Dev » : l'identité de l'app reste la même d'une compilation à l'autre, donc macOS garde
+// les permissions (Accessibilité, Enregistrement de l'écran).
+CODE_SIGN_IDENTITY = -
+#include? "Local.xcconfig"

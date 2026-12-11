@@ -71,8 +71,11 @@ struct GeneralSettings: View {
             } header: {
                 Text("Clavier")
             } footer: {
-                Text("Le raccourci affiche la barre pour ta sélection. Ensuite : ← → pour choisir, ↩ pour valider, "
-                    + "esc pour fermer. Maintiens ⌘ pendant une sélection à la souris pour ne pas afficher la barre.")
+                Text(String(localized: """
+                Le raccourci affiche la barre pour ta sélection. Ensuite : ← → pour choisir, ↩ pour \
+                valider, esc pour fermer. Maintiens ⌘ pendant une sélection à la souris pour ne pas \
+                afficher la barre.
+                """))
             }
 
             Section {
@@ -98,8 +101,10 @@ struct GeneralSettings: View {
                 }
                 Toggle(isOn: $resultHistoryEnabled) {
                     Text("Garder l'historique des résultats")
-                    Text("Corrections, traductions, réponses proposées… à retrouver avec ⌘Y ou l'horloge. "
-                        + "Gardé uniquement sur ce Mac (\(ResultHistory.limit) derniers).")
+                    Text(String(localized: """
+                    Corrections, traductions, réponses proposées… à retrouver avec ⌘Y ou l'horloge. Gardé \
+                    uniquement sur ce Mac (\(ResultHistory.limit) derniers).
+                    """))
                 }
                 LabeledContent("Historique : \(ResultHistory.shared.entries.count) résultat(s)") {
                     Button("Effacer l'historique…", role: .destructive) { confirmClearHistory = true }
@@ -113,8 +118,10 @@ struct GeneralSettings: View {
             } header: {
                 Text("Fenêtre « Écrire »")
             } footer: {
-                Text("Une fenêtre pour écrire librement, corriger ou transformer un texte avec l'IA, "
-                    + "ou lui demander de rédiger. « Insérer » colle le résultat dans l'app où tu étais.")
+                Text(String(localized: """
+                Une fenêtre pour écrire librement, corriger ou transformer un texte avec l'IA, ou lui \
+                demander de rédiger. « Insérer » colle le résultat dans l'app où tu étais.
+                """))
             }
 
             CaptureSettingsSection()
@@ -251,9 +258,12 @@ struct ShortcutRecorder: View {
         Button {
             recording ? stop() : start()
         } label: {
-            Text(recording ? "Tape ta combinaison…" : HotkeyManager.label(modifiers: modifiers, key: display))
-                .font(.system(.body, design: .rounded).weight(.semibold))
-                .frame(minWidth: 140)
+            Text(recording ? String(localized: "Tape ta combinaison…") : HotkeyManager.label(
+                modifiers: modifiers,
+                key: display
+            ))
+            .font(.system(.body, design: .rounded).weight(.semibold))
+            .frame(minWidth: 140)
         }
         .help("Clique puis tape la combinaison (avec ⌘, ⌥ ou ⌃). Esc pour annuler.")
         .onDisappear { stop() }

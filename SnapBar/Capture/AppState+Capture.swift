@@ -28,14 +28,14 @@ extension AppState {
 
     private func askScreenCapturePermission() {
         let alert = NSAlert()
-        alert.messageText = "Autoriser l'enregistrement de l'écran"
-        alert.informativeText = """
+        alert.messageText = String(localized: "Autoriser l'enregistrement de l'écran")
+        alert.informativeText = String(localized: """
         Pour lire le texte d'une zone de l'écran, SnapBar a besoin de la permission « Enregistrement de \
         l'écran ». Active SnapBar dans la liste des Réglages Système. macOS demandera ensuite de quitter \
         et rouvrir SnapBar.
-        """
-        alert.addButton(withTitle: "Ouvrir les Réglages")
-        alert.addButton(withTitle: "Annuler")
+        """)
+        alert.addButton(withTitle: String(localized: "Ouvrir les Réglages"))
+        alert.addButton(withTitle: String(localized: "Annuler"))
         NSApp.activate()
         if alert.runModal() == .alertFirstButtonReturn { ScreenTextCapture.openSystemSettings() }
     }

@@ -324,12 +324,12 @@ struct ResultCard: View {
                 }
                 Spacer()
                 PillButton(
-                    title: model.justCopied ? "Copié" : "Copier",
+                    title: model.justCopied ? String(localized: "Copié") : String(localized: "Copier"),
                     icon: model.justCopied ? "checkmark" : "doc.on.doc",
                     prominent: !canReplace
                 ) { model.copyResult(text) }
                 if canReplace {
-                    PillButton(title: "Remplacer", icon: "arrow.left.arrow.right", prominent: true) {
+                    PillButton(title: String(localized: "Remplacer"), icon: "arrow.left.arrow.right", prominent: true) {
                         model.replaceSelection(with: text)
                     }
                 }

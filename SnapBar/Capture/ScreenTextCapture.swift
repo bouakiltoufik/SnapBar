@@ -29,7 +29,7 @@ enum ScreenTextCapture {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
         let screenID = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? CGDirectDisplayID
         guard let display = content.displays.first(where: { $0.displayID == screenID }) ?? content.displays.first
-        else { throw AIError(message: "Écran introuvable.") }
+        else { throw AIError(message: String(localized: "Écran introuvable.")) }
         let ownWindows = content.windows.filter {
             $0.owningApplication?.processID == ProcessInfo.processInfo.processIdentifier
         }

@@ -34,11 +34,13 @@ struct AISettings: View {
                 Section("Serveur local (compatible OpenAI)") {
                     TextField("Adresse", text: $localBaseURL, prompt: Text(Prefs.defaultLocalBaseURL))
                     TextField("Modèle", text: $localModel, prompt: Text(Prefs.defaultLocalModel))
-                    APIKeyField(provider: .local, placeholder: "Facultative")
+                    APIKeyField(provider: .local, placeholder: String(localized: "Facultative"))
                     Toggle(isOn: $warmUpModel) {
                         Text("Réveiller le modèle à l'avance")
-                        Text("Dès qu'une sélection apparaît ou que « Écrire » s'ouvre, SnapBar demande au serveur "
-                            + "de recharger le modèle s'il dort : la réponse arrive sans les 5 à 10 s de réveil.")
+                        Text(String(localized: """
+                        Dès qu'une sélection apparaît ou que « Écrire » s'ouvre, SnapBar demande au serveur de \
+                        recharger le modèle s'il dort : la réponse arrive sans les 5 à 10 s de réveil.
+                        """))
                     }
                 }
             } else {

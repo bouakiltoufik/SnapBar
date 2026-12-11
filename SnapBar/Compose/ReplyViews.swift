@@ -12,25 +12,27 @@ struct ReplyEditing: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            FieldTitle(title: "Message reçu", icon: "tray.and.arrow.down")
+            FieldTitle(title: String(localized: "Message reçu"), icon: "tray.and.arrow.down")
             GrowingEditor(
                 text: $model.replyMessage,
-                placeholder: "Colle le message auquel répondre, ou capture-le avec ⌃⌘T…",
+                placeholder: String(localized: "Colle le message auquel répondre, ou capture-le avec ⌃⌘T…"),
                 focusToken: hasMessage ? nil : model.focusToken, minHeight: 54, maxHeight: 130
             )
             .padding(.vertical, 6)
             .padding(.horizontal, 4)
             .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(.primary.opacity(0.05)))
 
-            FieldTitle(title: "Ce que tu veux répondre (facultatif)", icon: "text.bubble")
+            FieldTitle(title: String(localized: "Ce que tu veux répondre (facultatif)"), icon: "text.bubble")
             GrowingEditor(
                 text: $model.replyNote,
-                placeholder: "ex. « oui, mais plutôt jeudi » — vide : 3 propositions (accepter, décliner, préciser)",
+                placeholder: String(
+                    localized: "ex. « oui, mais plutôt jeudi » — vide : 3 propositions (accepter, décliner, préciser)"
+                ),
                 focusToken: hasMessage ? model.focusToken : nil, minHeight: 26, maxHeight: 80
             )
 
             if case .loading = model.phase {
-                LoadingRow(title: "Rédaction des réponses", provider: model.providerName)
+                LoadingRow(title: String(localized: "Rédaction des réponses"), provider: model.providerName)
                 DraftCards(drafts: model.partialDrafts, enabled: false) { _ in }
             } else {
                 HStack {
@@ -85,7 +87,7 @@ struct DraftsView: View {
                     .foregroundStyle(.white)
                     .frame(width: 22, height: 22)
                     .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(Color.mint.gradient))
-                Text(drafts.count > 1 ? "\(drafts.count) réponses" : "Réponse")
+                Text(drafts.count > 1 ? String(localized: "\(drafts.count) réponses") : String(localized: "Réponse"))
                     .font(.system(size: 14, weight: .semibold))
                 Text("choisis-en une")
                     .font(.system(size: 12))
@@ -96,8 +98,8 @@ struct DraftsView: View {
             DraftCards(drafts: drafts, enabled: true, onChoose: model.choose)
 
             HStack(spacing: 8) {
-                PillButton(title: "Modifier", icon: "pencil", action: model.editResult)
-                PillButton(title: "3 autres", icon: "arrow.clockwise", action: model.retry)
+                PillButton(title: String(localized: "Modifier"), icon: "pencil", action: model.editResult)
+                PillButton(title: String(localized: "3 autres"), icon: "arrow.clockwise", action: model.retry)
                 Spacer()
             }
         }

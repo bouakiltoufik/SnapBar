@@ -48,8 +48,10 @@ struct CaptureSettingsSection: View {
         } header: {
             Text("Capturer le texte")
         } footer: {
-            Text("Entoure une zone de l'écran : le texte est lu sur ton Mac (sans Internet) et s'ouvre dans "
-                + "la fenêtre « Écrire ». Idéal pour Windows App, les images et les PDF scannés.")
+            Text(String(localized: """
+            Entoure une zone de l'écran : le texte est lu sur ton Mac (sans Internet) et s'ouvre \
+            dans la fenêtre « Écrire ». Idéal pour Windows App, les images et les PDF scannés.
+            """))
         }
     }
 }

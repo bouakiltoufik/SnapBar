@@ -50,9 +50,18 @@ enum Extractor {
         var items: [ExtractedItem] = []
         if let table, let columns = table.first?.count {
             let rows = table.count
-            items.append(ExtractedItem(kind: .table, title: "Tableau \(rows) × \(columns) · copier pour Excel",
-                                       value: tsv(table), table: table))
-            items.append(ExtractedItem(kind: .tableFile, title: "Ouvrir le tableau", value: "fichier", table: table))
+            items.append(ExtractedItem(
+                kind: .table,
+                title: String(localized: "Tableau \(rows) × \(columns) · copier pour Excel"),
+                value: tsv(table),
+                table: table
+            ))
+            items.append(ExtractedItem(
+                kind: .tableFile,
+                title: String(localized: "Ouvrir le tableau"),
+                value: "fichier",
+                table: table
+            ))
         }
         let references = references(in: text)
         let referenceValues = Set(references.map(\.value))
@@ -77,7 +86,7 @@ enum Extractor {
             case .date:
                 guard let date = match.date, events < 2 else { continue }
                 events += 1
-                items.append(ExtractedItem(kind: .event, title: "Ajouter « \(eventLabel(date)) »",
+                items.append(ExtractedItem(kind: .event, title: String(localized: "Ajouter « \(eventLabel(date)) »"),
                                            value: sentence(around: match.range, in: nsText),
                                            date: date, duration: match.duration))
             case .phoneNumber:
@@ -104,8 +113,9 @@ enum Extractor {
     /// Numéros de dossier, facture, commande… (« Réf. AB-12345 », « dossier n° 2024/0187 ») et IBAN.
     private static func references(in text: String) -> [ExtractedItem] {
         var items: [ExtractedItem] = []
-        let keywords = #"(?i)\b(n°|no\.|num[ée]ro|r[ée]f(?:[ée]rence)?\.?|ref\.?|dossier|facture|commande|ticket|"#
-            + #"contrat|client|devis|sinistre|bon)\s*(?:n°|no\.?)?\s*[:#]?\s*([A-Z0-9][A-Z0-9\-/\.]{3,}[A-Z0-9])"#
+        let keywords = #"(?i)\b(n°|no\.|num[ée]ro|number|r[ée]f(?:[ée]rence)?\.?|ref\.?|dossier|facture|commande|ticket|"#
+            + #"contrat|contract|client|customer|devis|quote|sinistre|claim|bon|case|file|invoice|order)"#
+            + #"\s*(?:n°|no\.?)?\s*[:#]?\s*([A-Z0-9][A-Z0-9\-/\.]{3,}[A-Z0-9])"#
         if let regex = try? NSRegularExpression(pattern: keywords) {
             let nsText = text as NSString
             for match in regex.matches(in: text, range: NSRange(location: 0, length: nsText.length)) {
@@ -135,19 +145,19 @@ enum Extractor {
         switch item.kind {
         case .table:
             copy(item.value, tabular: true)
-            return "Copié : colle-le dans Excel"
+            return String(localized: "Copié : colle-le dans Excel")
         case .tableFile:
             if let table = item.table, let url = writeCSV(table) { NSWorkspace.shared.open(url) }
-            return "Ouvert"
+            return String(localized: "Ouvert")
         case .event:
             if let url = writeICS(item) { NSWorkspace.shared.open(url) }
-            return "Envoyé au Calendrier"
+            return String(localized: "Envoyé au Calendrier")
         case .link:
             if let url = URL(string: item.value) { NSWorkspace.shared.open(url) }
-            return "Ouvert"
+            return String(localized: "Ouvert")
         case .phone, .email, .address, .reference, .iban:
             copy(item.value, tabular: false)
-            return "Copié"
+            return String(localized: "Copié")
         }
     }
 
@@ -166,10 +176,11 @@ enum Extractor {
     private static func writeCSV(_ table: [[String]]) -> URL? {
         let csv = table.map { row in
             row.map { cell in
-                cell.contains(";") || cell.contains("\"") ? "\"" + cell.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : cell
+                cell.contains(";") || cell.contains("\"") ? "\"" + cell
+                    .replacingOccurrences(of: "\"", with: "\"\"") + "\"" : cell
             }.joined(separator: ";")
         }.joined(separator: "\r\n")
-        let url = folder().appendingPathComponent("Tableau \(stamp()).csv")
+        let url = folder().appendingPathComponent(String(localized: "Tableau \(stamp()).csv"))
         guard (try? ("\u{FEFF}" + csv).write(to: url, atomically: true, encoding: .utf8)) != nil else { return nil }
         return url
     }
@@ -197,7 +208,7 @@ enum Extractor {
             "SUMMARY:\(icsEscape(summary))", "DESCRIPTION:\(icsEscape(item.value))",
             "END:VEVENT", "END:VCALENDAR",
         ]
-        let url = folder().appendingPathComponent("Rendez-vous \(stamp()).ics")
+        let url = folder().appendingPathComponent(String(localized: "Rendez-vous \(stamp()).ics"))
         guard (try? lines.joined(separator: "\r\n").write(to: url, atomically: true, encoding: .utf8)) != nil
         else { return nil }
         return url
@@ -226,7 +237,7 @@ enum Extractor {
 
     private static func eventLabel(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "fr_FR")
+        formatter.locale = .current
         let calendar = Calendar.current
         let hasTime = calendar.component(.hour, from: date) != 0 || calendar.component(.minute, from: date) != 0
         formatter.setLocalizedDateFormatFromTemplate(hasTime ? "EEEdMMMHHmm" : "EEEdMMM")
@@ -246,6 +257,6 @@ enum Extractor {
         }
         let sentence = text.substring(with: NSRange(location: start, length: end - start))
             .trimmingCharacters(in: .whitespacesAndNewlines)
-        return sentence.isEmpty ? "Rendez-vous" : sentence
+        return sentence.isEmpty ? String(localized: "Rendez-vous") : sentence
     }
 }

@@ -8,9 +8,11 @@ struct ActionsSettings: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             SectionTitle(
-                title: "Barre d'actions",
-                subtitle: "Coche les actions à afficher et fais-les glisser pour changer l'ordre. "
-                    + "Chacune n'apparaît que quand elle a du sens (ex. « Couper » dans un champ modifiable)."
+                title: String(localized: "Barre d'actions"),
+                subtitle: String(localized: """
+                Coche les actions à afficher et fais-les glisser pour changer l'ordre. Chacune \
+                n'apparaît que quand elle a du sens (ex. « Couper » dans un champ modifiable).
+                """)
             )
             List {
                 ForEach($store.bar) { $entry in
@@ -23,8 +25,10 @@ struct ActionsSettings: View {
 
             HStack(alignment: .bottom) {
                 SectionTitle(
-                    title: "Assistant IA",
-                    subtitle: "📌 Épingle une action pour l'avoir directement dans la barre (ex. « Corriger »)."
+                    title: String(localized: "Assistant IA"),
+                    subtitle: String(
+                        localized: "📌 Épingle une action pour l'avoir directement dans la barre (ex. « Corriger »)."
+                    )
                 )
                 Spacer()
                 Button {
@@ -103,7 +107,7 @@ private struct AIItemRow: View {
                 .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill(item.color.gradient))
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 6) {
-                    Text(item.title.isEmpty ? "Sans nom" : item.title)
+                    Text(item.title.isEmpty ? String(localized: "Sans nom") : item.title)
                     if !item.builtIn {
                         Text("Perso")
                             .font(.caption2.weight(.semibold))
@@ -182,8 +186,10 @@ struct AIActionEditor: View {
                 } header: {
                     Text("Instruction pour l'IA")
                 } footer: {
-                    Text("Ex. « Rédige une réponse polie et brève à ce message, en français. » "
-                        + "Le texte sélectionné est envoyé avec cette instruction.")
+                    Text(String(localized: """
+                    Ex. « Rédige une réponse polie et brève à ce message, en français. » Le texte \
+                    sélectionné est envoyé avec cette instruction.
+                    """))
                 }
 
                 Section("Icône") {

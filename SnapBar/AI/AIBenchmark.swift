@@ -59,12 +59,18 @@
             let start = Date()
             var firstPartial: Double?
             var updates = 0
-            let output = await (try? AIClient.ask("Rédige un mail d'une dizaine de lignes pour décaler la réunion de mardi à jeudi.") { _ in
-                updates += 1
-                if firstPartial == nil { firstPartial = Date().timeIntervalSince(start) }
-            }) ?? "(erreur)"
-            report += String(format: "== SnapBar en flux (mail long)\npremier affichage %.2f s · total %.2f s · %d mises à jour · %d caractères\n\n",
-                             firstPartial ?? -1, Date().timeIntervalSince(start), updates, output.count)
+            let output = await (try? AIClient
+                .ask("Rédige un mail d'une dizaine de lignes pour décaler la réunion de mardi à jeudi.") { _ in
+                    updates += 1
+                    if firstPartial == nil { firstPartial = Date().timeIntervalSince(start) }
+                }) ?? "(erreur)"
+            report += String(
+                format: "== SnapBar en flux (mail long)\npremier affichage %.2f s · total %.2f s · %d mises à jour · %d caractères\n\n",
+                firstPartial ?? -1,
+                Date().timeIntervalSince(start),
+                updates,
+                output.count
+            )
             for (name, extra, message) in variants {
                 await report += "== \(name)\n" + measure(system: system, user: message, extra: extra) + "\n"
             }

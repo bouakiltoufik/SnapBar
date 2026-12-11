@@ -94,14 +94,17 @@ final class ComposeModel {
 
     /// Retouches proposées après une réponse en mode Demander.
     static let refinements: [AIItem] = [
-        AIItem(id: "refine.warm", title: "Plus chaleureux", icon: "face.smiling", tint: "orange",
-               instruction: "Réécris ce texte sur un ton plus chaleureux et amical, dans la même langue.", replaces: true),
-        AIItem(id: "refine.formal", title: "Plus formel", icon: "briefcase.fill", tint: "indigo",
-               instruction: "Réécris ce texte sur un ton plus formel et professionnel, dans la même langue.", replaces: true),
-        AIItem(id: "refine.short", title: "Plus court", icon: "scissors", tint: "pink",
-               instruction: "Raccourcis ce texte en gardant l'essentiel, dans la même langue.", replaces: true),
-        AIItem(id: "refine.english", title: "En anglais", icon: "globe.americas.fill", tint: "teal",
-               instruction: "Traduis ce texte en anglais naturel.", replaces: true),
+        AIItem(id: "refine.warm", title: String(localized: "Plus chaleureux"), icon: "face.smiling", tint: "orange",
+               instruction: String(localized: "Réécris ce texte sur un ton plus chaleureux et amical, dans la même langue."),
+               replaces: true),
+        AIItem(id: "refine.formal", title: String(localized: "Plus formel"), icon: "briefcase.fill", tint: "indigo",
+               instruction: String(localized: "Réécris ce texte sur un ton plus formel et professionnel, dans la même langue."),
+               replaces: true),
+        AIItem(id: "refine.short", title: String(localized: "Plus court"), icon: "scissors", tint: "pink",
+               instruction: String(localized: "Raccourcis ce texte en gardant l'essentiel, dans la même langue."),
+               replaces: true),
+        AIItem(id: "refine.english", title: String(localized: "En anglais"), icon: "globe.americas.fill", tint: "teal",
+               instruction: String(localized: "Traduis ce texte en anglais naturel."), replaces: true),
     ]
 
     var isLoading: Bool {
@@ -199,15 +202,15 @@ final class ComposeModel {
             return
         }
         lastRequest = { [weak self] in self?.ask() }
-        setPhase(.loading("Rédaction"))
+        setPhase(.loading(String(localized: "Rédaction")))
         task?.cancel()
         task = Task {
             do {
                 let output = try await AIClient.ask(request) { self.partial = $0 }
                 guard !Task.isCancelled else { return }
-                ResultHistory.shared.record(title: "Réponse", icon: "sparkles", tint: "purple",
+                ResultHistory.shared.record(title: String(localized: "Réponse"), icon: "sparkles", tint: "purple",
                                             input: request, output: output)
-                show(ComposeResult(title: "Réponse", icon: "sparkles", tint: .purple,
+                show(ComposeResult(title: String(localized: "Réponse"), icon: "sparkles", tint: .purple,
                                    output: output, diff: nil, source: .ask(request)))
             } catch {
                 guard !Task.isCancelled else { return }

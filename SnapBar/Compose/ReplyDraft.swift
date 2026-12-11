@@ -16,7 +16,7 @@ struct ReplyDraft: Identifiable, Equatable {
             if trimmed.hasPrefix("===") {
                 var label = String(trimmed.drop(while: { $0 == "=" || $0 == " " }))
                 label = label.trimmingCharacters(in: CharacterSet(charactersIn: " :*#-«»\"").union(.whitespaces))
-                drafts.append((label.isEmpty ? "Réponse \(drafts.count + 1)" : label, []))
+                drafts.append((label.isEmpty ? String(localized: "Réponse \(drafts.count + 1)") : label, []))
             } else if drafts.isEmpty {
                 preamble.append(line)
             } else {
@@ -25,7 +25,7 @@ struct ReplyDraft: Identifiable, Equatable {
         }
         if drafts.isEmpty {
             let text = preamble.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
-            return text.isEmpty ? [] : [ReplyDraft(id: 0, label: "Réponse", text: text)]
+            return text.isEmpty ? [] : [ReplyDraft(id: 0, label: String(localized: "Réponse"), text: text)]
         }
         return drafts.enumerated().compactMap { index, draft in
             let text = draft.lines.joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)

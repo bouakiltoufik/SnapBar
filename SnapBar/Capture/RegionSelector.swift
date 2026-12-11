@@ -131,7 +131,7 @@ private final class OverlayView: NSView {
             drawBadge("\(Int(selection.width)) × \(Int(selection.height))",
                       at: NSPoint(x: selection.minX, y: selection.minY - 26))
         } else {
-            let hint = "Entoure le texte à lire  ·  esc pour annuler"
+            let hint = String(localized: "Entoure le texte à lire  ·  esc pour annuler")
             let size = (hint as NSString).size(withAttributes: Self.badgeAttributes)
             drawBadge(hint, at: NSPoint(x: bounds.midX - size.width / 2 - 10, y: bounds.maxY - 120))
         }

@@ -14,7 +14,7 @@ extension ComposeModel {
             return
         }
         lastRequest = { [weak self] in self?.generateReplies() }
-        setPhase(.loading("Réponses"))
+        setPhase(.loading(String(localized: "Réponses")))
         task?.cancel()
         task = Task {
             do {
@@ -22,11 +22,16 @@ extension ComposeModel {
                 guard !Task.isCancelled else { return }
                 let drafts = ReplyDraft.parse(output).filter { !$0.text.isEmpty }
                 for draft in drafts {
-                    ResultHistory.shared.record(title: "Réponse · \(draft.label)", icon: "arrowshape.turn.up.left.fill",
-                                                tint: "mint", input: message, output: draft.text)
+                    ResultHistory.shared.record(
+                        title: String(localized: "Réponse · \(draft.label)"),
+                        icon: "arrowshape.turn.up.left.fill",
+                        tint: "mint",
+                        input: message,
+                        output: draft.text
+                    )
                 }
                 if drafts.isEmpty {
-                    setPhase(.error("Le modèle n'a pas proposé de réponse. Réessaie."))
+                    setPhase(.error(String(localized: "Le modèle n'a pas proposé de réponse. Réessaie.")))
                 } else {
                     setPhase(.drafts(drafts))
                 }
@@ -40,7 +45,7 @@ extension ComposeModel {
     /// Ouvre la réponse choisie : on peut alors l'insérer, la copier, la retoucher.
     func choose(_ draft: ReplyDraft) {
         show(ComposeResult(
-            title: "Réponse · \(draft.label)", icon: "arrowshape.turn.up.left.fill", tint: .mint,
+            title: String(localized: "Réponse · \(draft.label)"), icon: "arrowshape.turn.up.left.fill", tint: .mint,
             output: draft.text, diff: nil,
             source: .reply(message: replyMessage.trimmingCharacters(in: .whitespacesAndNewlines),
                            note: replyNote.trimmingCharacters(in: .whitespacesAndNewlines))

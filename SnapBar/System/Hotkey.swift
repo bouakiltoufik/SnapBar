@@ -92,7 +92,7 @@ final class HotkeyManager {
     /// Nom de la touche à afficher.
     static func keyName(for event: NSEvent) -> String {
         switch Int(event.keyCode) {
-        case kVK_Space: "Espace"
+        case kVK_Space: String(localized: "Espace")
         case kVK_Return: "↩"
         case kVK_Tab: "⇥"
         case kVK_LeftArrow: "←"

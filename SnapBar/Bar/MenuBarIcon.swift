@@ -8,13 +8,13 @@ enum MenuBarIconStyle: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .bubble: "Barre flottante"
-        case .cursor: "Curseur magique"
-        case .selection: "Texte sélectionné"
-        case .pill: "Barre pleine"
-        case .brackets: "Crochets"
-        case .wand: "Baguette"
-        case .monogram: "Monogramme S"
+        case .bubble: String(localized: "Barre flottante")
+        case .cursor: String(localized: "Curseur magique")
+        case .selection: String(localized: "Texte sélectionné")
+        case .pill: String(localized: "Barre pleine")
+        case .brackets: String(localized: "Crochets")
+        case .wand: String(localized: "Baguette")
+        case .monogram: String(localized: "Monogramme S")
         }
     }
 }

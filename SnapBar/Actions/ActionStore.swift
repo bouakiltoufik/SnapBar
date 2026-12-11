@@ -8,18 +8,18 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .copy: "Copier"
-        case .cut: "Couper"
-        case .paste: "Coller"
-        case .openLinks: "Ouvrir"
-        case .email: "E-mail"
-        case .define: "Définir"
-        case .reveal: "Finder"
-        case .search: "Rechercher"
-        case .translate: "Traduire"
-        case .spelling: "Orthographe"
-        case .ai: "IA"
-        case .compose: "Écrire"
+        case .copy: String(localized: "Copier")
+        case .cut: String(localized: "Couper")
+        case .paste: String(localized: "Coller")
+        case .openLinks: String(localized: "Ouvrir")
+        case .email: String(localized: "E-mail")
+        case .define: String(localized: "Définir")
+        case .reveal: String(localized: "Finder")
+        case .search: String(localized: "Rechercher")
+        case .translate: String(localized: "Traduire")
+        case .spelling: String(localized: "Orthographe")
+        case .ai: String(localized: "IA")
+        case .compose: String(localized: "Écrire")
         }
     }
 
@@ -61,18 +61,18 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
     /// Explication affichée dans les réglages (quand l'action apparaît, touches modificatrices).
     var detail: String {
         switch self {
-        case .copy: "⇧ : copie en texte brut"
-        case .cut: "Dans un champ modifiable · ⇧ : texte brut"
-        case .paste: "Si le presse-papiers contient du texte · ⇧ : sans mise en forme"
-        case .openLinks: "Liens dans la sélection · ⇧ : en arrière-plan · ⌥ : copier les liens"
-        case .email: "Adresse e-mail sélectionnée"
-        case .define: "Mot du dictionnaire · ⇧ : copier la définition"
-        case .reveal: "Chemin de fichier ou de dossier"
-        case .search: "⇧ : en arrière-plan · ⌥ : expression exacte"
-        case .translate: "Avec ton modèle IA, dans la barre · ⇧ : dans le navigateur"
-        case .spelling: "Correcteur de macOS, hors ligne · ⇧ : copier la correction"
-        case .ai: "Ouvre le panneau de l'assistant IA"
-        case .compose: "Ouvre la sélection dans la fenêtre « Écrire » (⌃⌘E) pour la retravailler"
+        case .copy: String(localized: "⇧ : copie en texte brut")
+        case .cut: String(localized: "Dans un champ modifiable · ⇧ : texte brut")
+        case .paste: String(localized: "Si le presse-papiers contient du texte · ⇧ : sans mise en forme")
+        case .openLinks: String(localized: "Liens dans la sélection · ⇧ : en arrière-plan · ⌥ : copier les liens")
+        case .email: String(localized: "Adresse e-mail sélectionnée")
+        case .define: String(localized: "Mot du dictionnaire · ⇧ : copier la définition")
+        case .reveal: String(localized: "Chemin de fichier ou de dossier")
+        case .search: String(localized: "⇧ : en arrière-plan · ⌥ : expression exacte")
+        case .translate: String(localized: "Avec ton modèle IA, dans la barre · ⇧ : dans le navigateur")
+        case .spelling: String(localized: "Correcteur de macOS, hors ligne · ⇧ : copier la correction")
+        case .ai: String(localized: "Ouvre le panneau de l'assistant IA")
+        case .compose: String(localized: "Ouvre la sélection dans la fenêtre « Écrire » (⌃⌘E) pour la retravailler")
         }
     }
 }
@@ -107,53 +107,63 @@ struct AIItem: Codable, Hashable, Identifiable {
 
     static let builtIns: [AIItem] = [
         AIItem(
-            id: "ai.correct", title: "Corriger", icon: "checkmark.seal.fill", tint: "green",
-            instruction: "Corrige toutes les fautes d'orthographe, de grammaire, de conjugaison, d'accord et de "
-                + "ponctuation. Garde exactement la même langue, le même ton, le même sens et la même mise en "
-                + "forme. Ne change rien d'autre.",
+            id: "ai.correct", title: String(localized: "Corriger"), icon: "checkmark.seal.fill", tint: "green",
+            instruction: String(localized: """
+            Corrige toutes les fautes d'orthographe, de grammaire, de conjugaison, d'accord et de \
+            ponctuation. Garde exactement la même langue, le même ton, le même sens et la même mise \
+            en forme. Ne change rien d'autre.
+            """),
             replaces: true, builtIn: true, pinned: true
         ),
         AIItem(
-            id: "ai.rephrase", title: "Reformuler", icon: "arrow.triangle.2.circlepath", tint: "blue",
-            instruction: "Reformule le texte pour qu'il soit plus clair et plus fluide, dans la même langue, "
-                + "en gardant le sens.",
+            id: "ai.rephrase", title: String(localized: "Reformuler"), icon: "arrow.triangle.2.circlepath", tint: "blue",
+            instruction: String(localized: """
+            Reformule le texte pour qu'il soit plus clair et plus fluide, dans la même langue, en \
+            gardant le sens.
+            """),
             replaces: true, builtIn: true
         ),
         AIItem(
-            id: "ai.reply", title: "Répondre", icon: "arrowshape.turn.up.left.fill", tint: "mint",
-            instruction: "Rédige une réponse courte et polie à ce message, dans sa langue.",
+            id: "ai.reply", title: String(localized: "Répondre"), icon: "arrowshape.turn.up.left.fill", tint: "mint",
+            instruction: String(localized: "Rédige une réponse courte et polie à ce message, dans sa langue."),
             replaces: false, builtIn: true
         ),
         AIItem(
-            id: "ai.professional", title: "Ton pro", icon: "briefcase.fill", tint: "indigo",
-            instruction: "Réécris le texte dans un ton professionnel, clair et courtois, dans la même langue.",
+            id: "ai.professional", title: String(localized: "Ton pro"), icon: "briefcase.fill", tint: "indigo",
+            instruction: String(
+                localized: "Réécris le texte dans un ton professionnel, clair et courtois, dans la même langue."
+            ),
             replaces: true, builtIn: true
         ),
         AIItem(
-            id: "ai.shorter", title: "Raccourcir", icon: "scissors", tint: "orange",
-            instruction: "Raccourcis le texte en gardant l'essentiel du message, dans la même langue.",
+            id: "ai.shorter", title: String(localized: "Raccourcir"), icon: "scissors", tint: "orange",
+            instruction: String(localized: "Raccourcis le texte en gardant l'essentiel du message, dans la même langue."),
             replaces: true, builtIn: true
         ),
         AIItem(
-            id: "ai.english", title: "En anglais", icon: "globe.americas.fill", tint: "teal",
-            instruction: "Traduis le texte en anglais naturel et correct.",
+            id: "ai.english", title: String(localized: "En anglais"), icon: "globe.americas.fill", tint: "teal",
+            instruction: String(localized: "Traduis le texte en anglais naturel et correct."),
             replaces: true, builtIn: true
         ),
         AIItem(
-            id: "ai.french", title: "En français", icon: "globe.europe.africa.fill", tint: "cyan",
-            instruction: "Traduis le texte en français naturel et correct.",
+            id: "ai.french", title: String(localized: "En français"), icon: "globe.europe.africa.fill", tint: "cyan",
+            instruction: String(localized: "Traduis le texte en français naturel et correct."),
             replaces: true, builtIn: true
         ),
         AIItem(
-            id: "ai.summarize", title: "Résumer", icon: "text.alignleft", tint: "pink",
-            instruction: "Résume le texte en français, en quelques phrases claires (ou une courte liste à puces "
-                + "si c'est plus lisible).",
+            id: "ai.summarize", title: String(localized: "Résumer"), icon: "text.alignleft", tint: "pink",
+            instruction: String(localized: """
+            Résume le texte en français, en quelques phrases claires (ou une courte liste à puces si \
+            c'est plus lisible).
+            """),
             replaces: false, builtIn: true
         ),
         AIItem(
-            id: "ai.explain", title: "Expliquer", icon: "lightbulb.fill", tint: "yellow",
-            instruction: "Explique simplement, en français, ce que veut dire ce texte, comme à quelqu'un qui "
-                + "découvre le sujet.",
+            id: "ai.explain", title: String(localized: "Expliquer"), icon: "lightbulb.fill", tint: "yellow",
+            instruction: String(localized: """
+            Explique simplement, en français, ce que veut dire ce texte, comme à quelqu'un qui \
+            découvre le sujet.
+            """),
             replaces: false, builtIn: true
         ),
     ]

@@ -44,7 +44,7 @@ struct HistoryView: View {
     }
 
     private func countLabel(_ count: Int) -> String {
-        count <= 1 ? "\(count) résultat" : "\(count) résultats"
+        count <= 1 ? String(localized: "\(count) résultat") : String(localized: "\(count) résultats")
     }
 
     private var empty: some View {
@@ -53,8 +53,8 @@ struct HistoryView: View {
                 .font(.system(size: 22))
                 .foregroundStyle(.tertiary)
             Text(model.historyQuery.isEmpty
-                ? "Rien pour l'instant : tes corrections, traductions et réponses apparaîtront ici."
-                : "Aucun résultat pour « \(model.historyQuery) ».")
+                ? String(localized: "Rien pour l'instant : tes corrections, traductions et réponses apparaîtront ici.")
+                : String(localized: "Aucun résultat pour « \(model.historyQuery) »."))
                 .font(.system(size: 12.5))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -111,7 +111,7 @@ private struct HistoryRow: View {
         .contentShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
         .onTapGesture { model.open(entry) }
         .onHover { hovering = $0 }
-        .help(entry.input.isEmpty ? entry.output : "À partir de : \(entry.input.prefix(300))")
+        .help(entry.input.isEmpty ? entry.output : String(localized: "À partir de : \(entry.input.prefix(300))"))
     }
 
     private var buttons: some View {
@@ -121,8 +121,8 @@ private struct HistoryRow: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(.green)
             } else {
-                iconButton("doc.on.doc", help: "Copier") { model.copy(entry) }
-                iconButton("trash", help: "Retirer de l'historique") { ResultHistory.shared.remove(entry) }
+                iconButton("doc.on.doc", help: String(localized: "Copier")) { model.copy(entry) }
+                iconButton("trash", help: String(localized: "Retirer de l'historique")) { ResultHistory.shared.remove(entry) }
             }
         }
     }
@@ -142,10 +142,10 @@ private struct HistoryRow: View {
 
     private var subtitle: String {
         let formatter = RelativeDateTimeFormatter()
-        formatter.locale = Locale(identifier: "fr_FR")
+        formatter.locale = .current
         formatter.unitsStyle = .short
         let when = Date().timeIntervalSince(entry.date) < 60
-            ? "à l'instant" : formatter.localizedString(for: entry.date, relativeTo: Date())
+            ? String(localized: "à l'instant") : formatter.localizedString(for: entry.date, relativeTo: Date())
         return [entry.app, when].compactMap(\.self).joined(separator: " · ")
     }
 }

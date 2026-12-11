@@ -80,9 +80,9 @@ private struct ModeSwitch: View {
 
     var body: some View {
         HStack(spacing: 2) {
-            segment(.write, title: "Écrire", icon: "pencil.line")
-            segment(.ask, title: "Demander", icon: "bubble.left.and.text.bubble.right")
-            segment(.reply, title: "Répondre", icon: "arrowshape.turn.up.left")
+            segment(.write, title: String(localized: "Écrire"), icon: "pencil.line")
+            segment(.ask, title: String(localized: "Demander"), icon: "bubble.left.and.text.bubble.right")
+            segment(.reply, title: String(localized: "Répondre"), icon: "arrowshape.turn.up.left")
         }
         .padding(2)
         .background(Capsule().fill(.primary.opacity(0.07)))
@@ -137,11 +137,17 @@ private struct ComposeEditing: View {
                 ExtractionStrip(model: model)
             }
             if model.mode == .write {
-                GrowingEditor(text: $model.text, placeholder: "Écris ou colle ton texte…", focusToken: model.focusToken)
+                GrowingEditor(
+                    text: $model.text,
+                    placeholder: String(localized: "Écris ou colle ton texte…"),
+                    focusToken: model.focusToken
+                )
             } else {
                 GrowingEditor(
                     text: $model.prompt,
-                    placeholder: "Demande quelque chose… ex. « Rédige un mail pour décaler la réunion à jeudi »",
+                    placeholder: String(
+                        localized: "Demande quelque chose… ex. « Rédige un mail pour décaler la réunion à jeudi »"
+                    ),
                     focusToken: model.focusToken
                 )
             }
@@ -274,8 +280,10 @@ private struct ComposeResultView: View {
                 Text(result.title)
                     .font(.system(size: 14, weight: .semibold))
                 if result.diff != nil {
-                    Text(result.changes == 0 ? "Aucun changement"
-                        : result.changes == 1 ? "1 modification" : "\(result.changes) modifications")
+                    Text(result.changes == 0 ? String(localized: "Aucun changement")
+                        : result
+                        .changes == 1 ? String(localized: "1 modification") :
+                        String(localized: "\(result.changes) modifications"))
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                 }
@@ -325,15 +333,18 @@ private struct ComposeResultView: View {
             }
 
             HStack(spacing: 8) {
-                PillButton(title: "Modifier", icon: "pencil", action: model.editResult)
-                PillButton(title: model.copied ? "Copié" : "Copier", icon: model.copied ? "checkmark" : "doc.on.doc",
-                           action: model.copyResult)
+                PillButton(title: String(localized: "Modifier"), icon: "pencil", action: model.editResult)
+                PillButton(
+                    title: model.copied ? String(localized: "Copié") : String(localized: "Copier"),
+                    icon: model.copied ? "checkmark" : "doc.on.doc",
+                    action: model.copyResult
+                )
                 if model.lastRequest != nil {
-                    PillButton(title: "Réessayer", icon: "arrow.clockwise", action: model.retry)
+                    PillButton(title: String(localized: "Réessayer"), icon: "arrow.clockwise", action: model.retry)
                 }
                 Spacer()
                 PillButton(
-                    title: model.targetAppName.map { "Insérer dans \($0)" } ?? "Insérer",
+                    title: model.targetAppName.map { String(localized: "Insérer dans \($0)") } ?? String(localized: "Insérer"),
                     icon: "arrow.turn.down.left", prominent: true, action: model.insertResult
                 )
             }
@@ -360,8 +371,8 @@ private struct ComposeErrorView: View {
             }
             HStack(spacing: 8) {
                 Spacer()
-                PillButton(title: "Modifier", icon: "pencil", action: model.editResult)
-                PillButton(title: "Réessayer", icon: "arrow.clockwise", prominent: true, action: model.retry)
+                PillButton(title: String(localized: "Modifier"), icon: "pencil", action: model.editResult)
+                PillButton(title: String(localized: "Réessayer"), icon: "arrow.clockwise", prominent: true, action: model.retry)
             }
         }
         .padding(16)
@@ -377,22 +388,47 @@ private struct ComposeFooter: View {
         switch model.phase {
         case .editing:
             model.mode == .write
-                ? ["⌘↩ corriger", "⌘1–9 action", "⌥↩ insérer tel quel", "⇧↩ copier", "↑ récents", "⇥ mode", "esc"]
+                ? [
+                    String(localized: "⌘↩ corriger"),
+                    String(localized: "⌘1–9 action"),
+                    String(localized: "⌥↩ insérer tel quel"),
+                    String(localized: "⇧↩ copier"),
+                    String(localized: "↑ récents"),
+                    String(localized: "⇥ mode"),
+                    "esc",
+                ]
                 : model.mode == .ask
-                ? ["↩ envoyer", "⇧↩ nouvelle ligne", "⇥ Répondre", "esc fermer"]
-                : ["⌘↩ proposer 3 réponses", "⇥ Écrire", "esc fermer"]
+                ? [
+                    String(localized: "↩ envoyer"),
+                    String(localized: "⇧↩ nouvelle ligne"),
+                    String(localized: "⇥ Répondre"),
+                    String(localized: "esc fermer"),
+                ]
+                : [String(localized: "⌘↩ proposer 3 réponses"), String(localized: "⇥ Écrire"), String(localized: "esc fermer")]
         case .drafts:
-            ["↩ première", "⌘1–3 choisir", "⌘R 3 autres", "⌘E modifier", "esc fermer"]
+            [
+                String(localized: "↩ première"),
+                String(localized: "⌘1–3 choisir"),
+                String(localized: "⌘R 3 autres"),
+                String(localized: "⌘E modifier"),
+                String(localized: "esc fermer"),
+            ]
         case .history:
-            ["↩ ouvrir le premier", "⌘1–9 ouvrir", "⌘C copier le premier", "⌘Y / esc retour"]
+            [
+                String(localized: "↩ ouvrir le premier"),
+                String(localized: "⌘1–9 ouvrir"),
+                String(localized: "⌘C copier le premier"),
+                String(localized: "⌘Y / esc retour"),
+            ]
         case .loading:
-            ["esc annuler"]
+            [String(localized: "esc annuler")]
         case let .result(result):
-            (result.canRefine ? ["⌘1–4 retouche"] : [])
-                + ["↩ insérer", "⌘C copier", "⌘E modifier"]
-                + (model.lastRequest != nil ? ["⌘R réessayer"] : ["⌘Y historique"]) + ["esc fermer"]
+            (result.canRefine ? [String(localized: "⌘1–4 retouche")] : [])
+                + [String(localized: "↩ insérer"), String(localized: "⌘C copier"), String(localized: "⌘E modifier")]
+                + (model.lastRequest != nil ? [String(localized: "⌘R réessayer")] : [String(localized: "⌘Y historique")]) +
+                [String(localized: "esc fermer")]
         case .error:
-            ["↩ réessayer", "⌘E modifier", "esc fermer"]
+            [String(localized: "↩ réessayer"), String(localized: "⌘E modifier"), String(localized: "esc fermer")]
         }
     }
 

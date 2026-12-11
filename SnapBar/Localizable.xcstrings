@@ -1,0 +1,3085 @@
+{
+  "sourceLanguage": "fr",
+  "strings": {
+    "": {},
+    "%@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%lld modifications": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld changes"
+          }
+        }
+      }
+    },
+    "%lld réponses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld replies"
+          }
+        }
+      }
+    },
+    "%lld résultat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld result"
+          }
+        }
+      }
+    },
+    "%lld résultats": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld results"
+          }
+        }
+      }
+    },
+    "1 modification": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 change"
+          }
+        }
+      }
+    },
+    "3 autres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 more"
+          }
+        }
+      }
+    },
+    "Accepter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept"
+          }
+        }
+      }
+    },
+    "Accessibilité": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility"
+          }
+        }
+      }
+    },
+    "Accessibilité autorisée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility granted"
+          }
+        }
+      }
+    },
+    "Actif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "Actions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions"
+          }
+        }
+      }
+    },
+    "Adresse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
+          }
+        }
+      }
+    },
+    "Adresse (*** = texte)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address (*** = text)"
+          }
+        }
+      }
+    },
+    "Adresse du serveur local invalide : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid local server address: %@"
+          }
+        }
+      }
+    },
+    "Adresse e-mail sélectionnée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected email address"
+          }
+        }
+      }
+    },
+    "Afficher dans la barre principale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in the main bar"
+          }
+        }
+      }
+    },
+    "Afficher directement dans la barre principale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show directly in the main bar"
+          }
+        }
+      }
+    },
+    "Afficher la barre quand je sélectionne du texte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the bar when I select text"
+          }
+        }
+      }
+    },
+    "Ajouter une app…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an app…"
+          }
+        }
+      }
+    },
+    "Ajouter « %@ »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add “%@”"
+          }
+        }
+      }
+    },
+    "Allemand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "German"
+          }
+        }
+      }
+    },
+    "Anglais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "Annuler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Apparence": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "Apps exclues": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excluded apps"
+          }
+        }
+      }
+    },
+    "Appui long pour coller": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long press to paste"
+          }
+        }
+      }
+    },
+    "Arabe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arabic"
+          }
+        }
+      }
+    },
+    "Assistant IA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI Assistant"
+          }
+        }
+      }
+    },
+    "Au-dessus du texte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Above the text"
+          }
+        }
+      }
+    },
+    "Aucun changement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No changes"
+          }
+        }
+      }
+    },
+    "Aucun résultat pour « %@ ».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results for “%@”."
+          }
+        }
+      }
+    },
+    "Aucun texte trouvé dans la zone. Réessaie avec une zone plus grande ou plus nette.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text found in this area. Try again with a larger or sharper area."
+          }
+        }
+      }
+    },
+    "Aucune action IA activée.\nActive-les dans Réglages → Actions.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No AI action enabled.\nTurn them on in Settings → Actions."
+          }
+        }
+      }
+    },
+    "Aucune app exclue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No excluded apps."
+          }
+        }
+      }
+    },
+    "Aucune clé API Claude. Ajoute-la dans Réglages → IA.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Claude API key. Add it in Settings → AI."
+          }
+        }
+      }
+    },
+    "Aucune faute détectée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No mistakes found"
+          }
+        }
+      }
+    },
+    "Automatique": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic"
+          }
+        }
+      }
+    },
+    "Autoriser l'enregistrement de l'écran": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow screen recording"
+          }
+        }
+      }
+    },
+    "Autoriser…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow…"
+          }
+        }
+      }
+    },
+    "Autorisé : SnapBar peut lire le texte d'une zone de l'écran.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed: SnapBar can read the text in an area of the screen."
+          }
+        }
+      }
+    },
+    "Autorisée : SnapBar peut lire la sélection.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed: SnapBar can read the selection."
+          }
+        }
+      }
+    },
+    "Avec ton modèle IA, dans la barre · ⇧ : dans le navigateur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With your AI model, in the bar · ⇧: in the browser"
+          }
+        }
+      }
+    },
+    "Baguette": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wand"
+          }
+        }
+      }
+    },
+    "Barre d'actions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action bar"
+          }
+        }
+      }
+    },
+    "Barre flottante": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floating bar"
+          }
+        }
+      }
+    },
+    "Barre pleine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solid bar"
+          }
+        }
+      }
+    },
+    "Capturer le texte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture text"
+          }
+        }
+      }
+    },
+    "Capturer le texte… (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capture text… (%@)"
+          }
+        }
+      }
+    },
+    "Ce que tu veux répondre (facultatif)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you want to reply (optional)"
+          }
+        }
+      }
+    },
+    "Chaleureuse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm"
+          }
+        }
+      }
+    },
+    "Chemin de fichier ou de dossier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File or folder path"
+          }
+        }
+      }
+    },
+    "Chinois": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chinese"
+          }
+        }
+      }
+    },
+    "Choisir dans le dossier Applications…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose from the Applications folder…"
+          }
+        }
+      }
+    },
+    "Clair": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "Claude": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude"
+          }
+        }
+      }
+    },
+    "Claude a refusé de traiter ce texte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude declined to process this text."
+          }
+        }
+      }
+    },
+    "Claude a répondu : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude replied: %@"
+          }
+        }
+      }
+    },
+    "Claude est surchargé : réessaie dans un instant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude is overloaded: try again in a moment."
+          }
+        }
+      }
+    },
+    "Clavier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard"
+          }
+        }
+      }
+    },
+    "Clique puis tape la combinaison (avec ⌘, ⌥ ou ⌃). Esc pour annuler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click, then type the combination (with ⌘, ⌥ or ⌃). Esc to cancel."
+          }
+        }
+      }
+    },
+    "Clé API": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API key"
+          }
+        }
+      }
+    },
+    "Clé API Claude invalide.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid Claude API key."
+          }
+        }
+      }
+    },
+    "Clé API du serveur local refusée. Vérifie-la dans Réglages → IA.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local server rejected the API key. Check it in Settings → AI."
+          }
+        }
+      }
+    },
+    "Coche les actions à afficher et fais-les glisser pour changer l'ordre. Chacune n'apparaît que quand elle a du sens (ex. « Couper » dans un champ modifiable).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the actions to show and drag them to change the order. Each one only appears when it makes sense (e.g. “Cut” in an editable field)."
+          }
+        }
+      }
+    },
+    "Colle le message auquel répondre, ou capture-le avec ⌃⌘T…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste the message to reply to, or capture it with ⌃⌘T…"
+          }
+        }
+      }
+    },
+    "Coller": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste"
+          }
+        }
+      }
+    },
+    "Coller (⌃V)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste (⌃V)"
+          }
+        }
+      }
+    },
+    "Combinaison": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shortcut"
+          }
+        }
+      }
+    },
+    "Complète": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete"
+          }
+        }
+      }
+    },
+    "Copier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "Copié": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        }
+      }
+    },
+    "Copié : colle-le dans Excel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied: paste it into Excel"
+          }
+        }
+      }
+    },
+    "Copié en texte brut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied as plain text"
+          }
+        }
+      }
+    },
+    "Correcteur de macOS, hors ligne · ⇧ : copier la correction": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS spell checker, offline · ⇧: copy the correction"
+          }
+        }
+      }
+    },
+    "Correction copiée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction copied"
+          }
+        }
+      }
+    },
+    "Corrections, traductions, réponses proposées… à retrouver avec ⌘Y ou l'horloge. Gardé uniquement sur ce Mac (%lld derniers).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrections, translations, suggested replies… find them again with ⌘Y or the clock. Kept only on this Mac (last %lld)."
+          }
+        }
+      }
+    },
+    "Corrige toutes les fautes d'orthographe, de grammaire, de conjugaison, d'accord et de ponctuation. Garde exactement la même langue, le même ton, le même sens et la même mise en forme. Ne change rien d'autre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix every spelling, grammar, conjugation, agreement and punctuation mistake. Keep exactly the same language, tone, meaning and formatting. Change nothing else."
+          }
+        }
+      }
+    },
+    "Corriger": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix"
+          }
+        }
+      }
+    },
+    "Couleur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Color"
+          }
+        }
+      }
+    },
+    "Couper": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cut"
+          }
+        }
+      }
+    },
+    "Courte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short"
+          }
+        }
+      }
+    },
+    "Crochets": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brackets"
+          }
+        }
+      }
+    },
+    "Créer une clé API sur console.anthropic.com": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an API key on console.anthropic.com"
+          }
+        }
+      }
+    },
+    "Curseur magique": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magic cursor"
+          }
+        }
+      }
+    },
+    "Dans un champ modifiable · ⇧ : texte brut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In an editable field · ⇧: plain text"
+          }
+        }
+      }
+    },
+    "Demande quelque chose… ex. « Rédige un mail pour décaler la réunion à jeudi »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask anything… e.g. “Write an email to move the meeting to Thursday”"
+          }
+        }
+      }
+    },
+    "Demander": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask"
+          }
+        }
+      }
+    },
+    "Différences": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Differences"
+          }
+        }
+      }
+    },
+    "Dès qu'une sélection apparaît ou que « Écrire » s'ouvre, SnapBar demande au serveur de recharger le modèle s'il dort : la réponse arrive sans les 5 à 10 s de réveil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As soon as a selection appears or “Write” opens, SnapBar asks the server to reload the model if it is asleep: the answer arrives without the 5–10 s wake-up."
+          }
+        }
+      }
+    },
+    "Définir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Define"
+          }
+        }
+      }
+    },
+    "Définition copiée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Definition copied"
+          }
+        }
+      }
+    },
+    "E-mail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        }
+      }
+    },
+    "Effacer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        }
+      }
+    },
+    "Effacer l'historique…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear history…"
+          }
+        }
+      }
+    },
+    "Effacer tout l'historique ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the whole history?"
+          }
+        }
+      }
+    },
+    "En anglais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To English"
+          }
+        }
+      }
+    },
+    "En dessous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below"
+          }
+        }
+      }
+    },
+    "En français": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To French"
+          }
+        }
+      }
+    },
+    "En pause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "Enregistrement de l'écran": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Recording"
+          }
+        }
+      }
+    },
+    "Enregistrer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Enregistrée dans le trousseau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the keychain"
+          }
+        }
+      }
+    },
+    "Entoure le texte à lire  ·  esc pour annuler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw around the text to read  ·  esc to cancel"
+          }
+        }
+      }
+    },
+    "Entoure une zone de l'écran : le texte est lu sur ton Mac (sans Internet) et s'ouvre dans la fenêtre « Écrire ». Idéal pour Windows App, les images et les PDF scannés.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw around an area of the screen: the text is read on your Mac (no Internet) and opens in the “Write” window. Ideal for Windows App, images and scanned PDFs."
+          }
+        }
+      }
+    },
+    "Envoyer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        }
+      }
+    },
+    "Envoyé au Calendrier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to Calendar"
+          }
+        }
+      }
+    },
+    "Espace": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Space"
+          }
+        }
+      }
+    },
+    "Espagnol": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanish"
+          }
+        }
+      }
+    },
+    "Ex. « Rédige une réponse polie et brève à ce message, en français. » Le texte sélectionné est envoyé avec cette instruction.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E.g. “Write a short, polite reply to this message, in English.” The selected text is sent with this instruction."
+          }
+        }
+      }
+    },
+    "Explique simplement, en français, ce que veut dire ce texte, comme à quelqu'un qui découvre le sujet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain simply, in English, what this text means, as if to someone new to the subject."
+          }
+        }
+      }
+    },
+    "Expliquer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explain"
+          }
+        }
+      }
+    },
+    "Facultative": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional"
+          }
+        }
+      }
+    },
+    "Fenêtre « Écrire »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Write” window"
+          }
+        }
+      }
+    },
+    "Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder"
+          }
+        }
+      }
+    },
+    "Fonctionnement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How it works"
+          }
+        }
+      }
+    },
+    "Français": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "French"
+          }
+        }
+      }
+    },
+    "Garder l'historique des résultats": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep a history of results"
+          }
+        }
+      }
+    },
+    "Grande": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        }
+      }
+    },
+    "Général": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
+          }
+        }
+      }
+    },
+    "Historique (⌘Y)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History (⌘Y)"
+          }
+        }
+      }
+    },
+    "Historique : %lld résultat(s)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History: %lld result(s)"
+          }
+        }
+      }
+    },
+    "Historique…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History…"
+          }
+        }
+      }
+    },
+    "IA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI"
+          }
+        }
+      }
+    },
+    "Icône": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icon"
+          }
+        }
+      }
+    },
+    "Icône de la barre des menus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu bar icon"
+          }
+        }
+      }
+    },
+    "Impossible de joindre Claude. Vérifie ta connexion Internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach Claude. Check your Internet connection."
+          }
+        }
+      }
+    },
+    "Instruction pour l'IA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instruction for the AI"
+          }
+        }
+      }
+    },
+    "Insérer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert"
+          }
+        }
+      }
+    },
+    "Insérer dans %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert into %@"
+          }
+        }
+      }
+    },
+    "Insérer dans Windows App": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insert into Windows App"
+          }
+        }
+      }
+    },
+    "Italien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italian"
+          }
+        }
+      }
+    },
+    "La barre n'apparaît pas automatiquement dans ces apps (le raccourci clavier fonctionne toujours).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bar doesn't appear automatically in these apps (the keyboard shortcut still works)."
+          }
+        }
+      }
+    },
+    "Lancer SnapBar au démarrage du Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Launch SnapBar at login"
+          }
+        }
+      }
+    },
+    "Le modèle a mis trop de temps à répondre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model took too long to answer."
+          }
+        }
+      }
+    },
+    "Le modèle a renvoyé une réponse vide.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned an empty answer."
+          }
+        }
+      }
+    },
+    "Le modèle n'a pas proposé de réponse. Réessaie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model didn't suggest any reply. Try again."
+          }
+        }
+      }
+    },
+    "Le raccourci affiche la barre pour ta sélection. Ensuite : ← → pour choisir, ↩ pour valider, esc pour fermer. Maintiens ⌘ pendant une sélection à la souris pour ne pas afficher la barre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shortcut shows the bar for your selection. Then: ← → to choose, ↩ to confirm, esc to close. Hold ⌘ while selecting with the mouse to keep the bar hidden."
+          }
+        }
+      }
+    },
+    "Le serveur local a répondu : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local server replied: %@"
+          }
+        }
+      }
+    },
+    "Le serveur local a répondu : erreur HTTP %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local server replied: HTTP error %lld"
+          }
+        }
+      }
+    },
+    "Le serveur local ne répond pas. Lance Splash (ou ton serveur), puis réessaie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local server isn't responding. Start Splash (or your server), then try again."
+          }
+        }
+      }
+    },
+    "Le texte est envoyé à l'API Claude d'Anthropic (payant à l'usage).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text is sent to Anthropic's Claude API (pay as you go)."
+          }
+        }
+      }
+    },
+    "Les résultats enregistrés seront supprimés de ce Mac. Cette action est définitive.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved results will be deleted from this Mac. This can't be undone."
+          }
+        }
+      }
+    },
+    "Lien copié": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link copied"
+          }
+        }
+      }
+    },
+    "Liens copiés": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links copied"
+          }
+        }
+      }
+    },
+    "Liens dans la sélection · ⇧ : en arrière-plan · ⌥ : copier les liens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links in the selection · ⇧: in the background · ⌥: copy the links"
+          }
+        }
+      }
+    },
+    "Maintiens le clic ½ seconde dans un champ de texte : la barre propose « Coller ».": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hold the click for ½ second in a text field: the bar offers “Paste”."
+          }
+        }
+      }
+    },
+    "Message reçu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Received message"
+          }
+        }
+      }
+    },
+    "Mode compatibilité": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compatibility mode"
+          }
+        }
+      }
+    },
+    "Modifier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Modèle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        }
+      }
+    },
+    "Modèle local": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local model"
+          }
+        }
+      }
+    },
+    "Monogramme S": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monogram S"
+          }
+        }
+      }
+    },
+    "Mot du dictionnaire · ⇧ : copier la définition": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dictionary word · ⇧: copy the definition"
+          }
+        }
+      }
+    },
+    "Moteur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engine"
+          }
+        }
+      }
+    },
+    "Moteur de recherche": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search engine"
+          }
+        }
+      }
+    },
+    "Nom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Normale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medium"
+          }
+        }
+      }
+    },
+    "Nouvelle action IA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New AI action"
+          }
+        }
+      }
+    },
+    "Nécessaire pour lire la sélection et coller le texte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required to read the selection and paste text."
+          }
+        }
+      }
+    },
+    "Nécessaire pour lire le texte à l'écran. Relance SnapBar après l'avoir accordé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required to read text on screen. Relaunch SnapBar after granting it."
+          }
+        }
+      }
+    },
+    "Orthographe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelling"
+          }
+        }
+      }
+    },
+    "Orthographe corrigée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spelling fixed"
+          }
+        }
+      }
+    },
+    "Ouvert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opened"
+          }
+        }
+      }
+    },
+    "Ouvre la sélection dans la fenêtre « Écrire » (⌃⌘E) pour la retravailler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the selection in the “Write” window (⌃⌘E) to rework it"
+          }
+        }
+      }
+    },
+    "Ouvre le panneau de l'assistant IA": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the AI assistant panel"
+          }
+        }
+      }
+    },
+    "Ouvrir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "Ouvrir (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open (%lld)"
+          }
+        }
+      }
+    },
+    "Ouvrir le tableau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the table"
+          }
+        }
+      }
+    },
+    "Ouvrir les Réglages": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Pas de connexion Internet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Internet connection."
+          }
+        }
+      }
+    },
+    "Permission": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission"
+          }
+        }
+      }
+    },
+    "Perso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom"
+          }
+        }
+      }
+    },
+    "Personnalisé…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom…"
+          }
+        }
+      }
+    },
+    "Petite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        }
+      }
+    },
+    "Plus chaleureux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warmer"
+          }
+        }
+      }
+    },
+    "Plus court": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorter"
+          }
+        }
+      }
+    },
+    "Plus formel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More formal"
+          }
+        }
+      }
+    },
+    "Portugais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portuguese"
+          }
+        }
+      }
+    },
+    "Position": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Pour lire le texte d'une zone de l'écran, SnapBar a besoin de la permission « Enregistrement de l'écran ». Active SnapBar dans la liste des Réglages Système. macOS demandera ensuite de quitter et rouvrir SnapBar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To read the text in an area of the screen, SnapBar needs the “Screen Recording” permission. Turn on SnapBar in the System Settings list. macOS will then ask you to quit and reopen SnapBar."
+          }
+        }
+      }
+    },
+    "Proposer 3 réponses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest 3 replies"
+          }
+        }
+      }
+    },
+    "Quitter SnapBar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit SnapBar"
+          }
+        }
+      }
+    },
+    "Raccourci clavier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard shortcut"
+          }
+        }
+      }
+    },
+    "Raccourci « Capturer le texte »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Capture text” shortcut"
+          }
+        }
+      }
+    },
+    "Raccourci « Écrire »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Write” shortcut"
+          }
+        }
+      }
+    },
+    "Raccourcir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorten"
+          }
+        }
+      }
+    },
+    "Raccourcis ce texte en gardant l'essentiel, dans la même langue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorten this text while keeping the essentials, in the same language."
+          }
+        }
+      }
+    },
+    "Raccourcis le texte en gardant l'essentiel du message, dans la même langue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shorten the text while keeping the essence of the message, in the same language."
+          }
+        }
+      }
+    },
+    "Recherche et traduction": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search and translation"
+          }
+        }
+      }
+    },
+    "Rechercher": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "Rechercher dans l'historique…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search the history…"
+          }
+        }
+      }
+    },
+    "Reformule le texte pour qu'il soit plus clair et plus fluide, dans la même langue, en gardant le sens.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rephrase the text to make it clearer and smoother, in the same language, keeping the meaning."
+          }
+        }
+      }
+    },
+    "Reformuler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rephrase"
+          }
+        }
+      }
+    },
+    "Remplace le texte sélectionné": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces the selected text"
+          }
+        }
+      }
+    },
+    "Remplacer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        }
+      }
+    },
+    "Rendez-vous": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appointment"
+          }
+        }
+      }
+    },
+    "Rendez-vous %@.ics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appointment %@.ics"
+          }
+        }
+      }
+    },
+    "Reprendre le texte sélectionné": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the selected text"
+          }
+        }
+      }
+    },
+    "Retirer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "Retirer de l'historique": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from history"
+          }
+        }
+      }
+    },
+    "Retirer de la barre principale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from the main bar"
+          }
+        }
+      }
+    },
+    "Rien pour l'instant : tes corrections, traductions et réponses apparaîtront ici.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing yet: your corrections, translations and replies will appear here."
+          }
+        }
+      }
+    },
+    "Rédaction": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing"
+          }
+        }
+      }
+    },
+    "Rédaction des réponses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing the replies"
+          }
+        }
+      }
+    },
+    "Rédige une réponse courte et polie à ce message, dans sa langue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a short, polite reply to this message, in its language."
+          }
+        }
+      }
+    },
+    "Réessayer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "Réglages…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings…"
+          }
+        }
+      }
+    },
+    "Répondre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply"
+          }
+        }
+      }
+    },
+    "Réponse": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply"
+          }
+        }
+      }
+    },
+    "Réponse %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply %lld"
+          }
+        }
+      }
+    },
+    "Réponse du serveur local illisible.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unreadable response from the local server."
+          }
+        }
+      }
+    },
+    "Réponse · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply · %@"
+          }
+        }
+      }
+    },
+    "Réponses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replies"
+          }
+        }
+      }
+    },
+    "Résultat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Result"
+          }
+        }
+      }
+    },
+    "Résume le texte en français, en quelques phrases claires (ou une courte liste à puces si c'est plus lisible).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarize the text in English, in a few clear sentences (or a short bullet list if that's easier to read)."
+          }
+        }
+      }
+    },
+    "Résumer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarize"
+          }
+        }
+      }
+    },
+    "Réveiller le modèle à l'avance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wake the model up in advance"
+          }
+        }
+      }
+    },
+    "Réécris ce texte sur un ton plus chaleureux et amical, dans la même langue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewrite this text in a warmer, friendlier tone, in the same language."
+          }
+        }
+      }
+    },
+    "Réécris ce texte sur un ton plus formel et professionnel, dans la même langue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewrite this text in a more formal, professional tone, in the same language."
+          }
+        }
+      }
+    },
+    "Réécris le texte dans un ton professionnel, clair et courtois, dans la même langue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rewrite the text in a professional, clear and courteous tone, in the same language."
+          }
+        }
+      }
+    },
+    "S'affiche dans une carte (avec Copier)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown in a card (with Copy)"
+          }
+        }
+      }
+    },
+    "S'ouvre en mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens in mode"
+          }
+        }
+      }
+    },
+    "Sans nom": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Untitled"
+          }
+        }
+      }
+    },
+    "Serveur local (compatible OpenAI)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local server (OpenAI-compatible)"
+          }
+        }
+      }
+    },
+    "Si du texte est sélectionné à l'ouverture, il est placé dans la fenêtre.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If text is selected when it opens, it is placed in the window."
+          }
+        }
+      }
+    },
+    "Si le presse-papiers contient du texte · ⇧ : sans mise en forme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the clipboard contains text · ⇧: without formatting"
+          }
+        }
+      }
+    },
+    "SnapBar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SnapBar"
+          }
+        }
+      }
+    },
+    "SnapBar activé": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SnapBar on"
+          }
+        }
+      }
+    },
+    "Sombre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "Supprimer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Sélectionne du texte dans n'importe quelle app :\ncopier, chercher, traduire, corriger avec l'IA.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select text in any app:\ncopy, search, translate, fix with AI."
+          }
+        }
+      }
+    },
+    "Sélectionne du texte n'importe où : les actions apparaissent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select text anywhere: the actions appear."
+          }
+        }
+      }
+    },
+    "Tableau %@.csv": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table %@.csv"
+          }
+        }
+      }
+    },
+    "Tableau %lld × %lld · copier pour Excel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Table %lld × %lld · copy for Excel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Tableau %1$lld × %2$lld · copier pour Excel"
+          }
+        }
+      }
+    },
+    "Taille": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "Tape ta combinaison…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type your combination…"
+          }
+        }
+      }
+    },
+    "Taper le texte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type the text"
+          }
+        }
+      }
+    },
+    "Tester la connexion": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test connection"
+          }
+        }
+      }
+    },
+    "Texte final": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Final text"
+          }
+        }
+      }
+    },
+    "Texte lu sur l'écran : vérifie-le, puis corrige-le ou transforme-le.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text read from the screen: check it, then fix or transform it."
+          }
+        }
+      }
+    },
+    "Texte sélectionné": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected text"
+          }
+        }
+      }
+    },
+    "Thème": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        }
+      }
+    },
+    "Ton modèle tourne sur ce Mac : gratuit et privé, rien ne sort de ta machine.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your model runs on this Mac: free and private, nothing leaves your machine."
+          }
+        }
+      }
+    },
+    "Ton pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro tone"
+          }
+        }
+      }
+    },
+    "Traduction (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translation (%@)"
+          }
+        }
+      }
+    },
+    "Traduire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate"
+          }
+        }
+      }
+    },
+    "Traduire vers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate into"
+          }
+        }
+      }
+    },
+    "Traduis ce texte en anglais naturel.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate this text into natural English."
+          }
+        }
+      }
+    },
+    "Traduis le texte en %@, de façon naturelle et correcte. Si le texte est déjà en %@, traduis-le en %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate the text into %1$@, naturally and correctly. If the text is already in %2$@, translate it into %3$@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Traduis le texte en %1$@, de façon naturelle et correcte. Si le texte est déjà en %2$@, traduis-le en %3$@."
+          }
+        }
+      }
+    },
+    "Traduis le texte en anglais naturel et correct.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate the text into natural, correct English."
+          }
+        }
+      }
+    },
+    "Traduis le texte en français naturel et correct.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Translate the text into natural, correct French."
+          }
+        }
+      }
+    },
+    "Trop de requêtes : réessaie dans un instant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too many requests: try again in a moment."
+          }
+        }
+      }
+    },
+    "Trouvé dans la capture": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Found in the capture"
+          }
+        }
+      }
+    },
+    "Une fenêtre pour écrire librement, corriger ou transformer un texte avec l'IA, ou lui demander de rédiger. « Insérer » colle le résultat dans l'app où tu étais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A window to write freely, fix or transform text with AI, or ask it to draft something. “Insert” pastes the result into the app you were in."
+          }
+        }
+      }
+    },
+    "Utilise ⌘C pour lire la sélection dans les apps qui ne la partagent pas (navigateurs…).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uses ⌘C to read the selection in apps that don't share it (browsers…)."
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "anglais": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "choisis-en une": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pick one"
+          }
+        }
+      }
+    },
+    "esc annuler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esc cancel"
+          }
+        }
+      }
+    },
+    "esc fermer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esc close"
+          }
+        }
+      }
+    },
+    "ex. Répondre poliment": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Reply politely"
+          }
+        }
+      }
+    },
+    "ex. « oui, mais plutôt jeudi » — vide : 3 propositions (accepter, décliner, préciser)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. “yes, but Thursday instead” — empty: 3 suggestions (accept, decline, ask for details)"
+          }
+        }
+      }
+    },
+    "français": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "French"
+          }
+        }
+      }
+    },
+    "https://exemple.com/search?q=***": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://example.com/search?q=***"
+          }
+        }
+      }
+    },
+    "« Taper le texte » marche même si le presse-papiers est bloqué, mais c'est plus lent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Type the text” works even when the clipboard is blocked, but it's slower."
+          }
+        }
+      }
+    },
+    "À partir de : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Based on: %@"
+          }
+        }
+      }
+    },
+    "À propos": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        }
+      }
+    },
+    "Ça marche : « %@ »": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It works: “%@”"
+          }
+        }
+      }
+    },
+    "Écran introuvable.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen not found."
+          }
+        }
+      }
+    },
+    "Écrire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write"
+          }
+        }
+      }
+    },
+    "Écrire… (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write… (%@)"
+          }
+        }
+      }
+    },
+    "Écris ou colle ton texte…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type or paste your text…"
+          }
+        }
+      }
+    },
+    "à l'instant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "just now"
+          }
+        }
+      }
+    },
+    "↑ récents": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↑ recent"
+          }
+        }
+      }
+    },
+    "↩ copier · esc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ copy · esc"
+          }
+        }
+      }
+    },
+    "↩ envoyer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ send"
+          }
+        }
+      }
+    },
+    "↩ insérer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ insert"
+          }
+        }
+      }
+    },
+    "↩ ouvrir le premier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ open the first"
+          }
+        }
+      }
+    },
+    "↩ première": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ first"
+          }
+        }
+      }
+    },
+    "↩ remplacer · ⌘C copier · esc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ replace · ⌘C copy · esc"
+          }
+        }
+      }
+    },
+    "↩ réessayer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "↩ try again"
+          }
+        }
+      }
+    },
+    "⇥ Répondre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇥ Reply"
+          }
+        }
+      }
+    },
+    "⇥ mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇥ mode"
+          }
+        }
+      }
+    },
+    "⇥ Écrire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇥ Write"
+          }
+        }
+      }
+    },
+    "⇧ : copie en texte brut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧: copy as plain text"
+          }
+        }
+      }
+    },
+    "⇧ : en arrière-plan · ⌥ : expression exacte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧: in the background · ⌥: exact phrase"
+          }
+        }
+      }
+    },
+    "⇧↩ copier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧↩ copy"
+          }
+        }
+      }
+    },
+    "⇧↩ nouvelle ligne": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⇧↩ new line"
+          }
+        }
+      }
+    },
+    "⌘1–3 choisir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘1–3 choose"
+          }
+        }
+      }
+    },
+    "⌘1–4 retouche": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘1–4 refine"
+          }
+        }
+      }
+    },
+    "⌘1–9 action": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘1–9 action"
+          }
+        }
+      }
+    },
+    "⌘1–9 ouvrir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘1–9 open"
+          }
+        }
+      }
+    },
+    "⌘C copier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘C copy"
+          }
+        }
+      }
+    },
+    "⌘C copier le premier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘C copy the first"
+          }
+        }
+      }
+    },
+    "⌘E modifier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘E edit"
+          }
+        }
+      }
+    },
+    "⌘R 3 autres": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘R 3 more"
+          }
+        }
+      }
+    },
+    "⌘R réessayer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘R try again"
+          }
+        }
+      }
+    },
+    "⌘Y / esc retour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘Y / esc back"
+          }
+        }
+      }
+    },
+    "⌘Y historique": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘Y history"
+          }
+        }
+      }
+    },
+    "⌘↩": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘↩"
+          }
+        }
+      }
+    },
+    "⌘↩ corriger": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘↩ fix"
+          }
+        }
+      }
+    },
+    "⌘↩ proposer 3 réponses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌘↩ suggest 3 replies"
+          }
+        }
+      }
+    },
+    "⌥↩ insérer tel quel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⌥↩ insert as is"
+          }
+        }
+      }
+    },
+    "⚠︎ Autoriser l'accessibilité…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⚠︎ Allow accessibility…"
+          }
+        }
+      }
+    },
+    "📌 Épingle une action pour l'avoir directement dans la barre (ex. « Corriger »).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📌 Pin an action to have it directly in the bar (e.g. “Fix”)."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -158,7 +158,7 @@ final class BarModel {
             case .cut where hasSelection && selection.isEditable: add { $0.cut() }
             case .paste where context.pasteboardHasText && selection.mayBeEditable: add { $0.paste() }
             case .openLinks where !context.links.isEmpty:
-                add(context.links.count > 1 ? "Ouvrir (\(context.links.count))" : nil) { $0.openLinks() }
+                add(context.links.count > 1 ? String(localized: "Ouvrir (\(context.links.count))") : nil) { $0.openLinks() }
             case .email where context.email != nil: add { $0.writeEmail() }
             case .define where context.definition != nil: add { $0.define() }
             case .reveal where context.fileURL != nil: add { $0.reveal() }
@@ -178,7 +178,7 @@ final class BarModel {
                     ) { [weak self] in self?.run(item) })
                 }
                 items.append(BarItem(
-                    id: "ai", icon: "sparkles", title: "IA", gradient: true, separatorBefore: pinned.isEmpty
+                    id: "ai", icon: "sparkles", title: String(localized: "IA"), gradient: true, separatorBefore: pinned.isEmpty
                 ) { [weak self] in self?.showAI() })
             default:
                 break
@@ -247,14 +247,14 @@ final class BarModel {
     func copy() {
         if flags.contains(.shift) {
             writePlain(selection.text)
-            toast("Copié en texte brut")
+            toast(String(localized: "Copié en texte brut"))
             return
         }
         // ⌘C dans l'app : garde la mise en forme.
         releaseKeyboard()
         later { [weak self] in
             TextInjector.copy()
-            self?.toast("Copié")
+            self?.toast(String(localized: "Copié"))
         }
     }
 
@@ -284,7 +284,7 @@ final class BarModel {
     func openLinks() {
         if flags.contains(.option) {
             writePlain(context.links.map(\.absoluteString).joined(separator: "\n"))
-            toast(context.links.count > 1 ? "Liens copiés" : "Lien copié")
+            toast(context.links.count > 1 ? String(localized: "Liens copiés") : String(localized: "Lien copié"))
             return
         }
         let background = flags.contains(.shift)
@@ -301,7 +301,7 @@ final class BarModel {
     func define() {
         if flags.contains(.shift), let definition = context.definition {
             writePlain(definition)
-            toast("Définition copiée")
+            toast(String(localized: "Définition copiée"))
             return
         }
         hideAnimated()
@@ -337,11 +337,13 @@ final class BarModel {
             return
         }
         let language = Languages.name(target).lowercased()
-        let fallback = target == "en" ? "français" : "anglais"
+        let fallback = target == "en" ? String(localized: "français") : String(localized: "anglais")
         let item = AIItem(
-            id: "translate", title: "Traduction (\(language))", icon: "character.bubble", tint: "teal",
-            instruction: "Traduis le texte en \(language), de façon naturelle et correcte. "
-                + "Si le texte est déjà en \(language), traduis-le en \(fallback).",
+            id: "translate", title: String(localized: "Traduction (\(language))"), icon: "character.bubble", tint: "teal",
+            instruction: String(localized: """
+            Traduis le texte en \(language), de façon naturelle et correcte. Si le texte est déjà en \
+            \(language), traduis-le en \(fallback).
+            """),
             replaces: true
         )
         run(item, forceCard: true)
@@ -350,14 +352,14 @@ final class BarModel {
     func spellCheck() {
         let fixed = SpellCorrector.correct(selection.text)
         if fixed == selection.text {
-            toast("Aucune faute détectée")
+            toast(String(localized: "Aucune faute détectée"))
         } else if flags.contains(.shift) {
             writePlain(fixed)
-            toast("Correction copiée")
+            toast(String(localized: "Correction copiée"))
         } else if selection.isEditable {
             replaceSelection(with: fixed)
         } else {
-            let header = BarHeader(title: "Orthographe corrigée", icon: "textformat.abc", tint: .green)
+            let header = BarHeader(title: String(localized: "Orthographe corrigée"), icon: "textformat.abc", tint: .green)
             setMode(.result(header, text: fixed, canReplace: selection.mayBeEditable))
         }
     }

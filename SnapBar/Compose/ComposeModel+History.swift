@@ -30,7 +30,7 @@ extension ComposeModel {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.setString(entry.output, forType: .string)
-        flashMessage = "Copié"
+        flashMessage = String(localized: "Copié")
         flashedItemID = entry.id.uuidString
         Task {
             try? await Task.sleep(for: .seconds(1.4))

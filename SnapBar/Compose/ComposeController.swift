@@ -138,8 +138,8 @@ final class ComposeController {
         target = app
         let extracted = Extractor.items(text: text, table: table)
         let notice = text.isEmpty
-            ? "Aucun texte trouvé dans la zone. Réessaie avec une zone plus grande ou plus nette."
-            : "Texte lu sur l'écran : vérifie-le, puis corrige-le ou transforme-le."
+            ? String(localized: "Aucun texte trouvé dans la zone. Réessaie avec une zone plus grande ou plus nette.")
+            : String(localized: "Texte lu sur l'écran : vérifie-le, puis corrige-le ou transforme-le.")
         model.prepare(selection: text, appName: app?.localizedName, notice: notice, extracted: extracted)
         show()
     }

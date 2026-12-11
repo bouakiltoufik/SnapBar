@@ -9,7 +9,7 @@ enum AIProvider: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .local: "Modèle local"
+        case .local: String(localized: "Modèle local")
         case .claude: "Claude"
         }
     }
@@ -38,7 +38,7 @@ enum SearchEngine: String, CaseIterable, Identifiable {
         case .ecosia: "Ecosia"
         case .startpage: "Startpage"
         case .kagi: "Kagi"
-        case .custom: "Personnalisé…"
+        case .custom: String(localized: "Personnalisé…")
         }
     }
 
@@ -187,8 +187,14 @@ enum Prefs {
 /// Langues proposées pour la traduction.
 enum Languages {
     static let all: [(code: String, name: String)] = [
-        ("fr", "Français"), ("en", "Anglais"), ("ar", "Arabe"), ("es", "Espagnol"),
-        ("de", "Allemand"), ("it", "Italien"), ("pt", "Portugais"), ("zh", "Chinois"),
+        ("fr", String(localized: "Français")), ("en", String(localized: "Anglais")), ("ar", String(localized: "Arabe")), (
+            "es",
+            String(localized: "Espagnol")
+        ),
+        ("de", String(localized: "Allemand")), ("it", String(localized: "Italien")), ("pt", String(localized: "Portugais")), (
+            "zh",
+            String(localized: "Chinois")
+        ),
     ]
 
     static func name(_ code: String) -> String {

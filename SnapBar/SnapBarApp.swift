@@ -5,12 +5,13 @@ import SwiftUI
 struct SnapBarApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @AppStorage(Prefs.enabled) private var enabled = true
+    @AppStorage(Prefs.menuBarIcon) private var menuBarIcon = MenuBarIconStyle.selection.rawValue
 
     var body: some Scene {
         MenuBarExtra {
             MenuBarContent(state: AppState.shared)
         } label: {
-            Image(nsImage: MenuBarIcon.image(enabled: enabled))
+            Image(nsImage: MenuBarIcon.image(style: MenuBarIconStyle(rawValue: menuBarIcon) ?? .selection, enabled: enabled))
         }
         Settings {
             SettingsView(state: AppState.shared)

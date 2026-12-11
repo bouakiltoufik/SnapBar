@@ -31,6 +31,7 @@ struct GeneralSettings: View {
     @AppStorage(Prefs.barSize) private var barSize = "medium"
     @AppStorage(Prefs.theme) private var theme = "dark"
     @AppStorage(Prefs.position) private var position = "above"
+    @AppStorage(Prefs.menuBarIcon) private var menuBarIcon = MenuBarIconStyle.selection.rawValue
     @AppStorage(Prefs.searchEngine) private var searchEngine = SearchEngine.google.rawValue
     @AppStorage(Prefs.customSearchURL) private var customSearchURL = ""
     @AppStorage(Prefs.translateTarget) private var translateTarget = "fr"
@@ -87,6 +88,16 @@ struct GeneralSettings: View {
                     Text("En dessous").tag("below")
                 }
                 .pickerStyle(.segmented)
+                Picker("Icône de la barre des menus", selection: $menuBarIcon) {
+                    ForEach(MenuBarIconStyle.allCases) { style in
+                        Label {
+                            Text(style.title)
+                        } icon: {
+                            Image(nsImage: MenuBarIcon.image(style: style, enabled: true))
+                        }
+                        .tag(style.rawValue)
+                    }
+                }
             }
 
             Section("Recherche et traduction") {

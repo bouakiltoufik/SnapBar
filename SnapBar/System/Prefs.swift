@@ -88,6 +88,7 @@ enum Prefs {
     static let hotkeyDisplay = "hotkeyDisplay"
     static let longPressPaste = "longPressPaste"
     static let barSize = "barSize"
+    static let menuBarIcon = "menuBarIcon"
     static let theme = "theme"
     static let position = "position"
 

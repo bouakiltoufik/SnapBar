@@ -32,5 +32,5 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - Les clés API vont uniquement dans le trousseau, jamais dans le code ni UserDefaults.
 - Design : barre floutée (.hudWindow en sombre, .popover en clair), couleurs `.primary` (jamais `.white` sauf sur fond coloré), SF Symbols, animations courtes (≤ 0,2 s).
 - Icône d'app : `swift scripts/make-app-icon.swift icone.png`, puis redimensionner dans `Assets.xcassets/AppIcon.appiconset`.
-- Images du README (`docs/images/`) : composées à partir des captures `-SnapBarSnapshots` (fichiers `raw-*.png` et `settings-*.png`).
+- Images du README : françaises dans `docs/images/`, anglaises dans `docs/images/en/`. Pour les refaire : captures `--args -AppleLanguages "(en)" -AppleLocale en_US -SnapBarSnapshots <dossier>` (textes d'exemple dans `System/DemoContent.swift`, fictifs), puis `swift scripts/make-readme-images.swift <dossier> docs/images/en en` (ou `fr` vers `docs/images`), puis `pngquant --quality 80-95 --force --ext .png` sur les images.
 - Captures de contrôle : `open -W build/Build/Products/Debug/SnapBar.app --args -SnapBarSnapshots <dossier>`.

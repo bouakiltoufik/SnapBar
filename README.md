@@ -22,11 +22,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/hero.png" alt="The SnapBar bar above some selected text">
+  <img src="docs/images/en/hero.png" alt="The SnapBar bar above some selected text">
 </p>
 
 > [!NOTE]
-> SnapBar follows your Mac's language: it runs in **English** or **French**. The screenshots below show the French interface.
+> SnapBar follows your Mac's language: it runs in **English** or **French**.
 
 ---
 
@@ -79,8 +79,8 @@ The **AI** button opens the AI actions panel. The result **replaces** the select
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/scene-ai.png" alt="AI assistant panel"></td>
-    <td width="50%"><img src="docs/images/scene-correct.png" alt="Result card after a correction"></td>
+    <td width="50%"><img src="docs/images/en/scene-ai.png" alt="AI assistant panel"></td>
+    <td width="50%"><img src="docs/images/en/scene-correct.png" alt="Result card after a correction"></td>
   </tr>
   <tr>
     <td align="center"><sub>The AI panel and its actions</sub></td>
@@ -94,7 +94,7 @@ The **AI** button opens the AI actions panel. The result **replaces** the select
 - **Reply**: on a selected message, opens the “Write” window with 3 ready-made replies.
 
 <p align="center">
-  <img src="docs/images/scene-translate.png" alt="Translation shown in the bar" width="80%">
+  <img src="docs/images/en/scene-translate.png" alt="Translation shown in the bar" width="80%">
 </p>
 
 ---
@@ -104,7 +104,7 @@ The **AI** button opens the AI actions panel. The result **replaces** the select
 Press **⌃⌘E** (or the **Write** button in the bar, with text selected): a Spotlight-style window opens at the top of the screen. The app you were in keeps focus: **“Insert”** pastes the result into it.
 
 <p align="center">
-  <img src="docs/images/scene-compose.png" alt="Write window with the grid of AI actions" width="80%">
+  <img src="docs/images/en/scene-compose.png" alt="Write window with the grid of AI actions" width="80%">
 </p>
 
 Three modes, chosen at the top (or with ⇥):
@@ -116,7 +116,7 @@ Three modes, chosen at the top (or with ⇥):
 | **Reply** | Paste a message you received: SnapBar suggests **3 replies** (accept, decline, ask for details). Write in a few words what you want to say (“yes but Monday”) to get 3 variants: short, complete, warm. |
 
 <p align="center">
-  <img src="docs/images/scene-reply.png" alt="Three suggested replies to a message" width="80%">
+  <img src="docs/images/en/scene-reply.png" alt="Three suggested replies to a message" width="80%">
 </p>
 
 - The text **streams in** while the AI writes.
@@ -140,7 +140,7 @@ SnapBar also spots what the capture contains and offers it in one click:
 | **Link** | opens it |
 
 <p align="center">
-  <img src="docs/images/scene-extract.png" alt="Information spotted in a capture: table, appointment, address, phone" width="80%">
+  <img src="docs/images/en/scene-extract.png" alt="Information spotted in a capture: table, appointment, address, phone" width="80%">
 </p>
 
 ---
@@ -150,7 +150,7 @@ SnapBar also spots what the capture contains and offers it in one click:
 Everything the AI produced (corrections, translations, suggested replies…), from the bar as well as from the “Write” window, ends up in the **history**: **⌘Y**, the clock button in the window, or **History…** in the menu.
 
 <p align="center">
-  <img src="docs/images/scene-history.png" alt="History of results with search" width="80%">
+  <img src="docs/images/en/scene-history.png" alt="History of results with search" width="80%">
 </p>
 
 - **Search** the text, the action or the app.
@@ -175,7 +175,7 @@ Three global shortcuts, editable in the settings:
 ### In the bar
 
 <p align="center">
-  <img src="docs/images/scene-keyboard.png" alt="Bar driven from the keyboard, first button highlighted" width="80%">
+  <img src="docs/images/en/scene-keyboard.png" alt="Bar driven from the keyboard, first button highlighted" width="80%">
 </p>
 
 | Key | In the bar | In the AI panel | On a result |
@@ -213,7 +213,7 @@ Hold a key while clicking a button:
 - **Menu bar icon**: pick one of 7 designs.
 
 <p align="center">
-  <img src="docs/images/scene-light.png" alt="The bar in light theme" width="80%">
+  <img src="docs/images/en/scene-light.png" alt="The bar in light theme" width="80%">
 </p>
 
 <p align="center">
@@ -227,7 +227,7 @@ Hold a key while clicking a button:
 Click the SnapBar icon in the menu bar, then **Settings…**
 
 <p align="center">
-  <img src="docs/images/settings.png" alt="General, Actions and AI settings tabs">
+  <img src="docs/images/en/settings.png" alt="General, Actions and AI settings tabs">
 </p>
 
 - **General**: on/off, launch at login, keyboard shortcuts, “Write” window (default mode, history), text capture (inserting into Windows App), appearance, search engine, translation language, excluded apps.

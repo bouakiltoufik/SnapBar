@@ -180,8 +180,7 @@ final class PanelController {
     func snapshot(to url: URL, background: Bool = true) {
         hosting.layoutSubtreeIfNeeded()
         let bounds = hosting.bounds
-        guard let rep = hosting.bitmapImageRepForCachingDisplay(in: bounds) else { return }
-        hosting.cacheDisplay(in: bounds, to: rep)
+        guard let rep = hosting.snapshotRep() else { return }
         if !background {
             try? rep.representation(using: .png, properties: [:])?.write(to: url)
             return

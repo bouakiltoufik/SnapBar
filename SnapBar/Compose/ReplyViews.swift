@@ -133,8 +133,9 @@ private struct DraftCard: View {
 
     private var tint: Color {
         let label = draft.label.lowercased()
-        if label.contains("accept") || label.contains("oui") || label.contains("confirm") { return .green }
-        if label.contains("décl") || label.contains("refus") || label.contains("non") { return .red }
+        let yes = ["accept", "oui", "yes", "confirm", "sure"], no = ["décl", "decl", "refus", "non", "no ", "can't"]
+        if yes.contains(where: label.contains) { return .green }
+        if no.contains(where: label.contains) || label == "no" { return .red }
         return .orange
     }
 

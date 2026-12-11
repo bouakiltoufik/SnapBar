@@ -83,6 +83,8 @@ extension AppState {
 
     /// Debug : `open SnapBar.app --args -SnapBarSnapshots /un/dossier` exporte chaque écran en PNG.
     private func exportSnapshots(to dir: URL) {
+        // Pointeur dans le coin : aucun bouton survolé sur les captures.
+        CGWarpMouseCursorPosition(.zero)
         MenuBarIcon.exportPreview(to: dir.appendingPathComponent("menubar-icon.png"))
         Task {
             for mode in ["actions", "keyboard", "ai", "loading", "result", "translate", "error", "message", "light"] {
@@ -101,9 +103,8 @@ extension AppState {
     /// Debug : captures de la fenêtre « Écrire » (saisie, différences, question libre).
     private func exportCompose(to dir: URL) async {
         let model = compose.model
-        let original = "Bonjour, je voulais savoir si on pourrais décaler la réunion a jeudi car je suis pas dispo mardi"
-        let corrected = "Bonjour, je voulais savoir si on pourrait décaler la réunion à jeudi, car je ne suis pas "
-            + "disponible mardi."
+        let demo = DemoContent.current
+        let original = demo.composeOriginal, corrected = demo.composeCorrected
         let correct = AIItem.builtIns[0]
         model.prepare(selection: original, appName: "Mail")
         compose.show()
@@ -118,21 +119,16 @@ extension AppState {
         compose.snapshot(to: dir.appendingPathComponent("compose-diff.png"))
 
         model.mode = .ask
-        let request = "Rédige un mail court pour décaler la réunion de mardi à jeudi"
+        let request = demo.askRequest
         model.show(ComposeResult(
-            title: "Réponse", icon: "sparkles", tint: .purple,
-            output: "Bonjour à tous,\n\nJe vous propose de décaler la réunion de mardi à jeudi, même heure. "
-                + "Dites-moi si cela vous convient.\n\nMerci et bonne journée",
+            title: String(localized: "Réponse"), icon: "sparkles", tint: .purple, output: demo.askAnswer,
             diff: nil, source: .ask(request)
         ))
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-ask.png"))
 
         compose.hide()
-        compose.open(
-            captured: "Merci de valider le devis avant vendredi, le client attend notre retour pour lancer la commande.",
-            from: nil
-        )
+        compose.open(captured: demo.captured, from: nil)
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-capture.png"))
 
@@ -151,48 +147,22 @@ extension AppState {
     private func exportComposeExtras(to dir: URL) async {
         let model = compose.model
         compose.hide()
-        let captured = "Rendez-vous mardi 16 décembre 2026 à 14h30 au 12 rue de la Paix, 75002 Paris. "
-            + "Dossier n° 2024-00187 · contact : 06 12 34 56 78 · julie.martin@exemple.fr"
-        compose.open(captured: captured, table: [["Produit", "Qté", "Prix"], ["Licence", "3", "450 €"],
-                                                 ["Support", "1", "1 200 €"]], from: nil)
+        let demo = DemoContent.current
+        compose.open(captured: demo.extractText, table: demo.extractTable, from: nil)
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-extract.png"))
 
         compose.hide()
-        let message = "Bonjour Sam, est-ce que tu peux m'envoyer le devis mis à jour avant vendredi ? "
-            + "Le client veut lancer la commande la semaine prochaine. Merci, Julie"
-        compose.openReply(to: message)
+        compose.openReply(to: demo.replyMessage)
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-reply.png"))
 
-        model.setPhase(.drafts([
-            ReplyDraft(id: 0, label: "Accepter", text: "Bonjour Julie, pas de souci, je te prépare le devis mis à jour "
-                + "et je te l'envoie avant vendredi sans faute. Bon courage pour la commande !"),
-            ReplyDraft(id: 1, label: "Décliner", text: "Bonjour Julie, malheureusement je ne pourrai pas tenir ce "
-                + "délai : j'ai beaucoup de dossiers en cours. Est-ce que lundi pourrait convenir ?"),
-            ReplyDraft(id: 2, label: "Demander une précision", text: "Bonjour Julie, je m'en occupe ! Y a-t-il des "
-                + "modifications précises à intégrer, ou seulement une mise à jour des tarifs ?"),
-        ]))
+        model.setPhase(.drafts(demo.drafts))
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-drafts.png"))
         compose.hide()
 
-        let now = Date()
-        ResultHistory.shared.showDemo([
-            HistoryEntry(date: now.addingTimeInterval(-40), title: "Corriger", icon: "checkmark.seal.fill",
-                         tint: "green", input: "la reunion et reporter a jeudi",
-                         output: "La réunion est reportée à jeudi.", app: "Mail", diffable: true),
-            HistoryEntry(date: now.addingTimeInterval(-900), title: "Réponse · Accepter",
-                         icon: "arrowshape.turn.up.left.fill", tint: "mint", input: "Peux-tu m'envoyer le devis ?",
-                         output: "Bonjour Julie, pas de souci, je te prépare le devis mis à jour et je te l'envoie "
-                             + "avant vendredi sans faute. Bon courage pour la commande !", app: "Outlook"),
-            HistoryEntry(date: now.addingTimeInterval(-7200), title: "En anglais", icon: "globe", tint: "cyan",
-                         input: "Merci pour votre retour rapide.", output: "Thank you for your quick feedback.",
-                         app: "Windows App", diffable: true),
-            HistoryEntry(date: now.addingTimeInterval(-90000), title: "Ton pro", icon: "briefcase.fill",
-                         tint: "indigo", input: "", output: "Je reviens vers vous dès que j'ai plus d'informations "
-                             + "sur le planning de livraison.", app: "Teams"),
-        ])
+        ResultHistory.shared.showDemo(demo.historyEntries(now: Date()))
         compose.openHistory()
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-history.png"))
@@ -220,8 +190,7 @@ extension AppState {
             window.orderFrontRegardless()
             try? await Task.sleep(for: .milliseconds(800))
             hosting.layoutSubtreeIfNeeded()
-            if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
-                hosting.cacheDisplay(in: hosting.bounds, to: rep)
+            if let rep = hosting.snapshotRep() {
                 try? rep.representation(using: .png, properties: [:])?
                     .write(to: dir.appendingPathComponent("settings-\(name).png"))
             }
@@ -232,7 +201,8 @@ extension AppState {
     private func showDemo(_ demo: String) {
         let frame = NSScreen.main?.frame ?? .zero
         let anchor = NSRect(x: frame.midX, y: frame.midY, width: 0, height: 20)
-        let sample = Selection(text: "Bonjour, je suis aller au marcher hier avec mes amis.", editability: .yes)
+        let demoText = DemoContent.current
+        let sample = Selection(text: demoText.selection, editability: .yes)
         if demo == "light" { UserDefaults.standard.set("light", forKey: Prefs.theme) }
         panel.show(sample, anchor: anchor, keyboard: demo == "keyboard")
         if demo == "light" { UserDefaults.standard.removeObject(forKey: Prefs.theme) }
@@ -242,16 +212,17 @@ extension AppState {
         case "ai": panel.model.setMode(.ai)
         case "loading": panel.model.setMode(.loading(header))
         case "result":
-            panel.model.setMode(.result(
-                header, text: "Bonjour, je suis allé au marché hier avec mes amis.", canReplace: true
-            ))
+            panel.model.setMode(.result(header, text: demoText.corrected, canReplace: true))
         case "translate":
-            let translation = BarHeader(title: "Traduction (anglais)", icon: "character.bubble.fill", tint: .teal)
-            panel.model.setMode(.result(
-                translation, text: "Hello, I went to the market yesterday with my friends.", canReplace: true
-            ))
-        case "error": panel.model.setMode(.error("Le serveur local ne répond pas. Lance Splash, puis réessaie."))
-        case "message": panel.model.setMode(.message("Copié"))
+            let language = demoText.translationLanguage
+            let translation = BarHeader(
+                title: String(localized: "Traduction (\(language))"), icon: "character.bubble.fill", tint: .teal
+            )
+            panel.model.setMode(.result(translation, text: demoText.translation, canReplace: true))
+        case "error":
+            let message = String(localized: "Le serveur local ne répond pas. Lance Splash (ou ton serveur), puis réessaie.")
+            panel.model.setMode(.error(message))
+        case "message": panel.model.setMode(.message(String(localized: "Copié")))
         default: break
         }
     }

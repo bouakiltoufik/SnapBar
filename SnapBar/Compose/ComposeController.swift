@@ -245,8 +245,7 @@ final class ComposeController {
     func snapshot(to url: URL) {
         hosting.layoutSubtreeIfNeeded()
         let bounds = hosting.bounds
-        guard let rep = hosting.bitmapImageRepForCachingDisplay(in: bounds) else { return }
-        hosting.cacheDisplay(in: bounds, to: rep)
+        guard let rep = hosting.snapshotRep() else { return }
         try? rep.representation(using: .png, properties: [:])?.write(to: url)
     }
 }

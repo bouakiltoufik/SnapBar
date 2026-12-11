@@ -240,7 +240,7 @@ enum Extractor {
         formatter.locale = .current
         let calendar = Calendar.current
         let hasTime = calendar.component(.hour, from: date) != 0 || calendar.component(.minute, from: date) != 0
-        formatter.setLocalizedDateFormatFromTemplate(hasTime ? "EEEdMMMHHmm" : "EEEdMMM")
+        formatter.setLocalizedDateFormatFromTemplate(hasTime ? "EEEdMMMjmm" : "EEEdMMM")
         return formatter.string(from: date)
     }
 

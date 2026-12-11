@@ -80,7 +80,8 @@ final class PanelController {
     var canHideOnMouseAway: Bool {
         guard !model.keyboardActive else { return false }
         switch model.mode {
-        case .actions, .ai, .message: return true
+        // Une fois le panneau IA ou un résultat ouvert, la barre reste jusqu'à un clic ailleurs ou esc.
+        case .actions, .message: return true
         default: return false
         }
     }
@@ -197,11 +198,15 @@ final class PanelController {
         guard panel.isVisible, size.width > 1, size.height > 1 else { return }
         let current = panel.frame
         guard abs(current.width - size.width) > 0.5 || abs(current.height - size.height) > 0.5 else { return }
-        panel.setFrame(frame(for: size), display: true)
+        // Changement provoqué par un clic dans la barre (ex. bouton « IA ») : le nouveau contenu
+        // s'ouvre sous la souris, pour qu'elle reste dessus.
+        let mouse = NSEvent.mouseLocation
+        let centerX = NSMouseInRect(mouse, current, false) ? mouse.x : nil
+        panel.setFrame(frame(for: size, centerX: centerX), display: true)
     }
 
     /// Place la barre au-dessus (ou en dessous) de la sélection, sans dépasser de l'écran.
-    private func frame(for size: CGSize) -> NSRect {
+    private func frame(for size: CGSize, centerX: CGFloat? = nil) -> NSRect {
         let center = NSPoint(x: anchor.midX, y: anchor.midY)
         let screen = NSScreen.screens.first { NSMouseInRect(center, $0.frame, false) } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
@@ -215,7 +220,7 @@ final class PanelController {
         if !Prefs.barBelow, y + size.height > visible.maxY - margin { y = below }
         if Prefs.barBelow, y < visible.minY + margin { y = above }
 
-        var x = anchor.midX - size.width / 2
+        var x = (centerX ?? anchor.midX) - size.width / 2
         x = min(max(x, visible.minX + margin), visible.maxX - size.width - margin)
         y = min(max(y, visible.minY + margin), visible.maxY - size.height - margin)
         return NSRect(x: x.rounded(), y: y.rounded(), width: size.width, height: size.height)

@@ -4,10 +4,13 @@ import SwiftUI
 @main
 struct SnapBarApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+    @AppStorage(Prefs.enabled) private var enabled = true
 
     var body: some Scene {
-        MenuBarExtra("SnapBar", systemImage: "text.cursor") {
+        MenuBarExtra {
             MenuBarContent(state: AppState.shared)
+        } label: {
+            Image(nsImage: MenuBarIcon.image(enabled: enabled))
         }
         Settings {
             SettingsView(state: AppState.shared)
@@ -63,6 +66,7 @@ extension AppState {
 
     /// Debug : `open SnapBar.app --args -SnapBarSnapshots /un/dossier` exporte chaque écran en PNG.
     private func exportSnapshots(to dir: URL) {
+        MenuBarIcon.exportPreview(to: dir.appendingPathComponent("menubar-icon.png"))
         Task {
             for mode in ["actions", "keyboard", "ai", "loading", "result", "error", "message", "light"] {
                 showDemo(mode)

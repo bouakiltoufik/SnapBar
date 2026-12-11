@@ -141,7 +141,7 @@ final class BarModel {
         for entry in store.bar where entry.enabled {
             let id = entry.id
             func add(_ title: String? = nil, _ action: @escaping (BarModel) -> Void) {
-                items.append(BarItem(id: id.rawValue, icon: id.icon, title: title ?? id.title) { [weak self] in
+                items.append(BarItem(id: id.rawValue, icon: id.icon, title: title ?? id.title, tint: id.tint) { [weak self] in
                     if let self { action(self) }
                 })
             }

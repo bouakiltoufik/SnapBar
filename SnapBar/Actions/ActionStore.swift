@@ -24,17 +24,34 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
 
     var icon: String {
         switch self {
-        case .copy: "doc.on.doc"
+        case .copy: "doc.on.doc.fill"
         case .cut: "scissors"
-        case .paste: "doc.on.clipboard"
-        case .openLinks: "safari"
-        case .email: "envelope"
-        case .define: "character.book.closed"
-        case .reveal: "folder"
+        case .paste: "doc.on.clipboard.fill"
+        case .openLinks: "safari.fill"
+        case .email: "envelope.fill"
+        case .define: "character.book.closed.fill"
+        case .reveal: "folder.fill"
         case .search: "magnifyingglass"
-        case .translate: "character.bubble"
+        case .translate: "character.bubble.fill"
         case .spelling: "textformat.abc"
         case .ai: "sparkles"
+        }
+    }
+
+    /// Couleur de l'icône (même style que les actions IA épinglées).
+    var tint: Color {
+        switch self {
+        case .copy: .blue
+        case .cut: .pink
+        case .paste: .indigo
+        case .openLinks: .cyan
+        case .email: .blue
+        case .define: .brown
+        case .reveal: .cyan
+        case .search: .purple
+        case .translate: .teal
+        case .spelling: .red
+        case .ai: .purple
         }
     }
 

@@ -9,12 +9,21 @@ struct BarRootView: View {
     let onSizeChange: (CGSize) -> Void
 
     @AppStorage(Prefs.barSize) private var barSize = "medium"
+    @Environment(\.colorScheme) private var colorScheme
     private let radius: CGFloat = 14
+
+    /// Voile posé sur le flou : garde la barre lisible même sur une page blanche (ou noire).
+    private var tint: Color {
+        colorScheme == .dark ? Color(white: 0.11).opacity(0.78) : Color.white.opacity(0.72)
+    }
 
     var body: some View {
         content
             .id(model.mode.key)
             .transition(.opacity.combined(with: .scale(scale: 0.97)))
+            .background(
+                RoundedRectangle(cornerRadius: radius, style: .continuous).fill(tint)
+            )
             .background(VisualEffectBackground(cornerRadius: radius))
             .overlay(
                 RoundedRectangle(cornerRadius: radius, style: .continuous)
@@ -90,7 +99,7 @@ struct BarButton: View {
                     .frame(height: 17 * scale)
                 Text(title)
                     .font(.system(size: 10.5 * scale, weight: .medium))
-                    .foregroundStyle(.primary.opacity(0.85))
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
             }
             .frame(minWidth: 52 * scale)

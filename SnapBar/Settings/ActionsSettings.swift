@@ -74,7 +74,7 @@ private struct BarEntryRow: View {
         HStack(spacing: 10) {
             Toggle("", isOn: $entry.enabled).labelsHidden()
             Image(systemName: entry.id.icon)
-                .foregroundStyle(entry.id == .ai ? AnyShapeStyle(Theme.aiGradient) : AnyShapeStyle(.primary))
+                .foregroundStyle(entry.id == .ai ? AnyShapeStyle(Theme.aiGradient) : AnyShapeStyle(entry.id.tint))
                 .frame(width: 20)
             VStack(alignment: .leading, spacing: 1) {
                 Text(entry.id.title)

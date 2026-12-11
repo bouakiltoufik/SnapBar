@@ -1,0 +1,124 @@
+import AppKit
+import SwiftUI
+
+@main
+struct SnapBarApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+
+    var body: some Scene {
+        MenuBarExtra("SnapBar", systemImage: "text.cursor") {
+            MenuBarContent(state: AppState.shared)
+        }
+        Settings {
+            SettingsView(state: AppState.shared)
+        }
+    }
+}
+
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationDidFinishLaunching(_: Notification) {
+        Prefs.registerDefaults()
+        AppState.shared.start()
+    }
+}
+
+/// État global de l'app : permission d'accessibilité, barre flottante, surveillance de la sélection.
+@Observable
+final class AppState {
+    static let shared = AppState()
+
+    var accessibilityGranted = Accessibility.isTrusted
+    let panel = PanelController()
+    @ObservationIgnored private lazy var monitor = SelectionMonitor(panel: panel)
+
+    func start() {
+        if !Accessibility.isTrusted { Accessibility.prompt() }
+        monitor.start()
+        showDemoIfRequested()
+        // Met à jour l'état de la permission (l'utilisateur peut l'accorder à tout moment).
+        Task {
+            while true {
+                try? await Task.sleep(for: .seconds(2))
+                let trusted = Accessibility.isTrusted
+                if trusted != accessibilityGranted {
+                    accessibilityGranted = trusted
+                    if trusted { monitor.restart() }
+                }
+            }
+        }
+    }
+}
+
+extension AppState {
+    /// Mode démo pour vérifier le design : `open SnapBar.app --args -SnapBarDemo ai`
+    /// (valeurs : actions, ai, loading, result, error, message).
+    func showDemoIfRequested() {
+        if let dir = UserDefaults.standard.string(forKey: "SnapBarSnapshots") {
+            exportSnapshots(to: URL(fileURLWithPath: dir))
+            return
+        }
+        guard let demo = UserDefaults.standard.string(forKey: "SnapBarDemo") else { return }
+        showDemo(demo)
+    }
+
+    /// Debug : `open SnapBar.app --args -SnapBarSnapshots /un/dossier` exporte chaque écran en PNG.
+    private func exportSnapshots(to dir: URL) {
+        Task {
+            for mode in ["actions", "ai", "loading", "result", "error", "message"] {
+                showDemo(mode)
+                try? await Task.sleep(for: .milliseconds(700))
+                panel.snapshot(to: dir.appendingPathComponent("bar-\(mode).png"))
+            }
+            NSApp.terminate(nil)
+        }
+    }
+
+    private func showDemo(_ demo: String) {
+        let frame = NSScreen.main?.frame ?? .zero
+        let sample = Selection(text: "Bonjour, je suis aller au marcher hier avec mes amis.", isEditable: true)
+        panel.show(sample, near: NSPoint(x: frame.midX, y: frame.midY))
+        let header = BarHeader(title: AIAction.correct.title, icon: AIAction.correct.icon, tint: AIAction.correct.tint)
+        switch demo {
+        case "ai": panel.model.setMode(.ai)
+        case "loading": panel.model.setMode(.loading(header))
+        case "result":
+            panel.model.setMode(.result(
+                header, text: "Bonjour, je suis allé au marché hier avec mes amis.", canReplace: true
+            ))
+        case "error": panel.model.setMode(.error("Le serveur local ne répond pas. Lance Splash, puis réessaie."))
+        case "message": panel.model.setMode(.message("Copié"))
+        default: break
+        }
+    }
+}
+
+/// Menu de l'icône dans la barre des menus.
+struct MenuBarContent: View {
+    let state: AppState
+    @AppStorage(Prefs.enabled) private var enabled = true
+    @Environment(\.openSettings) private var openSettings
+
+    var body: some View {
+        Toggle("SnapBar activé", isOn: $enabled)
+            .keyboardShortcut("e")
+
+        Divider()
+
+        if state.accessibilityGranted {
+            Label("Accessibilité autorisée", systemImage: "checkmark.circle")
+        } else {
+            Button("⚠︎ Autoriser l'accessibilité…") { Accessibility.openSystemSettings() }
+        }
+
+        Divider()
+
+        Button("Réglages…") {
+            NSApp.activate()
+            openSettings()
+        }
+        .keyboardShortcut(",")
+
+        Button("Quitter SnapBar") { NSApp.terminate(nil) }
+            .keyboardShortcut("q")
+    }
+}

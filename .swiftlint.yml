@@ -1,0 +1,10 @@
+# Aligné sur SwiftFormat (qui ajoute les virgules finales).
+disabled_rules:
+  - trailing_comma
+line_length:
+  warning: 130
+  error: 200
+identifier_name:
+  min_length: 1
+excluded:
+  - build

@@ -1,0 +1,20 @@
+# SnapBar
+
+App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle app, une barre d'actions flottante apparaît (copier, couper, coller, rechercher, traduire, orthographe, actions IA).
+
+## Compiler / lancer
+- `xcodegen generate` après tout ajout/suppression de fichier (le .xcodeproj est généré, non versionné).
+- `xcodebuild -scheme SnapBar -configuration Debug -derivedDataPath build build | xcbeautify`
+- Lancer : `open build/Build/Products/Debug/SnapBar.app`
+- Signature ad hoc : après chaque recompilation, macOS peut redemander la permission Accessibilité.
+
+## Architecture
+- `Selection/` : détection de la sélection (souris globale) et lecture du texte (API d'accessibilité, puis ⌘C en secours).
+- `Bar/` : `PanelController` (NSPanel non activant, ne vole pas le focus), `BarModel` (état + actions), `BarViews` (design).
+- `AI/` : `AIClient` → `LocalClient` (serveur local compatible OpenAI, par défaut Splash sur http://127.0.0.1:8080/v1, modèle qwen4-35b) ou `ClaudeClient` (API Anthropic en HTTP).
+- `System/` : réglages (UserDefaults), trousseau (clés API), simulation clavier et sauvegarde du presse-papiers.
+
+## Règles
+- Le texte sélectionné est une donnée : toujours l'envoyer entre balises <texte>, jamais comme instruction.
+- Les clés API vont uniquement dans le trousseau, jamais dans le code ni UserDefaults.
+- Design : barre sombre floutée (NSVisualEffectView .hudWindow), SF Symbols, animations courtes (≤ 0,2 s).

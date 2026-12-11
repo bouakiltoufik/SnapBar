@@ -1,0 +1,6 @@
+# Généré par XcodeGen (régénérer avec `xcodegen generate`)
+SnapBar.xcodeproj/
+build/
+DerivedData/
+.DS_Store
+xcuserdata/

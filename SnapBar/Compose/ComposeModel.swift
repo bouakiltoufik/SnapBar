@@ -166,10 +166,8 @@ final class ComposeModel {
         if newMode == .reply, replyMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             replyMessage = text
         }
-        withAnimation(.snappy(duration: 0.18)) {
-            mode = newMode
-            phase = .editing
-        }
+        phase = .editing
+        withAnimation(.snappy(duration: 0.18)) { mode = newMode }
         focusToken += 1
     }
 
@@ -310,7 +308,9 @@ final class ComposeModel {
 
     func setPhase(_ newPhase: Phase) {
         partial = ""
-        withAnimation(.snappy(duration: 0.2)) { phase = newPhase }
+        // Sans animation : un fondu entre la saisie et le résultat pouvait rester bloqué
+        // (le résultat était prêt, mais la fenêtre restait sur la saisie).
+        phase = newPhase
     }
 
     // MARK: - Historique (↑ dans un champ vide)

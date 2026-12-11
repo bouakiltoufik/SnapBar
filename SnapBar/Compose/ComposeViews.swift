@@ -15,7 +15,6 @@ struct ComposeRootView: View {
             ComposeHeader(model: model)
             Rectangle().fill(.primary.opacity(0.08)).frame(height: 1)
             content
-                .transition(.opacity)
             ComposeFooter(model: model)
         }
         .frame(width: 640)

@@ -17,7 +17,20 @@ enum AIClient {
         pas de guillemets autour du résultat.
         """
         let user = "<texte>\n\(text)\n</texte>"
+        return try await send(system: system, user: user)
+    }
 
+    /// Question ou consigne libre (fenêtre « Écrire », mode Demander).
+    static func ask(_ prompt: String) async throws -> String {
+        let system = """
+        Tu es un assistant d'écriture intégré à macOS. Réponds à la demande de l'utilisateur en français \
+        (sauf s'il demande une autre langue). Quand on te demande de rédiger un texte (message, e-mail…), \
+        réponds uniquement avec ce texte, prêt à être collé : pas d'introduction, pas de commentaire.
+        """
+        return try await send(system: system, user: prompt)
+    }
+
+    private static func send(system: String, user: String) async throws -> String {
         let raw: String
         do {
             switch Prefs.currentProvider {

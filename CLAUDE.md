@@ -13,6 +13,7 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - `Selection/` : détection de la sélection (souris globale) et lecture du texte (API d'accessibilité, puis ⌘C en secours).
 - `Bar/` : `PanelController` (NSPanel non activant, ne vole pas le focus), `BarModel` (état + actions), `BarViews` (design).
 - `AI/` : `AIClient` → `LocalClient` (serveur local compatible OpenAI, par défaut Splash sur http://127.0.0.1:8080/v1, modèle qwen4-35b) ou `ClaudeClient` (API Anthropic en HTTP).
+- `Compose/` : fenêtre « Écrire » (⌃⌘E) : `ComposeController` (NSPanel non activant qui prend le clavier, colle dans l'app d'origine), `ComposeModel` (modes Écrire / Demander, actions IA, historique), `ComposeViews`, `TextDiff` (différences mot à mot).
 - `Actions/` : `ActionStore` (actions de la barre : ordre + activation ; actions IA intégrées et perso, épinglage), stocké en JSON dans UserDefaults.
 - `Settings/` : onglets Général, Actions (ordre, épinglage, éditeur d'action IA), IA, À propos.
 - `System/` : réglages (UserDefaults), raccourci global (Carbon), trousseau (clés API), simulation clavier et sauvegarde du presse-papiers.

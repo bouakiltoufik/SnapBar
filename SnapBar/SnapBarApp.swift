@@ -33,10 +33,12 @@ final class AppState {
 
     var accessibilityGranted = Accessibility.isTrusted
     let panel = PanelController()
+    let compose = ComposeController()
     @ObservationIgnored private lazy var monitor = SelectionMonitor(panel: panel)
 
     func start() {
         if !Accessibility.isTrusted { Accessibility.prompt() }
+        HotkeyManager.shared.onCompose = { [weak self] in self?.toggleCompose() }
         monitor.start()
         showDemoIfRequested()
         // Met à jour l'état de la permission (l'utilisateur peut l'accorder à tout moment).
@@ -54,6 +56,12 @@ final class AppState {
 }
 
 extension AppState {
+    /// Ouvre ou ferme la fenêtre « Écrire ».
+    func toggleCompose() {
+        panel.hide()
+        compose.toggle()
+    }
+
     /// Mode démo pour vérifier le design : `open SnapBar.app --args -SnapBarDemo ai`
     /// (valeurs : actions, ai, loading, result, error, message).
     func showDemoIfRequested() {
@@ -76,9 +84,42 @@ extension AppState {
                 panel.snapshot(to: dir.appendingPathComponent("raw-\(mode).png"), background: false)
             }
             panel.hide()
+            await exportCompose(to: dir)
             await exportSettings(to: dir)
             NSApp.terminate(nil)
         }
+    }
+
+    /// Debug : captures de la fenêtre « Écrire » (saisie, différences, question libre).
+    private func exportCompose(to dir: URL) async {
+        let model = compose.model
+        let original = "Bonjour, je voulais savoir si on pourrais décaler la réunion a jeudi car je suis pas dispo mardi"
+        let corrected = "Bonjour, je voulais savoir si on pourrait décaler la réunion à jeudi, car je ne suis pas "
+            + "disponible mardi."
+        let correct = AIItem.builtIns[0]
+        model.prepare(selection: original, appName: "Mail")
+        compose.show()
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-write.png"))
+
+        model.show(ComposeResult(
+            title: correct.title, icon: correct.icon, tint: correct.color, output: corrected,
+            diff: TextDiff.segments(from: original, to: corrected), source: .action(correct, input: original)
+        ))
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-diff.png"))
+
+        model.mode = .ask
+        let request = "Rédige un mail court pour décaler la réunion de mardi à jeudi"
+        model.show(ComposeResult(
+            title: "Réponse", icon: "sparkles", tint: .purple,
+            output: "Bonjour à tous,\n\nJe vous propose de décaler la réunion de mardi à jeudi, même heure. "
+                + "Dites-moi si cela vous convient.\n\nMerci et bonne journée",
+            diff: nil, source: .ask(request)
+        ))
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-ask.png"))
+        compose.hide()
     }
 
     /// Debug : capture des onglets de réglages (fenêtre hors écran, thème sombre).
@@ -143,11 +184,19 @@ extension AppState {
 struct MenuBarContent: View {
     let state: AppState
     @AppStorage(Prefs.enabled) private var enabled = true
+    @AppStorage(Prefs.composeModifiers) private var composeModifiers = Prefs.defaultHotkeyModifiers
+    @AppStorage(Prefs.composeDisplay) private var composeDisplay = "E"
+
+    private var composeShortcut: String { HotkeyManager.label(modifiers: composeModifiers, key: composeDisplay) }
     @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         Toggle("SnapBar activé", isOn: $enabled)
             .keyboardShortcut("e")
+
+        Divider()
+
+        Button("Écrire… (\(composeShortcut))") { state.toggleCompose() }
 
         Divider()
 

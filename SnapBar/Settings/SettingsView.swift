@@ -28,6 +28,9 @@ struct GeneralSettings: View {
     @AppStorage(Prefs.copyFallback) private var copyFallback = true
     @AppStorage(Prefs.longPressPaste) private var longPressPaste = true
     @AppStorage(Prefs.hotkeyEnabled) private var hotkeyEnabled = true
+    @AppStorage(Prefs.composeEnabled) private var composeEnabled = true
+    @AppStorage(Prefs.composeMode) private var composeMode = "write"
+    @AppStorage(Prefs.composeUseSelection) private var composeUseSelection = true
     @AppStorage(Prefs.barSize) private var barSize = "medium"
     @AppStorage(Prefs.theme) private var theme = "dark"
     @AppStorage(Prefs.position) private var position = "above"
@@ -68,6 +71,34 @@ struct GeneralSettings: View {
             } footer: {
                 Text("Le raccourci affiche la barre pour ta sélection. Ensuite : ← → pour choisir, ↩ pour valider, "
                     + "esc pour fermer. Maintiens ⌘ pendant une sélection à la souris pour ne pas afficher la barre.")
+            }
+
+            Section {
+                Toggle("Raccourci « Écrire »", isOn: $composeEnabled)
+                    .onChange(of: composeEnabled) { HotkeyManager.shared.reload() }
+                if composeEnabled {
+                    LabeledContent("Combinaison") {
+                        ShortcutRecorder(
+                            keyCodeKey: Prefs.composeKeyCode, modifiersKey: Prefs.composeModifiers,
+                            displayKey: Prefs.composeDisplay, defaultKeyCode: Prefs.defaultComposeKeyCode,
+                            defaultDisplay: "E"
+                        )
+                    }
+                }
+                Picker("S'ouvre en mode", selection: $composeMode) {
+                    Text("Écrire").tag("write")
+                    Text("Demander").tag("ask")
+                }
+                .pickerStyle(.segmented)
+                Toggle(isOn: $composeUseSelection) {
+                    Text("Reprendre le texte sélectionné")
+                    Text("Si du texte est sélectionné à l'ouverture, il est placé dans la fenêtre.")
+                }
+            } header: {
+                Text("Fenêtre « Écrire »")
+            } footer: {
+                Text("Une fenêtre pour écrire librement, corriger ou transformer un texte avec l'IA, "
+                    + "ou lui demander de rédiger. « Insérer » colle le résultat dans l'app où tu étais.")
             }
 
             Section("Apparence") {
@@ -181,11 +212,22 @@ struct HeaderCard: View {
 
 /// Bouton qui enregistre une combinaison de touches.
 struct ShortcutRecorder: View {
-    @AppStorage(Prefs.hotkeyModifiers) private var modifiers = Prefs.defaultHotkeyModifiers
-    @AppStorage(Prefs.hotkeyKeyCode) private var keyCode = Prefs.defaultHotkeyKeyCode
-    @AppStorage(Prefs.hotkeyDisplay) private var display = "P"
+    @AppStorage private var modifiers: Int
+    @AppStorage private var keyCode: Int
+    @AppStorage private var display: String
     @State private var recording = false
     @State private var monitor: Any?
+
+    /// Par défaut : le raccourci de la barre. Passer d'autres clés pour un autre raccourci.
+    init(
+        keyCodeKey: String = Prefs.hotkeyKeyCode, modifiersKey: String = Prefs.hotkeyModifiers,
+        displayKey: String = Prefs.hotkeyDisplay, defaultKeyCode: Int = Prefs.defaultHotkeyKeyCode,
+        defaultDisplay: String = "P"
+    ) {
+        _modifiers = AppStorage(wrappedValue: Prefs.defaultHotkeyModifiers, modifiersKey)
+        _keyCode = AppStorage(wrappedValue: defaultKeyCode, keyCodeKey)
+        _display = AppStorage(wrappedValue: defaultDisplay, displayKey)
+    }
 
     var body: some View {
         Button {

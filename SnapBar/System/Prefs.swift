@@ -87,6 +87,13 @@ enum Prefs {
     static let hotkeyModifiers = "hotkeyModifiers"
     static let hotkeyDisplay = "hotkeyDisplay"
     static let longPressPaste = "longPressPaste"
+    static let composeEnabled = "composeEnabled"
+    static let composeKeyCode = "composeKeyCode"
+    static let composeModifiers = "composeModifiers"
+    static let composeDisplay = "composeDisplay"
+    static let composeMode = "composeMode"
+    static let composeUseSelection = "composeUseSelection"
+    static let composeHistory = "composeHistory"
     static let barSize = "barSize"
     static let menuBarIcon = "menuBarIcon"
     static let theme = "theme"
@@ -98,6 +105,8 @@ enum Prefs {
     /// ⌃⌘P par défaut.
     static let defaultHotkeyKeyCode = 35
     static let defaultHotkeyModifiers = Int(NSEvent.ModifierFlags([.control, .command]).rawValue)
+    /// ⌃⌘E par défaut pour la fenêtre « Écrire ».
+    static let defaultComposeKeyCode = 14
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -114,6 +123,12 @@ enum Prefs {
             hotkeyModifiers: defaultHotkeyModifiers,
             hotkeyDisplay: "P",
             longPressPaste: true,
+            composeEnabled: true,
+            composeKeyCode: defaultComposeKeyCode,
+            composeModifiers: defaultHotkeyModifiers,
+            composeDisplay: "E",
+            composeMode: "write",
+            composeUseSelection: true,
             barSize: "medium",
             theme: "dark",
             position: "above",

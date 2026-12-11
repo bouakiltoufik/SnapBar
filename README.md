@@ -4,7 +4,7 @@
 
 <h1 align="center">SnapBar</h1>
 
-<p align="center"><strong>English</strong> · <a href="#version-française">Français</a></p>
+<p align="center"><strong>English</strong> · <a href="#-version-française">Français</a></p>
 
 <p align="center">
   <strong>Select text anywhere on your Mac. The right actions appear.</strong><br>
@@ -353,7 +353,7 @@ SnapBar/
 
 <p align="center">
   <sub>Made with ❤️ on a Mac, in SwiftUI.</sub><br>
-  <sub><a href="#version-française">Version française ↓</a></sub>
+  <sub><a href="#-version-française">Version française ↓</a></sub>
 </p>
 
 <br>
@@ -361,7 +361,13 @@ SnapBar/
 ---
 ---
 
-# Version française
+## 🇫🇷 Version française
+
+<details>
+<summary><strong>Cliquer ici pour afficher la version française</strong></summary>
+
+<br>
+
 
 <p align="center">
   <img src="docs/images/icon.png" width="128" alt="Icône de SnapBar">
@@ -715,3 +721,5 @@ SnapBar/
   <sub>Fait avec ❤️ sur Mac, en SwiftUI.</sub><br>
   <sub><a href="#contents">↑ Back to English</a></sub>
 </p>
+
+</details>

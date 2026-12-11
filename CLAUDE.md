@@ -6,6 +6,7 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - `xcodegen generate` après tout ajout/suppression de fichier (le .xcodeproj est généré, non versionné).
 - `xcodebuild -scheme SnapBar -configuration Debug -derivedDataPath build build | xcbeautify`
 - Lancer : `open build/Build/Products/Debug/SnapBar.app`
+- Installateur : `./scripts/make-dmg.sh` → `dist/SnapBar-<version>.dmg` (Release universelle, signature ad hoc ; version dans `project.yml`).
 - Signature ad hoc : après chaque recompilation, macOS peut redemander la permission Accessibilité.
 
 ## Architecture

@@ -120,6 +120,8 @@ final class BarModel {
 
     /// Ouvre « Répondre » dans la fenêtre « Écrire » avec le message sélectionné.
     @ObservationIgnored var onReply: ((String) -> Void)?
+    /// Bouton « Écrire » : ouvre la sélection dans la fenêtre de rédaction.
+    @ObservationIgnored var onCompose: ((String) -> Void)?
 
     /// Vrai pendant que la réponse de l'IA arrive (boutons de la carte en attente).
     var isStreaming = false
@@ -163,6 +165,10 @@ final class BarModel {
             case .search where hasSelection && trimmedText.count <= 1000: add { $0.search() }
             case .translate where hasSelection: add { $0.translate() }
             case .spelling where hasSelection: add { $0.spellCheck() }
+            case .compose where hasSelection && onCompose != nil:
+                items.append(BarItem(
+                    id: id.rawValue, icon: id.icon, title: id.title, tint: id.tint, separatorBefore: true
+                ) { [weak self] in self?.openInCompose() })
             case .ai where hasSelection:
                 let pinned = aiItems.filter(\.pinned)
                 for (index, item) in pinned.enumerated() {
@@ -399,6 +405,8 @@ final class BarModel {
                 let output = try await AIClient.run(instruction: item.instruction, text: text, onPartial: onPartial)
                 isStreaming = false
                 guard !Task.isCancelled else { return }
+                ResultHistory.shared.record(title: item.title, icon: item.icon, tint: item.tint,
+                                            input: text, output: output, diffable: true)
                 if item.replaces, editable, !forceCard {
                     replaceSelection(with: output)
                 } else {
@@ -468,5 +476,14 @@ final class BarModel {
             try? await Task.sleep(for: .milliseconds(90))
             action()
         }
+    }
+}
+
+extension BarModel {
+    /// Ferme la barre et passe la sélection à la fenêtre « Écrire ».
+    func openInCompose() {
+        let text = selection.text
+        hideNow()
+        onCompose?(text)
     }
 }

@@ -109,6 +109,22 @@ final class ComposeController {
         show()
     }
 
+    /// Ouvre la fenêtre avec ce texte (bouton « Écrire » de la barre).
+    func open(text: String) {
+        LocalClient.warmUp()
+        target = Self.frontApp()
+        model.prepare(selection: text, appName: target?.localizedName)
+        show()
+    }
+
+    /// Ouvre la fenêtre sur l'historique des résultats (menu « Historique… »).
+    func openHistory() {
+        target = Self.frontApp()
+        model.prepare(selection: nil, appName: target?.localizedName)
+        if case .history = model.phase {} else { model.toggleHistory() }
+        show()
+    }
+
     /// Ouvre directement « Répondre » avec ce message (action « Répondre » de la barre).
     func openReply(to message: String) {
         LocalClient.warmUp()

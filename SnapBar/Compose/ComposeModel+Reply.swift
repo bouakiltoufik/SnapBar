@@ -21,6 +21,10 @@ extension ComposeModel {
                 let output = try await AIClient.reply(to: message, note: note) { self.partial = $0 }
                 guard !Task.isCancelled else { return }
                 let drafts = ReplyDraft.parse(output).filter { !$0.text.isEmpty }
+                for draft in drafts {
+                    ResultHistory.shared.record(title: "Réponse · \(draft.label)", icon: "arrowshape.turn.up.left.fill",
+                                                tint: "mint", input: message, output: draft.text)
+                }
                 if drafts.isEmpty {
                     setPhase(.error("Le modèle n'a pas proposé de réponse. Réessaie."))
                 } else {

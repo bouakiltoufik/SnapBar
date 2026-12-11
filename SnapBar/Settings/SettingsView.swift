@@ -31,6 +31,8 @@ struct GeneralSettings: View {
     @AppStorage(Prefs.composeEnabled) private var composeEnabled = true
     @AppStorage(Prefs.composeMode) private var composeMode = "write"
     @AppStorage(Prefs.composeUseSelection) private var composeUseSelection = true
+    @AppStorage(Prefs.resultHistoryEnabled) private var resultHistoryEnabled = true
+    @State private var confirmClearHistory = false
     @AppStorage(Prefs.barSize) private var barSize = "medium"
     @AppStorage(Prefs.theme) private var theme = "dark"
     @AppStorage(Prefs.position) private var position = "above"
@@ -93,6 +95,20 @@ struct GeneralSettings: View {
                 Toggle(isOn: $composeUseSelection) {
                     Text("Reprendre le texte sélectionné")
                     Text("Si du texte est sélectionné à l'ouverture, il est placé dans la fenêtre.")
+                }
+                Toggle(isOn: $resultHistoryEnabled) {
+                    Text("Garder l'historique des résultats")
+                    Text("Corrections, traductions, réponses proposées… à retrouver avec ⌘Y ou l'horloge. "
+                        + "Gardé uniquement sur ce Mac (\(ResultHistory.limit) derniers).")
+                }
+                LabeledContent("Historique : \(ResultHistory.shared.entries.count) résultat(s)") {
+                    Button("Effacer l'historique…", role: .destructive) { confirmClearHistory = true }
+                        .disabled(ResultHistory.shared.entries.isEmpty)
+                }
+                .confirmationDialog("Effacer tout l'historique ?", isPresented: $confirmClearHistory) {
+                    Button("Effacer", role: .destructive) { ResultHistory.shared.clear() }
+                } message: {
+                    Text("Les résultats enregistrés seront supprimés de ce Mac. Cette action est définitive.")
                 }
             } header: {
                 Text("Fenêtre « Écrire »")

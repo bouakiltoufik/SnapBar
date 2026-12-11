@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Les actions de la barre principale.
 enum BarActionID: String, Codable, CaseIterable, Identifiable {
-    case copy, cut, paste, openLinks, email, define, reveal, search, translate, spelling, ai
+    case copy, cut, paste, openLinks, email, define, reveal, search, translate, spelling, ai, compose
 
     var id: String { rawValue }
 
@@ -19,6 +19,7 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
         case .translate: "Traduire"
         case .spelling: "Orthographe"
         case .ai: "IA"
+        case .compose: "Écrire"
         }
     }
 
@@ -35,6 +36,7 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
         case .translate: "character.bubble.fill"
         case .spelling: "textformat.abc"
         case .ai: "sparkles"
+        case .compose: "square.and.pencil"
         }
     }
 
@@ -52,6 +54,7 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
         case .translate: .teal
         case .spelling: .red
         case .ai: .purple
+        case .compose: .orange
         }
     }
 
@@ -69,6 +72,7 @@ enum BarActionID: String, Codable, CaseIterable, Identifiable {
         case .translate: "Avec ton modèle IA, dans la barre · ⇧ : dans le navigateur"
         case .spelling: "Correcteur de macOS, hors ligne · ⇧ : copier la correction"
         case .ai: "Ouvre le panneau de l'assistant IA"
+        case .compose: "Ouvre la sélection dans la fenêtre « Écrire » (⌃⌘E) pour la retravailler"
         }
     }
 }
@@ -191,13 +195,13 @@ final class ActionStore {
     private static let aiKey = "aiActions"
 
     init() {
-        // Barre : garde l'ordre enregistré, ajoute les actions nouvelles (avant « IA »).
+        // Barre : garde l'ordre enregistré, ajoute les actions nouvelles (avant « IA » ; « Écrire » en dernier).
         var bar = Self.load([BarEntry].self, key: Self.barKey) ?? []
         var seen = Set<BarActionID>()
         bar = bar.filter { seen.insert($0.id).inserted }
         for id in BarActionID.allCases where !seen.contains(id) {
             let index = bar.firstIndex { $0.id == .ai } ?? bar.endIndex
-            bar.insert(BarEntry(id: id), at: id == .ai ? bar.endIndex : index)
+            bar.insert(BarEntry(id: id), at: id == .ai || id == .compose ? bar.endIndex : index)
         }
         self.bar = bar
 

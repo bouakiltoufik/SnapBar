@@ -95,6 +95,8 @@ enum Prefs {
     static let composeMode = "composeMode"
     static let composeUseSelection = "composeUseSelection"
     static let composeHistory = "composeHistory"
+    /// Historique des résultats de l'IA (fenêtre « Écrire » → Historique).
+    static let resultHistoryEnabled = "resultHistoryEnabled"
     static let captureEnabled = "captureEnabled"
     static let captureKeyCode = "captureKeyCode"
     static let captureModifiers = "captureModifiers"
@@ -146,6 +148,7 @@ enum Prefs {
             composeDisplay: "E",
             composeMode: "write",
             composeUseSelection: true,
+            resultHistoryEnabled: true,
             captureEnabled: true,
             captureKeyCode: defaultCaptureKeyCode,
             captureModifiers: defaultHotkeyModifiers,

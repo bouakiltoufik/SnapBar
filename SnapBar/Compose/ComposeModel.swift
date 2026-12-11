@@ -8,6 +8,8 @@ struct ComposeResult {
         case action(AIItem, input: String)
         case ask(String)
         case reply(message: String, note: String)
+        /// Rouvert depuis l'historique.
+        case history(HistoryEntry)
     }
 
     let title: String
@@ -26,7 +28,7 @@ struct ComposeResult {
     var canRefine: Bool {
         switch source {
         case .ask, .reply: true
-        case .action: false
+        case .action, .history: false
         }
     }
 }
@@ -41,6 +43,7 @@ final class ComposeModel {
         case loading(String)
         case result(ComposeResult)
         case drafts([ReplyDraft])
+        case history
         case error(String)
     }
 
@@ -55,22 +58,26 @@ final class ComposeModel {
     var copied = false
     private(set) var targetAppName: String?
     /// Petit message au-dessus du champ (ex. texte lu sur l'écran, à vérifier).
-    private(set) var notice: String?
+    var notice: String?
     /// Informations repérées dans le texte capturé (tableau, rendez-vous, téléphone…).
-    private(set) var extracted: [ExtractedItem] = []
+    var extracted: [ExtractedItem] = []
     /// Retour visuel après un clic sur une information (« Copié »…).
     var flashedItemID: String?
     var flashMessage = ""
+    /// Recherche dans l'historique.
+    var historyQuery = ""
+    /// Écran à retrouver en quittant l'historique.
+    @ObservationIgnored var previousPhase: Phase = .editing
     /// Réponse en cours d'arrivée (affichée sous l'indicateur de chargement).
     var partial = ""
     /// Change à chaque ouverture : la vue redonne le focus au champ de saisie.
-    private(set) var focusToken = 0
+    var focusToken = 0
 
     @ObservationIgnored var close: () -> Void = {}
     @ObservationIgnored var insert: (String) -> Void = { _ in }
     @ObservationIgnored var task: Task<Void, Never>?
     @ObservationIgnored private var closedAt = Date.distantPast
-    @ObservationIgnored private var historyIndex: Int?
+    @ObservationIgnored var historyIndex: Int?
     /// Dernière demande envoyée à l'IA (pour « Réessayer »).
     @ObservationIgnored var lastRequest: (() -> Void)?
 
@@ -131,6 +138,7 @@ final class ComposeModel {
             mode = Mode(rawValue: Prefs.string(Prefs.composeMode, default: "write")) ?? .write
         }
         if case .loading = phase { phase = .editing }
+        if case .history = phase { phase = previousPhase }
         if let selection, !selection.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             text = selection
             mode = .write
@@ -197,6 +205,8 @@ final class ComposeModel {
             do {
                 let output = try await AIClient.ask(request) { self.partial = $0 }
                 guard !Task.isCancelled else { return }
+                ResultHistory.shared.record(title: "Réponse", icon: "sparkles", tint: "purple",
+                                            input: request, output: output)
                 show(ComposeResult(title: "Réponse", icon: "sparkles", tint: .purple,
                                    output: output, diff: nil, source: .ask(request)))
             } catch {
@@ -229,6 +239,8 @@ final class ComposeModel {
                 replyNote = note
                 mode = .reply
             } else {
+                notice = nil
+                extracted = []
                 text = result.output
                 mode = .write
             }
@@ -295,6 +307,8 @@ final class ComposeModel {
             do {
                 let output = try await AIClient.run(instruction: item.instruction, text: input) { self.partial = $0 }
                 guard !Task.isCancelled else { return }
+                ResultHistory.shared.record(title: item.title, icon: item.icon, tint: item.tint,
+                                            input: input, output: output, diffable: true)
                 show(ComposeResult(
                     title: item.title, icon: item.icon, tint: item.color, output: output,
                     diff: TextDiff.segments(from: input, to: output), source: .action(item, input: input)
@@ -324,7 +338,7 @@ final class ComposeModel {
         history = [input] + history.filter { $0 != input }
     }
 
-    private func browseHistory(older: Bool) -> Bool {
+    func browseHistory(older: Bool) -> Bool {
         let items = history
         guard !items.isEmpty else { return false }
         let next = older ? (historyIndex.map { $0 + 1 } ?? 0) : (historyIndex ?? 0) - 1
@@ -340,110 +354,4 @@ final class ComposeModel {
     }
 
     // MARK: - Clavier
-
-    /// Raccourcis de la fenêtre. Retourne faux pour laisser la touche au champ de saisie.
-    func handleKey(_ event: NSEvent) -> Bool {
-        let code = Int(event.keyCode)
-        let flags = event.modifierFlags.intersection([.command, .option, .control, .shift])
-        let command = flags == .command
-        let isReturn = code == kVK_Return || code == kVK_ANSI_KeypadEnter
-
-        if code == kVK_Escape {
-            if isLoading { cancel() } else { close() }
-            return true
-        }
-        if command, code == kVK_ANSI_W {
-            close()
-            return true
-        }
-
-        switch phase {
-        case .editing:
-            return handleEditingKey(code: code, flags: flags, isReturn: isReturn)
-        case let .result(result):
-            return handleResultKey(code: code, command: command, plainReturn: isReturn && flags.isEmpty,
-                                   canRefine: result.canRefine)
-        case let .drafts(drafts):
-            return handleDraftsKey(drafts, code: code, command: command, plainReturn: isReturn && flags.isEmpty)
-        case .error:
-            if (isReturn && flags.isEmpty) || (command && code == kVK_ANSI_R) {
-                retry()
-            } else if command, code == kVK_ANSI_E {
-                editResult()
-            } else {
-                return false
-            }
-            return true
-        case .loading:
-            return true
-        }
-    }
-
-    private func handleResultKey(code: Int, command: Bool, plainReturn: Bool, canRefine: Bool) -> Bool {
-        if plainReturn {
-            insertResult()
-            return true
-        }
-        guard command else { return false }
-        switch code {
-        case kVK_ANSI_C: copyResult()
-        case kVK_ANSI_E: editResult()
-        case kVK_ANSI_R: retry()
-        default:
-            guard canRefine, let index = Self.digit(code), index < Self.refinements.count else { return false }
-            refine(Self.refinements[index])
-        }
-        return true
-    }
-
-    private func handleEditingKey(code: Int, flags: NSEvent.ModifierFlags, isReturn: Bool) -> Bool {
-        let command = flags == .command
-        if code == kVK_Tab, flags.isEmpty {
-            toggleMode()
-            return true
-        }
-        switch mode {
-        case .write:
-            if isReturn, flags == .shift {
-                copyText()
-                return true
-            }
-            if isReturn, flags == .option {
-                insertText()
-                return true
-            }
-            if command, isReturn, let first = actions.first {
-                run(first)
-                return true
-            }
-            if command, let index = Self.digit(code), index < actions.count {
-                run(actions[index])
-                return true
-            }
-            if flags.isEmpty, code == kVK_UpArrow, text.isEmpty || historyIndex != nil {
-                return browseHistory(older: true)
-            }
-            if flags.isEmpty, code == kVK_DownArrow, historyIndex != nil {
-                return browseHistory(older: false)
-            }
-        case .ask:
-            if isReturn, flags.isEmpty || command {
-                ask()
-                return true
-            }
-        case .reply:
-            if isReturn, command {
-                generateReplies()
-                return true
-            }
-        }
-        return false
-    }
-
-    /// ⌘1 … ⌘9 → 0 … 8.
-    static func digit(_ code: Int) -> Int? {
-        let digits = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
-                      kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
-        return digits.firstIndex(of: code)
-    }
 }

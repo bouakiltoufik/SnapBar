@@ -39,6 +39,8 @@ struct ComposeRootView: View {
             ComposeResultView(model: model, result: result)
         case let .drafts(drafts):
             DraftsView(model: model, drafts: drafts)
+        case .history:
+            HistoryView(model: model)
         case let .error(message):
             ComposeErrorView(model: model, message: message)
         }
@@ -57,6 +59,7 @@ private struct ComposeHeader: View {
                 .foregroundStyle(Theme.aiGradient)
             ModeSwitch(model: model)
             Spacer()
+            HistoryButton(model: model)
             Text(model.providerName)
                 .font(.system(size: 10.5, weight: .medium, design: .monospaced))
                 .foregroundStyle(.secondary)
@@ -162,7 +165,7 @@ private struct ComposeEditing: View {
                     }
                 }
             } else if model.mode == .write {
-                FlowLayout(spacing: 7) {
+                ActionGrid(columns: 3) {
                     ForEach(Array(model.actions.enumerated()), id: \.element.id) { index, item in
                         ActionChip(item: item, shortcut: index == 0 ? "⌘↩" : "⌘\(index + 1)", primary: index == 0) {
                             model.run(item)
@@ -230,43 +233,6 @@ struct GrowingEditor: View {
             }
             .clipped()
             .onChange(of: focusToken, initial: true) { if focusToken != nil { focused = true } }
-    }
-}
-
-struct ActionChip: View {
-    let item: AIItem
-    let shortcut: String
-    var primary = false
-    let action: () -> Void
-
-    @State private var hovering = false
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 6) {
-                Image(systemName: item.icon)
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 18, height: 18)
-                    .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(item.color.gradient))
-                Text(item.title)
-                    .font(.system(size: 12.5, weight: .medium))
-                Text(shortcut)
-                    .font(.system(size: 10.5, weight: .medium, design: .rounded))
-                    .foregroundStyle(.secondary)
-            }
-            .padding(.leading, 5)
-            .padding(.trailing, 10)
-            .padding(.vertical, 5)
-            .background(
-                Capsule().fill(primary ? item.color.opacity(hovering ? 0.3 : 0.2) : Color.primary.opacity(hovering ? 0.12 : 0.07))
-            )
-            .overlay(Capsule().strokeBorder(primary ? item.color.opacity(0.5) : .clear, lineWidth: 1))
-            .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-        .animation(.easeOut(duration: 0.12), value: hovering)
     }
 }
 
@@ -351,9 +317,9 @@ private struct ComposeResultView: View {
             .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(.primary.opacity(0.05)))
 
             if result.canRefine {
-                FlowLayout(spacing: 7) {
+                ActionGrid(columns: 4) {
                     ForEach(Array(ComposeModel.refinements.enumerated()), id: \.element.id) { index, item in
-                        ActionChip(item: item, shortcut: "⌘\(index + 1)") { model.refine(item) }
+                        ActionChip(item: item, shortcut: "⌘\(index + 1)", showsShortcut: false) { model.refine(item) }
                     }
                 }
             }
@@ -362,7 +328,9 @@ private struct ComposeResultView: View {
                 PillButton(title: "Modifier", icon: "pencil", action: model.editResult)
                 PillButton(title: model.copied ? "Copié" : "Copier", icon: model.copied ? "checkmark" : "doc.on.doc",
                            action: model.copyResult)
-                PillButton(title: "Réessayer", icon: "arrow.clockwise", action: model.retry)
+                if model.lastRequest != nil {
+                    PillButton(title: "Réessayer", icon: "arrow.clockwise", action: model.retry)
+                }
                 Spacer()
                 PillButton(
                     title: model.targetAppName.map { "Insérer dans \($0)" } ?? "Insérer",
@@ -415,11 +383,14 @@ private struct ComposeFooter: View {
                 : ["⌘↩ proposer 3 réponses", "⇥ Écrire", "esc fermer"]
         case .drafts:
             ["↩ première", "⌘1–3 choisir", "⌘R 3 autres", "⌘E modifier", "esc fermer"]
+        case .history:
+            ["↩ ouvrir le premier", "⌘1–9 ouvrir", "⌘C copier le premier", "⌘Y / esc retour"]
         case .loading:
             ["esc annuler"]
         case let .result(result):
             (result.canRefine ? ["⌘1–4 retouche"] : [])
-                + ["↩ insérer", "⌘C copier", "⌘E modifier", "⌘R réessayer", "esc fermer"]
+                + ["↩ insérer", "⌘C copier", "⌘E modifier"]
+                + (model.lastRequest != nil ? ["⌘R réessayer"] : ["⌘Y historique"]) + ["esc fermer"]
         case .error:
             ["↩ réessayer", "⌘E modifier", "esc fermer"]
         }

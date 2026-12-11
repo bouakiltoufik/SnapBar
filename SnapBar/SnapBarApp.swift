@@ -43,6 +43,7 @@ final class AppState {
         HotkeyManager.shared.onCompose = { [weak self] in self?.toggleCompose() }
         HotkeyManager.shared.onCapture = { [weak self] in self?.captureText() }
         panel.model.onReply = { [weak self] message in self?.compose.openReply(to: message) }
+        panel.model.onCompose = { [weak self] text in self?.compose.open(text: text) }
         monitor.start()
         if runOCRDebugIfRequested() { return }
         showDemoIfRequested()
@@ -175,6 +176,27 @@ extension AppState {
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-drafts.png"))
         compose.hide()
+
+        let now = Date()
+        ResultHistory.shared.showDemo([
+            HistoryEntry(date: now.addingTimeInterval(-40), title: "Corriger", icon: "checkmark.seal.fill",
+                         tint: "green", input: "la reunion et reporter a jeudi",
+                         output: "La réunion est reportée à jeudi.", app: "Mail", diffable: true),
+            HistoryEntry(date: now.addingTimeInterval(-900), title: "Réponse · Accepter",
+                         icon: "arrowshape.turn.up.left.fill", tint: "mint", input: "Peux-tu m'envoyer le devis ?",
+                         output: "Bonjour Julie, pas de souci, je te prépare le devis mis à jour et je te l'envoie "
+                             + "avant vendredi sans faute. Bon courage pour la commande !", app: "Outlook"),
+            HistoryEntry(date: now.addingTimeInterval(-7200), title: "En anglais", icon: "globe", tint: "cyan",
+                         input: "Merci pour votre retour rapide.", output: "Thank you for your quick feedback.",
+                         app: "Windows App", diffable: true),
+            HistoryEntry(date: now.addingTimeInterval(-90000), title: "Ton pro", icon: "briefcase.fill",
+                         tint: "indigo", input: "", output: "Je reviens vers vous dès que j'ai plus d'informations "
+                             + "sur le planning de livraison.", app: "Teams"),
+        ])
+        compose.openHistory()
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-history.png"))
+        compose.hide()
     }
 
     /// Debug : capture des onglets de réglages (fenêtre hors écran, thème sombre).
@@ -257,6 +279,10 @@ struct MenuBarContent: View {
 
         Button("Écrire… (\(composeShortcut))") { state.toggleCompose() }
         Button("Capturer le texte… (\(captureShortcut))") { state.captureText() }
+        Button("Historique…") {
+            state.panel.hide()
+            state.compose.openHistory()
+        }
 
         Divider()
 

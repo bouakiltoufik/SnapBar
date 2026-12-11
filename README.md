@@ -363,12 +363,29 @@ SnapBar/
 
 # Version française
 
+<p align="center">
+  <img src="docs/images/icon.png" width="128" alt="Icône de SnapBar">
+</p>
+
 <p align="center"><a href="#contents">English</a> · <strong>Français</strong></p>
 
 <p align="center">
   <strong>Sélectionne du texte n'importe où sur ton Mac. Les bonnes actions apparaissent.</strong><br>
   Copier, chercher, traduire, corriger… et une IA (locale ou Claude) à portée de clic.<br>
   Une fenêtre pour rédiger et répondre, et la lecture du texte de l'écran quand on ne peut pas le sélectionner.
+</p>
+
+<p align="center">
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white">
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
+  <img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-AppKit-0A84FF">
+  <img alt="Apple Silicon et Intel" src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-555555">
+  <img alt="Français et anglais" src="https://img.shields.io/badge/Langues-Fran%C3%A7ais%20%7C%20English-2D9CDB">
+  <a href="../../releases/latest"><img alt="Télécharger" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-DMG-8A5CF6"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/hero.png" alt="La barre SnapBar au-dessus d'un texte sélectionné">
 </p>
 
 > [!NOTE]

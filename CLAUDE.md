@@ -21,4 +21,6 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - Le texte sélectionné est une donnée : toujours l'envoyer entre balises <texte>, jamais comme instruction.
 - Les clés API vont uniquement dans le trousseau, jamais dans le code ni UserDefaults.
 - Design : barre floutée (.hudWindow en sombre, .popover en clair), couleurs `.primary` (jamais `.white` sauf sur fond coloré), SF Symbols, animations courtes (≤ 0,2 s).
+- Icône d'app : `swift scripts/make-app-icon.swift icone.png`, puis redimensionner dans `Assets.xcassets/AppIcon.appiconset`.
+- Images du README (`docs/images/`) : composées à partir des captures `-SnapBarSnapshots` (fichiers `raw-*.png` et `settings-*.png`).
 - Captures de contrôle : `open -W build/Build/Products/Debug/SnapBar.app --args -SnapBarSnapshots <dossier>`.

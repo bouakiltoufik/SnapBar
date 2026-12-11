@@ -69,12 +69,45 @@ extension AppState {
     private func exportSnapshots(to dir: URL) {
         MenuBarIcon.exportPreview(to: dir.appendingPathComponent("menubar-icon.png"))
         Task {
-            for mode in ["actions", "keyboard", "ai", "loading", "result", "error", "message", "light"] {
+            for mode in ["actions", "keyboard", "ai", "loading", "result", "translate", "error", "message", "light"] {
                 showDemo(mode)
                 try? await Task.sleep(for: .milliseconds(700))
                 panel.snapshot(to: dir.appendingPathComponent("bar-\(mode).png"))
+                panel.snapshot(to: dir.appendingPathComponent("raw-\(mode).png"), background: false)
             }
+            panel.hide()
+            await exportSettings(to: dir)
             NSApp.terminate(nil)
+        }
+    }
+
+    /// Debug : capture des onglets de réglages (fenêtre hors écran, thème sombre).
+    private func exportSettings(to dir: URL) async {
+        let tabs: [(String, AnyView)] = [
+            ("general", AnyView(GeneralSettings(state: self))),
+            ("actions", AnyView(ActionsSettings())),
+            ("ai", AnyView(AISettings())),
+        ]
+        for (name, view) in tabs {
+            let size = NSSize(width: 560, height: 640)
+            let hosting = NSHostingView(rootView: view.frame(width: size.width, height: size.height)
+                .background(Color(nsColor: .windowBackgroundColor)))
+            let window = NSWindow(
+                contentRect: NSRect(origin: NSPoint(x: -4000, y: -4000), size: size),
+                styleMask: [.borderless], backing: .buffered, defer: false
+            )
+            window.appearance = NSAppearance(named: .darkAqua)
+            window.backgroundColor = .windowBackgroundColor
+            window.contentView = hosting
+            window.orderFrontRegardless()
+            try? await Task.sleep(for: .milliseconds(800))
+            hosting.layoutSubtreeIfNeeded()
+            if let rep = hosting.bitmapImageRepForCachingDisplay(in: hosting.bounds) {
+                hosting.cacheDisplay(in: hosting.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?
+                    .write(to: dir.appendingPathComponent("settings-\(name).png"))
+            }
+            window.orderOut(nil)
         }
     }
 
@@ -93,6 +126,11 @@ extension AppState {
         case "result":
             panel.model.setMode(.result(
                 header, text: "Bonjour, je suis allé au marché hier avec mes amis.", canReplace: true
+            ))
+        case "translate":
+            let translation = BarHeader(title: "Traduction (anglais)", icon: "character.bubble.fill", tint: .teal)
+            panel.model.setMode(.result(
+                translation, text: "Hello, I went to the market yesterday with my friends.", canReplace: true
             ))
         case "error": panel.model.setMode(.error("Le serveur local ne répond pas. Lance Splash, puis réessaie."))
         case "message": panel.model.setMode(.message("Copié"))

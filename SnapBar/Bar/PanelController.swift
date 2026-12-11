@@ -175,11 +175,16 @@ final class PanelController {
     }
 
     /// Debug : enregistre l'apparence actuelle de la barre en PNG (le flou est remplacé par un fond uni).
-    func snapshot(to url: URL) {
+    /// `background: false` : la barre seule, sur fond transparent (pour les illustrations du README).
+    func snapshot(to url: URL, background: Bool = true) {
         hosting.layoutSubtreeIfNeeded()
         let bounds = hosting.bounds
         guard let rep = hosting.bitmapImageRepForCachingDisplay(in: bounds) else { return }
         hosting.cacheDisplay(in: bounds, to: rep)
+        if !background {
+            try? rep.representation(using: .png, properties: [:])?.write(to: url)
+            return
+        }
         let image = NSImage(size: NSSize(width: bounds.width + 40, height: bounds.height + 40))
         image.lockFocus()
         let dark = panel.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua

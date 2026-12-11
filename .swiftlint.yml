@@ -15,3 +15,4 @@ type_body_length:
   warning: 350
 excluded:
   - build
+  - scripts

@@ -61,15 +61,26 @@ enum ScreenTextCapture {
         try? rep.representation(using: .png, properties: [:])?.write(to: lastCaptureURL)
     }
 
+    /// Texte lu, et tableau s'il y en a un (cellules alignées en colonnes).
+    struct Recognized: Sendable {
+        var text: String
+        var table: [[String]]?
+    }
+
     /// Lit le texte de l'image (français et anglais), en reconstituant lignes et paragraphes.
     static func recognizeText(in image: CGImage) async throws -> String {
+        try await recognize(in: image).text
+    }
+
+    static func recognize(in image: CGImage) async throws -> Recognized {
         try await Task.detached(priority: .userInitiated) {
             let request = VNRecognizeTextRequest()
             request.recognitionLevel = .accurate
             request.usesLanguageCorrection = true
             request.recognitionLanguages = ["fr-FR", "en-US"]
             try VNImageRequestHandler(cgImage: image).perform([request])
-            return layout(request.results ?? [])
+            let rows = rows(request.results ?? [])
+            return Recognized(text: layout(rows), table: table(from: rows))
         }.value
     }
 
@@ -78,17 +89,14 @@ enum ScreenTextCapture {
         var box: CGRect
     }
 
-    /// Remet les morceaux lus dans l'ordre de lecture. Une ligne qui remplit presque toute la largeur
-    /// est la suite du même paragraphe (on la recolle avec un espace) ; un grand écart crée un paragraphe.
-    private nonisolated static func layout(_ observations: [VNRecognizedTextObservation]) -> String {
+    /// Morceaux lus, groupés par ligne (de haut en bas), chaque ligne triée de gauche à droite.
+    private nonisolated static func rows(_ observations: [VNRecognizedTextObservation]) -> [[Line]] {
         let items = observations
             .compactMap { observation -> Line? in
                 guard let text = observation.topCandidates(1).first?.string else { return nil }
                 return Line(text: text, box: observation.boundingBox)
             }
             .sorted { $0.box.midY > $1.box.midY } // Vision : origine en bas à gauche
-
-        // Regroupe les morceaux posés sur la même ligne (colonnes, cellules…).
         var groups: [[Line]] = []
         for item in items {
             if let first = groups.last?.first,
@@ -99,12 +107,16 @@ enum ScreenTextCapture {
                 groups.append([item])
             }
         }
-        let rows = groups.map { group in
-            let sorted = group.sorted { $0.box.minX < $1.box.minX }
-            return Line(text: sorted.map(\.text).joined(separator: "  "),
-                        box: sorted.dropFirst().reduce(sorted[0].box) { $0.union($1.box) })
-        }
+        return groups.map { $0.sorted { $0.box.minX < $1.box.minX } }
+    }
 
+    /// Remet les morceaux lus dans l'ordre de lecture. Une ligne qui remplit presque toute la largeur
+    /// est la suite du même paragraphe (on la recolle avec un espace) ; un grand écart crée un paragraphe.
+    private nonisolated static func layout(_ groups: [[Line]]) -> String {
+        let rows = groups.map { group in
+            Line(text: group.map(\.text).joined(separator: "  "),
+                 box: group.dropFirst().reduce(group[0].box) { $0.union($1.box) })
+        }
         let fullWidth = rows.map(\.box.width).max() ?? 1
         var result = ""
         var previous: Line?
@@ -124,5 +136,38 @@ enum ScreenTextCapture {
             previous = row
         }
         return result.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Reconnaît un tableau : au moins 2 lignes de plusieurs cellules, dont les colonnes se recouvrent.
+    /// Les colonnes sont les intervalles horizontaux occupés par les cellules (quel que soit l'alignement).
+    private nonisolated static func table(from groups: [[Line]]) -> [[String]]? {
+        // Le tableau va de la première à la dernière ligne à plusieurs cellules (texte autour exclu).
+        guard let first = groups.firstIndex(where: { $0.count >= 2 }),
+              let last = groups.lastIndex(where: { $0.count >= 2 }) else { return nil }
+        let groups = Array(groups[first ... last])
+        let multi = groups.filter { $0.count >= 2 }
+        guard multi.count >= 2, Double(multi.count) >= Double(groups.count) * 0.5 else { return nil }
+        var columns: [ClosedRange<CGFloat>] = []
+        for cell in multi.flatMap(\.self).sorted(by: { $0.box.minX < $1.box.minX }) {
+            if let last = columns.last, cell.box.minX <= last.upperBound {
+                columns[columns.count - 1] = last.lowerBound ... max(last.upperBound, cell.box.maxX)
+            } else {
+                columns.append(cell.box.minX ... cell.box.maxX)
+            }
+        }
+        guard columns.count >= 2 else { return nil }
+
+        func score(_ column: ClosedRange<CGFloat>, _ box: CGRect) -> CGFloat {
+            let overlap = min(column.upperBound, box.maxX) - max(column.lowerBound, box.minX)
+            return overlap > 0 ? overlap : -abs((column.lowerBound + column.upperBound) / 2 - box.midX)
+        }
+        return groups.map { row in
+            var cells = Array(repeating: "", count: columns.count)
+            for cell in row {
+                let index = columns.indices.max { score(columns[$0], cell.box) < score(columns[$1], cell.box) } ?? 0
+                cells[index] = cells[index].isEmpty ? cell.text : cells[index] + " " + cell.text
+            }
+            return cells
+        }
     }
 }

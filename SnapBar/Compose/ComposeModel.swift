@@ -7,6 +7,7 @@ struct ComposeResult {
     enum Source {
         case action(AIItem, input: String)
         case ask(String)
+        case reply(message: String, note: String)
     }
 
     let title: String
@@ -20,41 +21,58 @@ struct ComposeResult {
     var prompt: String? {
         if case let .ask(prompt) = source { prompt } else { nil }
     }
+
+    /// Réponse rédigée (Demander, Répondre) : on propose les retouches (plus chaleureux…).
+    var canRefine: Bool {
+        switch source {
+        case .ask, .reply: true
+        case .action: false
+        }
+    }
 }
 
 /// État et logique de la fenêtre « Écrire » (saisie libre, actions IA, question libre).
 @Observable
 final class ComposeModel {
-    enum Mode: String { case write, ask }
+    enum Mode: String, CaseIterable { case write, ask, reply }
 
     enum Phase {
         case editing
         case loading(String)
         case result(ComposeResult)
+        case drafts([ReplyDraft])
         case error(String)
     }
 
     var mode: Mode = .write
     var text = ""
     var prompt = ""
+    /// Mode Répondre : message reçu, et ce que l'utilisateur veut répondre (facultatif).
+    var replyMessage = ""
+    var replyNote = ""
     private(set) var phase: Phase = .editing
     var showDiff = false
     var copied = false
     private(set) var targetAppName: String?
     /// Petit message au-dessus du champ (ex. texte lu sur l'écran, à vérifier).
     private(set) var notice: String?
+    /// Informations repérées dans le texte capturé (tableau, rendez-vous, téléphone…).
+    private(set) var extracted: [ExtractedItem] = []
+    /// Retour visuel après un clic sur une information (« Copié »…).
+    var flashedItemID: String?
+    var flashMessage = ""
     /// Réponse en cours d'arrivée (affichée sous l'indicateur de chargement).
-    private(set) var partial = ""
+    var partial = ""
     /// Change à chaque ouverture : la vue redonne le focus au champ de saisie.
     private(set) var focusToken = 0
 
     @ObservationIgnored var close: () -> Void = {}
     @ObservationIgnored var insert: (String) -> Void = { _ in }
-    @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored var task: Task<Void, Never>?
     @ObservationIgnored private var closedAt = Date.distantPast
     @ObservationIgnored private var historyIndex: Int?
     /// Dernière demande envoyée à l'IA (pour « Réessayer »).
-    @ObservationIgnored private var lastRequest: (() -> Void)?
+    @ObservationIgnored var lastRequest: (() -> Void)?
 
     // MARK: - Actions disponibles
 
@@ -93,15 +111,22 @@ final class ComposeModel {
     // MARK: - Ouverture / fermeture
 
     /// Prépare la fenêtre : reprend la sélection, ou le brouillon s'il est récent.
-    func prepare(selection: String?, appName: String?, notice: String? = nil) {
+    func prepare(
+        selection: String?, appName: String?, notice: String? = nil, replyTo: String? = nil,
+        extracted: [ExtractedItem] = []
+    ) {
         targetAppName = appName
         self.notice = notice
+        self.extracted = extracted
+        flashedItemID = nil
         copied = false
         task?.cancel()
         historyIndex = nil
         if Date().timeIntervalSince(closedAt) > 300 {
             text = ""
             prompt = ""
+            replyMessage = ""
+            replyNote = ""
             phase = .editing
             mode = Mode(rawValue: Prefs.string(Prefs.composeMode, default: "write")) ?? .write
         }
@@ -114,6 +139,12 @@ final class ComposeModel {
             mode = .write
             phase = .editing
         }
+        if let replyTo {
+            replyMessage = replyTo
+            replyNote = ""
+            mode = .reply
+            phase = .editing
+        }
         focusToken += 1
     }
 
@@ -123,10 +154,20 @@ final class ComposeModel {
         closedAt = Date()
     }
 
+    /// ⇥ : Écrire → Demander → Répondre → Écrire.
     func toggleMode() {
+        let all = Mode.allCases
+        setMode(all[((all.firstIndex(of: mode) ?? 0) + 1) % all.count])
+    }
+
+    func setMode(_ newMode: Mode) {
         guard !isLoading else { return }
+        // Passer à Répondre avec un texte déjà saisi (ou capturé) : c'est le message auquel répondre.
+        if newMode == .reply, replyMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            replyMessage = text
+        }
         withAnimation(.snappy(duration: 0.18)) {
-            mode = mode == .write ? .ask : .write
+            mode = newMode
             phase = .editing
         }
         focusToken += 1
@@ -135,6 +176,7 @@ final class ComposeModel {
     // MARK: - IA
 
     func run(_ item: AIItem) {
+        if item.id == "ai.reply" { return setMode(.reply) }
         let input = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !input.isEmpty else {
             NSSound.beep()
@@ -181,11 +223,19 @@ final class ComposeModel {
         setPhase(.editing)
     }
 
-    /// Reprend le résultat dans le champ pour le retravailler.
+    /// Reprend le résultat dans le champ pour le retravailler (Répondre : revient au message et à la consigne).
     func editResult() {
         if case let .result(result) = phase {
-            text = result.output
-            mode = .write
+            if case let .reply(message, note) = result.source {
+                replyMessage = message
+                replyNote = note
+                mode = .reply
+            } else {
+                text = result.output
+                mode = .write
+            }
+        } else if case .drafts = phase {
+            mode = .reply
         }
         setPhase(.editing)
         focusToken += 1
@@ -202,6 +252,16 @@ final class ComposeModel {
     func insertResult() {
         guard case let .result(result) = phase else { return }
         insert(result.output)
+    }
+
+    /// Clic sur une information repérée : copier, ouvrir, ajouter au Calendrier.
+    func perform(_ item: ExtractedItem) {
+        flashMessage = Extractor.perform(item)
+        flashedItemID = item.id
+        Task {
+            try? await Task.sleep(for: .seconds(1.6))
+            if flashedItemID == item.id { flashedItemID = nil }
+        }
     }
 
     /// ⇧↩ : copie le texte saisi (sans IA) et ferme.
@@ -248,7 +308,7 @@ final class ComposeModel {
         }
     }
 
-    private func setPhase(_ newPhase: Phase) {
+    func setPhase(_ newPhase: Phase) {
         partial = ""
         withAnimation(.snappy(duration: 0.2)) { phase = newPhase }
     }
@@ -302,7 +362,9 @@ final class ComposeModel {
             return handleEditingKey(code: code, flags: flags, isReturn: isReturn)
         case let .result(result):
             return handleResultKey(code: code, command: command, plainReturn: isReturn && flags.isEmpty,
-                                   canRefine: result.prompt != nil)
+                                   canRefine: result.canRefine)
+        case let .drafts(drafts):
+            return handleDraftsKey(drafts, code: code, command: command, plainReturn: isReturn && flags.isEmpty)
         case .error:
             if (isReturn && flags.isEmpty) || (command && code == kVK_ANSI_R) {
                 retry()
@@ -369,12 +431,17 @@ final class ComposeModel {
                 ask()
                 return true
             }
+        case .reply:
+            if isReturn, command {
+                generateReplies()
+                return true
+            }
         }
         return false
     }
 
     /// ⌘1 … ⌘9 → 0 … 8.
-    private static func digit(_ code: Int) -> Int? {
+    static func digit(_ code: Int) -> Int? {
         let digits = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
                       kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
         return digits.firstIndex(of: code)

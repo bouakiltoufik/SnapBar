@@ -7,6 +7,24 @@
     /// La clé API est lue dans le trousseau par l'app et n'est jamais écrite.
     enum AIBenchmark {
         static func runIfRequested() -> Bool {
+            if let dir = UserDefaults.standard.string(forKey: "SnapBarReplyTest") {
+                Task {
+                    let message = "Bonjour Sam, est-ce que tu peux m'envoyer le devis mis à jour avant vendredi ? "
+                        + "Le client veut lancer la commande la semaine prochaine. Merci, Julie"
+                    var report = ""
+                    for note in ["", "oui mais seulement lundi"] {
+                        let start = Date()
+                        let raw = await (try? AIClient.reply(to: message, note: note)) ?? "(erreur)"
+                        report += "=== consigne « \(note) » · \(String(format: "%.2f", Date().timeIntervalSince(start))) s\n"
+                        report += "--- brut :\n\(raw)\n--- découpé :\n"
+                        for draft in ReplyDraft.parse(raw) { report += "[\(draft.label)] \(draft.text)\n" }
+                        report += "\n"
+                    }
+                    try? report.write(toFile: dir + "/reply-test.txt", atomically: true, encoding: .utf8)
+                    NSApp.terminate(nil)
+                }
+                return true
+            }
             guard let dir = UserDefaults.standard.string(forKey: "SnapBarAITest") else { return false }
             Task {
                 if UserDefaults.standard.bool(forKey: "SnapBarAITestWarm") {

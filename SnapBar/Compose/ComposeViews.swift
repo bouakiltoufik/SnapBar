@@ -38,6 +38,8 @@ struct ComposeRootView: View {
             ComposeEditing(model: model)
         case let .result(result):
             ComposeResultView(model: model, result: result)
+        case let .drafts(drafts):
+            DraftsView(model: model, drafts: drafts)
         case let .error(message):
             ComposeErrorView(model: model, message: message)
         }
@@ -78,6 +80,7 @@ private struct ModeSwitch: View {
         HStack(spacing: 2) {
             segment(.write, title: "Écrire", icon: "pencil.line")
             segment(.ask, title: "Demander", icon: "bubble.left.and.text.bubble.right")
+            segment(.reply, title: "Répondre", icon: "arrowshape.turn.up.left")
         }
         .padding(2)
         .background(Capsule().fill(.primary.opacity(0.07)))
@@ -86,7 +89,7 @@ private struct ModeSwitch: View {
     private func segment(_ mode: ComposeModel.Mode, title: String, icon: String) -> some View {
         let selected = model.mode == mode
         return Button {
-            if !selected { model.toggleMode() }
+            if !selected { model.setMode(mode) }
         } label: {
             Label(title, systemImage: icon)
                 .font(.system(size: 12, weight: .semibold))
@@ -111,6 +114,14 @@ private struct ComposeEditing: View {
     @Bindable var model: ComposeModel
 
     var body: some View {
+        if model.mode == .reply {
+            ReplyEditing(model: model)
+        } else {
+            editing
+        }
+    }
+
+    private var editing: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let notice = model.notice, model.mode == .write {
                 Label(notice, systemImage: "text.viewfinder")
@@ -119,6 +130,9 @@ private struct ComposeEditing: View {
                     .padding(.horizontal, 9)
                     .padding(.vertical, 5)
                     .background(Capsule().fill(Color.teal.opacity(0.16)))
+            }
+            if !model.extracted.isEmpty, model.mode == .write {
+                ExtractionStrip(model: model)
             }
             if model.mode == .write {
                 GrowingEditor(text: $model.text, placeholder: "Écris ou colle ton texte…", focusToken: model.focusToken)
@@ -183,7 +197,10 @@ private struct ComposeEditing: View {
 struct GrowingEditor: View {
     @Binding var text: String
     let placeholder: String
-    let focusToken: Int
+    /// Change → le champ prend le focus (nil : jamais automatiquement).
+    let focusToken: Int?
+    var minHeight: CGFloat = 72
+    var maxHeight: CGFloat = 300
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -195,7 +212,7 @@ struct GrowingEditor: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
             .hidden()
-            .frame(minHeight: 72, maxHeight: 300, alignment: .top)
+            .frame(minHeight: minHeight, maxHeight: maxHeight, alignment: .top)
             .overlay(alignment: .topLeading) {
                 ZStack(alignment: .topLeading) {
                     if text.isEmpty {
@@ -213,11 +230,11 @@ struct GrowingEditor: View {
                 }
             }
             .clipped()
-            .onChange(of: focusToken, initial: true) { focused = true }
+            .onChange(of: focusToken, initial: true) { if focusToken != nil { focused = true } }
     }
 }
 
-private struct ActionChip: View {
+struct ActionChip: View {
     let item: AIItem
     let shortcut: String
     var primary = false
@@ -254,7 +271,7 @@ private struct ActionChip: View {
     }
 }
 
-private struct LoadingRow: View {
+struct LoadingRow: View {
     let title: String
     let provider: String
 
@@ -334,7 +351,7 @@ private struct ComposeResultView: View {
             .fixedSize(horizontal: false, vertical: true)
             .background(RoundedRectangle(cornerRadius: 11, style: .continuous).fill(.primary.opacity(0.05)))
 
-            if result.prompt != nil {
+            if result.canRefine {
                 FlowLayout(spacing: 7) {
                     ForEach(Array(ComposeModel.refinements.enumerated()), id: \.element.id) { index, item in
                         ActionChip(item: item, shortcut: "⌘\(index + 1)") { model.refine(item) }
@@ -393,13 +410,16 @@ private struct ComposeFooter: View {
         switch model.phase {
         case .editing:
             model.mode == .write
-                ? ["⌘↩ corriger", "⌘1–9 action", "⌥↩ insérer tel quel", "⇧↩ copier", "↑ récents", "⇥ Demander",
-                   "esc"]
-                : ["↩ envoyer", "⇧↩ nouvelle ligne", "⇥ Écrire", "esc fermer"]
+                ? ["⌘↩ corriger", "⌘1–9 action", "⌥↩ insérer tel quel", "⇧↩ copier", "↑ récents", "⇥ mode", "esc"]
+                : model.mode == .ask
+                ? ["↩ envoyer", "⇧↩ nouvelle ligne", "⇥ Répondre", "esc fermer"]
+                : ["⌘↩ proposer 3 réponses", "⇥ Écrire", "esc fermer"]
+        case .drafts:
+            ["↩ première", "⌘1–3 choisir", "⌘R 3 autres", "⌘E modifier", "esc fermer"]
         case .loading:
             ["esc annuler"]
         case let .result(result):
-            (result.prompt != nil ? ["⌘1–4 retouche"] : [])
+            (result.canRefine ? ["⌘1–4 retouche"] : [])
                 + ["↩ insérer", "⌘C copier", "⌘E modifier", "⌘R réessayer", "esc fermer"]
         case .error:
             ["↩ réessayer", "⌘E modifier", "esc fermer"]

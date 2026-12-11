@@ -42,6 +42,7 @@ final class AppState {
         if !Accessibility.isTrusted { Accessibility.prompt() }
         HotkeyManager.shared.onCompose = { [weak self] in self?.toggleCompose() }
         HotkeyManager.shared.onCapture = { [weak self] in self?.captureText() }
+        panel.model.onReply = { [weak self] message in self?.compose.openReply(to: message) }
         monitor.start()
         if runOCRDebugIfRequested() { return }
         showDemoIfRequested()
@@ -141,6 +142,38 @@ extension AppState {
             .joined(separator: "\n"), from: nil)
         try? await Task.sleep(for: .milliseconds(700))
         compose.snapshot(to: dir.appendingPathComponent("compose-long.png"))
+        await exportComposeExtras(to: dir)
+        compose.hide()
+    }
+
+    /// Debug : captures de « Extraire » et « Répondre ».
+    private func exportComposeExtras(to dir: URL) async {
+        let model = compose.model
+        compose.hide()
+        let captured = "Rendez-vous mardi 16 décembre 2026 à 14h30 au 12 rue de la Paix, 75002 Paris. "
+            + "Dossier n° 2024-00187 · contact : 06 12 34 56 78 · julie.martin@exemple.fr"
+        compose.open(captured: captured, table: [["Produit", "Qté", "Prix"], ["Licence", "3", "450 €"],
+                                                 ["Support", "1", "1 200 €"]], from: nil)
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-extract.png"))
+
+        compose.hide()
+        let message = "Bonjour Sam, est-ce que tu peux m'envoyer le devis mis à jour avant vendredi ? "
+            + "Le client veut lancer la commande la semaine prochaine. Merci, Julie"
+        compose.openReply(to: message)
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-reply.png"))
+
+        model.setPhase(.drafts([
+            ReplyDraft(id: 0, label: "Accepter", text: "Bonjour Julie, pas de souci, je te prépare le devis mis à jour "
+                + "et je te l'envoie avant vendredi sans faute. Bon courage pour la commande !"),
+            ReplyDraft(id: 1, label: "Décliner", text: "Bonjour Julie, malheureusement je ne pourrai pas tenir ce "
+                + "délai : j'ai beaucoup de dossiers en cours. Est-ce que lundi pourrait convenir ?"),
+            ReplyDraft(id: 2, label: "Demander une précision", text: "Bonjour Julie, je m'en occupe ! Y a-t-il des "
+                + "modifications précises à intégrer, ou seulement une mise à jour des tarifs ?"),
+        ]))
+        try? await Task.sleep(for: .milliseconds(700))
+        compose.snapshot(to: dir.appendingPathComponent("compose-drafts.png"))
         compose.hide()
     }
 

@@ -109,13 +109,22 @@ final class ComposeController {
         show()
     }
 
+    /// Ouvre directement « Répondre » avec ce message (action « Répondre » de la barre).
+    func openReply(to message: String) {
+        LocalClient.warmUp()
+        target = Self.frontApp()
+        model.prepare(selection: nil, appName: target?.localizedName, replyTo: message)
+        show()
+    }
+
     /// Ouvre la fenêtre avec le texte lu sur l'écran (« Capturer le texte »).
-    func open(captured text: String, from app: NSRunningApplication?) {
+    func open(captured text: String, table: [[String]]? = nil, from app: NSRunningApplication?) {
         target = app
+        let extracted = Extractor.items(text: text, table: table)
         let notice = text.isEmpty
             ? "Aucun texte trouvé dans la zone. Réessaie avec une zone plus grande ou plus nette."
             : "Texte lu sur l'écran : vérifie-le, puis corrige-le ou transforme-le."
-        model.prepare(selection: text, appName: app?.localizedName, notice: notice)
+        model.prepare(selection: text, appName: app?.localizedName, notice: notice, extracted: extracted)
         show()
     }
 
@@ -183,19 +192,21 @@ final class ComposeController {
     private func focusEditor() {
         Task {
             try? await Task.sleep(for: .milliseconds(60))
-            if let textView = Self.firstTextView(in: hosting) {
+            var views: [NSTextView] = []
+            Self.collectTextViews(in: hosting, into: &views)
+            // Répondre avec un message déjà là : le curseur va dans « Ce que tu veux répondre » (2e champ).
+            let wantsNote = model.mode == .reply
+                && !model.replyMessage.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            if let textView = wantsNote ? views.last : views.first {
                 panel.makeFirstResponder(textView)
                 textView.setSelectedRange(NSRange(location: (textView.string as NSString).length, length: 0))
             }
         }
     }
 
-    private static func firstTextView(in view: NSView) -> NSTextView? {
-        if let textView = view as? NSTextView, textView.isEditable { return textView }
-        for subview in view.subviews {
-            if let found = firstTextView(in: subview) { return found }
-        }
-        return nil
+    private static func collectTextViews(in view: NSView, into views: inout [NSTextView]) {
+        if let textView = view as? NSTextView, textView.isEditable { views.append(textView) }
+        for subview in view.subviews { collectTextViews(in: subview, into: &views) }
     }
 
     private func fit(to size: CGSize) {

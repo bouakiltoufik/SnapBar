@@ -118,6 +118,9 @@ final class BarModel {
         task = nil
     }
 
+    /// Ouvre « Répondre » dans la fenêtre « Écrire » avec le message sélectionné.
+    @ObservationIgnored var onReply: ((String) -> Void)?
+
     /// Vrai pendant que la réponse de l'IA arrive (boutons de la carte en attente).
     var isStreaming = false
 
@@ -367,6 +370,13 @@ final class BarModel {
 
     /// Lance une action IA. `forceCard` : affiche toujours le résultat dans une carte (ex. traduction).
     func run(_ item: AIItem, forceCard: Bool = false) {
+        // « Répondre » s'ouvre dans la fenêtre « Écrire » (3 réponses au choix).
+        if item.id == "ai.reply", let onReply {
+            let message = selection.text
+            hideNow()
+            onReply(message)
+            return
+        }
         let header = BarHeader(title: item.title, icon: item.icon, tint: item.color)
         setMode(.loading(header))
 

@@ -116,6 +116,11 @@ struct AIItem: Codable, Hashable, Identifiable {
             replaces: true, builtIn: true
         ),
         AIItem(
+            id: "ai.reply", title: "Répondre", icon: "arrowshape.turn.up.left.fill", tint: "mint",
+            instruction: "Rédige une réponse courte et polie à ce message, dans sa langue.",
+            replaces: false, builtIn: true
+        ),
+        AIItem(
             id: "ai.professional", title: "Ton pro", icon: "briefcase.fill", tint: "indigo",
             instruction: "Réécris le texte dans un ton professionnel, clair et courtois, dans la même langue.",
             replaces: true, builtIn: true

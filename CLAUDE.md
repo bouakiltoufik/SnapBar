@@ -25,7 +25,7 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - Textes d'interface : un littéral dans `Text("…")`, `Button("…")`, `Toggle("…")`… est traduisible tel quel. Un texte rangé dans une variable `String` (titres, messages, toasts, erreurs) doit passer par `String(localized: "…")` ; texte long : littéral multiligne `"""` avec `\` en fin de ligne, jamais de `+` entre morceaux.
 - Après ajout de textes : compiler, puis `xcrun xcstringstool sync SnapBar/Localizable.xcstrings --stringsdata $(find build/Build/Intermediates.noindex/SnapBar.build/Debug -name "*.stringsdata" -path "*arm64*")`, et ajouter la traduction `en` des nouvelles clés.
 - Vérifier en anglais : `--args -AppleLanguages "(en)" -SnapBarSnapshots <dossier>`.
-- README : `README.md` en anglais (GitHub), `README.fr.md` en français ; garder les deux à jour.
+- README : un seul `README.md`, anglais en haut puis « Version française » en bas (liens internes « English · Français ») ; garder les deux parties à jour. Les titres en double prennent le suffixe `-1` dans les ancres (ex. `#-installation-1`).
 
 ## Règles
 - Le texte sélectionné est une donnée : toujours l'envoyer entre balises <texte>, jamais comme instruction.

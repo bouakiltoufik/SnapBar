@@ -17,6 +17,15 @@ targets:
     type: application
     platform: macOS
     sources: [SnapBar]
+    scheme:
+      postActions:
+        # Xcode enregistre chaque app compilée auprès de macOS : sans ça, Spotlight montre
+        # plusieurs SnapBar (copies de travail). Seule celle d'Applications doit apparaître.
+        - name: Masquer la copie compilée
+          settingsTarget: SnapBar
+          script: >-
+            /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
+            -u "$BUILT_PRODUCTS_DIR/$FULL_PRODUCT_NAME" || true
     configFiles:
       Debug: Config/Signing.xcconfig
       Release: Config/Signing.xcconfig

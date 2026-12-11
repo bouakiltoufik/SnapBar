@@ -18,6 +18,7 @@
   <img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-AppKit-0A84FF">
   <img alt="Apple Silicon and Intel" src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-555555">
   <img alt="English and French" src="https://img.shields.io/badge/Languages-English%20%7C%20Fran%C3%A7ais-2D9CDB">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-22C55E"></a>
   <a href="../../releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-DMG-8A5CF6"></a>
 </p>
 
@@ -45,6 +46,7 @@
 - [Privacy](#-privacy)
 - [Building from source](#️-building-from-source)
 - [Architecture](#-architecture)
+- [License](#-license)
 
 ---
 
@@ -351,6 +353,12 @@ SnapBar/
 
 ---
 
+## 📄 License
+
+SnapBar is open source, under the [MIT License](LICENSE): you can use, modify and share it freely, as long as you keep the license notice.
+
+---
+
 <p align="center">
   <sub>Made with ❤️ on a Mac, in SwiftUI.</sub><br>
   <sub><a href="#-version-française">Version française ↓</a></sub>
@@ -387,6 +395,7 @@ SnapBar/
   <img alt="SwiftUI" src="https://img.shields.io/badge/SwiftUI-AppKit-0A84FF">
   <img alt="Apple Silicon et Intel" src="https://img.shields.io/badge/Mac-Apple%20Silicon%20%7C%20Intel-555555">
   <img alt="Français et anglais" src="https://img.shields.io/badge/Langues-Fran%C3%A7ais%20%7C%20English-2D9CDB">
+  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/Licence-MIT-22C55E"></a>
   <a href="../../releases/latest"><img alt="Télécharger" src="https://img.shields.io/badge/T%C3%A9l%C3%A9charger-DMG-8A5CF6"></a>
 </p>
 
@@ -412,6 +421,7 @@ SnapBar/
 - [Confidentialité](#-confidentialité)
 - [Compiler depuis les sources](#️-compiler-depuis-les-sources)
 - [Architecture](#-architecture-1)
+- [Licence](#-licence)
 
 ---
 
@@ -714,6 +724,12 @@ SnapBar/
 - La sélection est lue avec l'**API d'accessibilité** de macOS, puis avec ⌘C en secours.
 - La capture passe par **ScreenCaptureKit** et la reconnaissance de texte par **Vision**, sans réseau.
 - Le design utilise le flou natif (`NSVisualEffectView`), les SF Symbols et des animations courtes.
+
+---
+
+## 📄 Licence
+
+SnapBar est open source, sous [licence MIT](LICENSE) : tu peux l'utiliser, le modifier et le partager librement, en gardant la mention de licence.
 
 ---
 

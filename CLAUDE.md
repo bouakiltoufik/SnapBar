@@ -5,6 +5,8 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 ## Compiler / lancer
 - `xcodegen generate` après tout ajout/suppression de fichier (le .xcodeproj est généré, non versionné).
 - `xcodebuild -scheme SnapBar -configuration Debug -derivedDataPath build build | xcbeautify`
+- `build` est un lien vers `build.noindex/` : le suffixe `.noindex` cache à Spotlight les copies compilées de SnapBar.app (une seule SnapBar visible, celle d'Applications). Si `build` disparaît : `mkdir -p build.noindex && ln -s build.noindex build`.
+- Après chaque compilation, une action du schéma (`project.yml`, `scheme.postActions`) désinscrit l'app compilée auprès de macOS (`lsregister -u`), pour que la recherche de macOS ne propose que la SnapBar d'Applications. Lancer une copie compilée (`open build/…`) la réinscrit : `lsregister -u <chemin>` après les captures.
 - Lancer : `open build/Build/Products/Debug/SnapBar.app`
 - Installateur : `./scripts/make-dmg.sh` → `dist/SnapBar-<version>.dmg` (Release universelle, signature ad hoc ; version dans `project.yml`).
 - Signature : `Config/Signing.xcconfig` (ad hoc par défaut) ; sur ce Mac, `Config/Local.xcconfig` (non versionné) utilise le certificat local « SnapBar Dev » du trousseau, pour que macOS garde les permissions (Accessibilité, Enregistrement de l'écran) entre les compilations. Sans ce fichier, chaque recompilation fait perdre les permissions.

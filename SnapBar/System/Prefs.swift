@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 
 /// Moteur d'IA utilisé par les actions intelligentes.
 enum AIProvider: String, CaseIterable, Identifiable {
@@ -23,6 +23,53 @@ enum AIProvider: String, CaseIterable, Identifiable {
     }
 }
 
+/// Moteurs de recherche proposés (*** = texte recherché).
+enum SearchEngine: String, CaseIterable, Identifiable {
+    case google, duckduckgo, bing, brave, ecosia, startpage, kagi, custom
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .google: "Google"
+        case .duckduckgo: "DuckDuckGo"
+        case .bing: "Bing"
+        case .brave: "Brave"
+        case .ecosia: "Ecosia"
+        case .startpage: "Startpage"
+        case .kagi: "Kagi"
+        case .custom: "Personnalisé…"
+        }
+    }
+
+    var template: String {
+        switch self {
+        case .google: "https://www.google.com/search?q=***"
+        case .duckduckgo: "https://duckduckgo.com/?q=***"
+        case .bing: "https://www.bing.com/search?q=***"
+        case .brave: "https://search.brave.com/search?q=***"
+        case .ecosia: "https://www.ecosia.org/search?q=***"
+        case .startpage: "https://www.startpage.com/do/search?q=***"
+        case .kagi: "https://kagi.com/search?q=***"
+        case .custom: Prefs.string(Prefs.customSearchURL, default: SearchEngine.google.template)
+        }
+    }
+
+    static func url(for query: String) -> URL? {
+        let engine = SearchEngine(rawValue: Prefs.string(Prefs.searchEngine, default: "google")) ?? .google
+        return URL(string: engine.template.replacingOccurrences(of: "***", with: query.urlQueryEncoded))
+    }
+}
+
+extension String {
+    /// Encodage strict pour un paramètre d'URL.
+    var urlQueryEncoded: String {
+        var allowed = CharacterSet.urlQueryAllowed
+        allowed.remove(charactersIn: "&+=?#")
+        return addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+    }
+}
+
 /// Clés des réglages (UserDefaults) et valeurs par défaut.
 enum Prefs {
     static let enabled = "enabled"
@@ -32,10 +79,24 @@ enum Prefs {
     static let localBaseURL = "localBaseURL"
     static let localModel = "localModel"
     static let claudeModel = "claudeModel"
+    static let searchEngine = "searchEngine"
+    static let customSearchURL = "customSearchURL"
+    static let excludedApps = "excludedApps"
+    static let hotkeyEnabled = "hotkeyEnabled"
+    static let hotkeyKeyCode = "hotkeyKeyCode"
+    static let hotkeyModifiers = "hotkeyModifiers"
+    static let hotkeyDisplay = "hotkeyDisplay"
+    static let longPressPaste = "longPressPaste"
+    static let barSize = "barSize"
+    static let theme = "theme"
+    static let position = "position"
 
     static let defaultLocalBaseURL = "http://127.0.0.1:8080/v1"
     static let defaultLocalModel = "qwen4-35b"
     static let defaultClaudeModel = "claude-opus-5-5"
+    /// ⌃⌘P par défaut.
+    static let defaultHotkeyKeyCode = 35
+    static let defaultHotkeyModifiers = Int(NSEvent.ModifierFlags([.control, .command]).rawValue)
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -46,12 +107,27 @@ enum Prefs {
             localBaseURL: defaultLocalBaseURL,
             localModel: defaultLocalModel,
             claudeModel: defaultClaudeModel,
+            searchEngine: SearchEngine.google.rawValue,
+            hotkeyEnabled: true,
+            hotkeyKeyCode: defaultHotkeyKeyCode,
+            hotkeyModifiers: defaultHotkeyModifiers,
+            hotkeyDisplay: "P",
+            longPressPaste: true,
+            barSize: "medium",
+            theme: "dark",
+            position: "above",
         ])
     }
 
     static var isEnabled: Bool { UserDefaults.standard.bool(forKey: enabled) }
     static var useCopyFallback: Bool { UserDefaults.standard.bool(forKey: copyFallback) }
+    static var useLongPressPaste: Bool { UserDefaults.standard.bool(forKey: longPressPaste) }
     static var currentTranslateTarget: String { string(translateTarget, default: "fr") }
+    static var barBelow: Bool { string(position, default: "above") == "below" }
+
+    static var excluded: Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: excludedApps) ?? [])
+    }
 
     static var currentProvider: AIProvider {
         AIProvider(rawValue: string(provider, default: "")) ?? .local
@@ -61,8 +137,20 @@ enum Prefs {
     static var currentLocalModel: String { string(localModel, default: defaultLocalModel) }
     static var currentClaudeModel: String { string(claudeModel, default: defaultClaudeModel) }
 
-    private static func string(_ key: String, default fallback: String) -> String {
+    static func string(_ key: String, default fallback: String) -> String {
         let value = UserDefaults.standard.string(forKey: key)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return value.isEmpty ? fallback : value
+    }
+}
+
+/// Langues proposées pour la traduction.
+enum Languages {
+    static let all: [(code: String, name: String)] = [
+        ("fr", "Français"), ("en", "Anglais"), ("ar", "Arabe"), ("es", "Espagnol"),
+        ("de", "Allemand"), ("it", "Italien"), ("pt", "Portugais"), ("zh", "Chinois"),
+    ]
+
+    static func name(_ code: String) -> String {
+        all.first { $0.code == code }?.name ?? code
     }
 }

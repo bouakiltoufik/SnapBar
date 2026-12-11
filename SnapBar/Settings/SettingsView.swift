@@ -1,5 +1,6 @@
 import ServiceManagement
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     let state: AppState
@@ -8,13 +9,14 @@ struct SettingsView: View {
         TabView {
             GeneralSettings(state: state)
                 .tabItem { Label("Général", systemImage: "gearshape") }
+            ActionsSettings()
+                .tabItem { Label("Actions", systemImage: "square.grid.2x2") }
             AISettings()
                 .tabItem { Label("IA", systemImage: "sparkles") }
             AboutView()
                 .tabItem { Label("À propos", systemImage: "info.circle") }
         }
-        .frame(width: 500)
-        .fixedSize(horizontal: false, vertical: true)
+        .frame(width: 560, height: 640)
     }
 }
 
@@ -24,6 +26,13 @@ struct GeneralSettings: View {
     let state: AppState
     @AppStorage(Prefs.enabled) private var enabled = true
     @AppStorage(Prefs.copyFallback) private var copyFallback = true
+    @AppStorage(Prefs.longPressPaste) private var longPressPaste = true
+    @AppStorage(Prefs.hotkeyEnabled) private var hotkeyEnabled = true
+    @AppStorage(Prefs.barSize) private var barSize = "medium"
+    @AppStorage(Prefs.theme) private var theme = "dark"
+    @AppStorage(Prefs.position) private var position = "above"
+    @AppStorage(Prefs.searchEngine) private var searchEngine = SearchEngine.google.rawValue
+    @AppStorage(Prefs.customSearchURL) private var customSearchURL = ""
     @AppStorage(Prefs.translateTarget) private var translateTarget = "fr"
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
 
@@ -37,11 +46,63 @@ struct GeneralSettings: View {
                 Toggle("Afficher la barre quand je sélectionne du texte", isOn: $enabled)
                 Toggle("Lancer SnapBar au démarrage du Mac", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, newValue in setLaunchAtLogin(newValue) }
+                Toggle(isOn: $longPressPaste) {
+                    Text("Appui long pour coller")
+                    Text("Maintiens le clic ½ seconde dans un champ de texte : la barre propose « Coller ».")
+                }
                 Toggle(isOn: $copyFallback) {
                     Text("Mode compatibilité")
-                    Text("Utilise ⌘C pour lire la sélection dans les apps qui ne la partagent pas (navigateurs, apps web…).")
+                    Text("Utilise ⌘C pour lire la sélection dans les apps qui ne la partagent pas (navigateurs…).")
                 }
             }
+
+            Section {
+                Toggle("Raccourci clavier", isOn: $hotkeyEnabled)
+                    .onChange(of: hotkeyEnabled) { HotkeyManager.shared.reload() }
+                if hotkeyEnabled {
+                    LabeledContent("Combinaison") { ShortcutRecorder() }
+                }
+            } header: {
+                Text("Clavier")
+            } footer: {
+                Text("Le raccourci affiche la barre pour ta sélection. Ensuite : ← → pour choisir, ↩ pour valider, "
+                    + "esc pour fermer. Maintiens ⌘ pendant une sélection à la souris pour ne pas afficher la barre.")
+            }
+
+            Section("Apparence") {
+                Picker("Taille", selection: $barSize) {
+                    Text("Petite").tag("small")
+                    Text("Normale").tag("medium")
+                    Text("Grande").tag("large")
+                }
+                .pickerStyle(.segmented)
+                Picker("Thème", selection: $theme) {
+                    Text("Sombre").tag("dark")
+                    Text("Clair").tag("light")
+                    Text("Automatique").tag("auto")
+                }
+                .pickerStyle(.segmented)
+                Picker("Position", selection: $position) {
+                    Text("Au-dessus du texte").tag("above")
+                    Text("En dessous").tag("below")
+                }
+                .pickerStyle(.segmented)
+            }
+
+            Section("Recherche et traduction") {
+                Picker("Moteur de recherche", selection: $searchEngine) {
+                    ForEach(SearchEngine.allCases) { Text($0.title).tag($0.rawValue) }
+                }
+                if searchEngine == SearchEngine.custom.rawValue {
+                    TextField("Adresse (*** = texte)", text: $customSearchURL,
+                              prompt: Text("https://exemple.com/search?q=***"))
+                }
+                Picker("Traduire vers", selection: $translateTarget) {
+                    ForEach(Languages.all, id: \.code) { Text($0.name).tag($0.code) }
+                }
+            }
+
+            ExcludedAppsSection()
 
             Section("Permission") {
                 HStack {
@@ -55,7 +116,8 @@ struct GeneralSettings: View {
                                 .foregroundStyle(.secondary)
                         }
                     } icon: {
-                        Image(systemName: state.accessibilityGranted ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
+                        Image(systemName: state.accessibilityGranted
+                            ? "checkmark.shield.fill" : "exclamationmark.shield.fill")
                             .foregroundStyle(state.accessibilityGranted ? .green : .orange)
                     }
                     Spacer()
@@ -64,24 +126,13 @@ struct GeneralSettings: View {
                     }
                 }
             }
-
-            Section("Traduction") {
-                Picker("Traduire vers", selection: $translateTarget) {
-                    Text("Français").tag("fr")
-                    Text("Anglais").tag("en")
-                    Text("Arabe").tag("ar")
-                    Text("Espagnol").tag("es")
-                    Text("Allemand").tag("de")
-                    Text("Italien").tag("it")
-                }
-            }
         }
         .formStyle(.grouped)
     }
 
-    private func setLaunchAtLogin(_ on: Bool) {
+    private func setLaunchAtLogin(_ isOn: Bool) {
         do {
-            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+            if isOn { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
         } catch {
             launchAtLogin = SMAppService.mainApp.status == .enabled
         }
@@ -115,160 +166,131 @@ struct HeaderCard: View {
     }
 }
 
-// MARK: - IA
+// MARK: - Raccourci clavier
 
-struct AISettings: View {
-    @AppStorage(Prefs.provider) private var provider = AIProvider.local.rawValue
-    @AppStorage(Prefs.localBaseURL) private var localBaseURL = Prefs.defaultLocalBaseURL
-    @AppStorage(Prefs.localModel) private var localModel = Prefs.defaultLocalModel
-    @AppStorage(Prefs.claudeModel) private var claudeModel = Prefs.defaultClaudeModel
-
-    @State private var testState: TestState = .idle
-
-    enum TestState: Equatable {
-        case idle, running, success(String), failure(String)
-    }
-
-    private var selectedProvider: AIProvider { AIProvider(rawValue: provider) ?? .local }
+/// Bouton qui enregistre une combinaison de touches.
+struct ShortcutRecorder: View {
+    @AppStorage(Prefs.hotkeyModifiers) private var modifiers = Prefs.defaultHotkeyModifiers
+    @AppStorage(Prefs.hotkeyKeyCode) private var keyCode = Prefs.defaultHotkeyKeyCode
+    @AppStorage(Prefs.hotkeyDisplay) private var display = "P"
+    @State private var recording = false
+    @State private var monitor: Any?
 
     var body: some View {
-        Form {
-            Section {
-                Picker("Moteur", selection: $provider) {
-                    ForEach(AIProvider.allCases) { Text($0.title).tag($0.rawValue) }
-                }
-                .pickerStyle(.segmented)
-            } footer: {
-                Text(selectedProvider == .local
-                    ? "Ton modèle tourne sur ce Mac : gratuit et privé, rien ne sort de ta machine."
-                    : "Le texte est envoyé à l'API Claude d'Anthropic (payant à l'usage).")
-            }
+        Button {
+            recording ? stop() : start()
+        } label: {
+            Text(recording ? "Tape ta combinaison…" : HotkeyManager.label(modifiers: modifiers, key: display))
+                .font(.system(.body, design: .rounded).weight(.semibold))
+                .frame(minWidth: 140)
+        }
+        .help("Clique puis tape la combinaison (avec ⌘, ⌥ ou ⌃). Esc pour annuler.")
+        .onDisappear { stop() }
+    }
 
-            if selectedProvider == .local {
-                Section("Serveur local (compatible OpenAI)") {
-                    TextField("Adresse", text: $localBaseURL, prompt: Text(Prefs.defaultLocalBaseURL))
-                    TextField("Modèle", text: $localModel, prompt: Text(Prefs.defaultLocalModel))
-                    APIKeyField(provider: .local, placeholder: "Facultative")
-                }
-            } else {
-                Section("Claude") {
-                    APIKeyField(provider: .claude, placeholder: "sk-ant-…")
-                    TextField("Modèle", text: $claudeModel, prompt: Text(Prefs.defaultClaudeModel))
-                    Link("Créer une clé API sur console.anthropic.com",
-                         destination: URL(string: "https://console.anthropic.com/settings/keys")!)
-                        .font(.callout)
-                }
+    private func start() {
+        recording = true
+        HotkeyManager.shared.unregister()
+        monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            if Int(event.keyCode) == 53 { // esc
+                stop()
+                return nil
             }
+            let flags = event.modifierFlags.intersection([.command, .option, .control, .shift])
+            guard !flags.isDisjoint(with: [.command, .option, .control]) else {
+                NSSound.beep()
+                return nil
+            }
+            keyCode = Int(event.keyCode)
+            modifiers = Int(flags.rawValue)
+            display = HotkeyManager.keyName(for: event)
+            stop()
+            return nil
+        }
+    }
 
-            Section {
-                HStack {
+    private func stop() {
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = nil
+        recording = false
+        HotkeyManager.shared.reload()
+    }
+}
+
+// MARK: - Apps exclues
+
+struct ExcludedAppsSection: View {
+    @State private var apps: [String] = UserDefaults.standard.stringArray(forKey: Prefs.excludedApps) ?? []
+
+    var body: some View {
+        Section {
+            if apps.isEmpty {
+                Text("Aucune app exclue.").foregroundStyle(.secondary)
+            }
+            ForEach(apps, id: \.self) { bundleID in
+                HStack(spacing: 10) {
+                    Image(nsImage: Self.icon(for: bundleID))
+                        .resizable()
+                        .frame(width: 20, height: 20)
+                    Text(Self.name(for: bundleID))
+                    Spacer()
                     Button {
-                        runTest()
+                        update(apps.filter { $0 != bundleID })
                     } label: {
-                        Label("Tester la connexion", systemImage: "bolt.horizontal.circle")
+                        Image(systemName: "minus.circle.fill").foregroundStyle(.secondary)
                     }
-                    .disabled(testState == .running)
-                    Spacer()
-                    testStatus
+                    .buttonStyle(.borderless)
+                    .help("Retirer")
                 }
             }
-        }
-        .formStyle(.grouped)
-        .onChange(of: provider) { testState = .idle }
-    }
-
-    @ViewBuilder private var testStatus: some View {
-        switch testState {
-        case .idle:
-            EmptyView()
-        case .running:
-            ProgressView().controlSize(.small)
-        case let .success(reply):
-            Label("Ça marche : « \(reply) »", systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.green)
-                .lineLimit(1)
-        case let .failure(message):
-            Label(message, systemImage: "xmark.octagon.fill")
-                .foregroundStyle(.red)
-                .lineLimit(3)
-                .font(.callout)
-        }
-    }
-
-    private func runTest() {
-        testState = .running
-        Task {
-            do {
-                let reply = try await AIClient.run(
-                    instruction: "Corrige les fautes d'orthographe.",
-                    text: "Bonjour, sa marche bien"
-                )
-                testState = .success(String(reply.prefix(40)))
-            } catch {
-                testState = .failure(error.localizedDescription)
-            }
-        }
-    }
-}
-
-/// Champ de clé API enregistrée dans le trousseau.
-struct APIKeyField: View {
-    let provider: AIProvider
-    let placeholder: String
-
-    @State private var draft = ""
-    @State private var hasKey = false
-
-    var body: some View {
-        LabeledContent("Clé API") {
-            if hasKey {
-                HStack {
-                    Label("Enregistrée dans le trousseau", systemImage: "lock.fill")
-                        .foregroundStyle(.secondary)
-                    Spacer()
-                    Button("Supprimer", role: .destructive) {
-                        Keychain.delete(account: provider.keychainAccount)
-                        hasKey = false
-                    }
+            Menu("Ajouter une app…") {
+                ForEach(runningApps, id: \.self) { bundleID in
+                    Button(Self.name(for: bundleID)) { update(apps + [bundleID]) }
                 }
-            } else {
-                HStack {
-                    SecureField("", text: $draft, prompt: Text(placeholder))
-                        .textFieldStyle(.roundedBorder)
-                    Button("Enregistrer") {
-                        let value = draft.trimmingCharacters(in: .whitespacesAndNewlines)
-                        guard !value.isEmpty else { return }
-                        hasKey = Keychain.save(value, account: provider.keychainAccount)
-                        draft = ""
-                    }
-                    .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty)
-                }
+                Divider()
+                Button("Choisir dans le dossier Applications…") { pickApp() }
             }
+            .fixedSize()
+        } header: {
+            Text("Apps exclues")
+        } footer: {
+            Text("La barre n'apparaît pas automatiquement dans ces apps (le raccourci clavier fonctionne toujours).")
         }
-        .onAppear { hasKey = Keychain.read(account: provider.keychainAccount) != nil }
-    }
-}
-
-// MARK: - À propos
-
-struct AboutView: View {
-    private var version: String {
-        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
     }
 
-    var body: some View {
-        VStack(spacing: 12) {
-            Image(nsImage: NSApp.applicationIconImage)
-                .resizable()
-                .frame(width: 84, height: 84)
-            Text("SnapBar").font(.title.weight(.semibold))
-            Text("Version \(version)").foregroundStyle(.secondary)
-            Text("Sélectionne du texte dans n'importe quelle app :\ncopier, chercher, traduire, corriger avec l'IA.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-                .font(.callout)
+    private var runningApps: [String] {
+        let own = Bundle.main.bundleIdentifier
+        let ids = NSWorkspace.shared.runningApplications
+            .filter { $0.activationPolicy == .regular }
+            .compactMap(\.bundleIdentifier)
+            .filter { $0 != own && !apps.contains($0) }
+        return Array(Set(ids)).sorted { Self.name(for: $0) < Self.name(for: $1) }
+    }
+
+    private func update(_ newValue: [String]) {
+        apps = newValue
+        UserDefaults.standard.set(newValue, forKey: Prefs.excludedApps)
+    }
+
+    private func pickApp() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.application]
+        panel.directoryURL = URL(fileURLWithPath: "/Applications")
+        panel.allowsMultipleSelection = true
+        guard panel.runModal() == .OK else { return }
+        let ids = panel.urls.compactMap { Bundle(url: $0)?.bundleIdentifier }.filter { !apps.contains($0) }
+        update(apps + ids)
+    }
+
+    static func name(for bundleID: String) -> String {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return bundleID }
+        return FileManager.default.displayName(atPath: url.path).replacingOccurrences(of: ".app", with: "")
+    }
+
+    static func icon(for bundleID: String) -> NSImage {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else {
+            return NSImage(systemSymbolName: "app", accessibilityDescription: nil) ?? NSImage()
         }
-        .frame(maxWidth: .infinity)
-        .padding(28)
+        return NSWorkspace.shared.icon(forFile: url.path)
     }
 }

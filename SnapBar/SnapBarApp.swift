@@ -64,7 +64,7 @@ extension AppState {
     /// Debug : `open SnapBar.app --args -SnapBarSnapshots /un/dossier` exporte chaque écran en PNG.
     private func exportSnapshots(to dir: URL) {
         Task {
-            for mode in ["actions", "ai", "loading", "result", "error", "message"] {
+            for mode in ["actions", "keyboard", "ai", "loading", "result", "error", "message", "light"] {
                 showDemo(mode)
                 try? await Task.sleep(for: .milliseconds(700))
                 panel.snapshot(to: dir.appendingPathComponent("bar-\(mode).png"))
@@ -75,9 +75,13 @@ extension AppState {
 
     private func showDemo(_ demo: String) {
         let frame = NSScreen.main?.frame ?? .zero
-        let sample = Selection(text: "Bonjour, je suis aller au marcher hier avec mes amis.", isEditable: true)
-        panel.show(sample, near: NSPoint(x: frame.midX, y: frame.midY))
-        let header = BarHeader(title: AIAction.correct.title, icon: AIAction.correct.icon, tint: AIAction.correct.tint)
+        let anchor = NSRect(x: frame.midX, y: frame.midY, width: 0, height: 20)
+        let sample = Selection(text: "Bonjour, je suis aller au marcher hier avec mes amis.", editability: .yes)
+        if demo == "light" { UserDefaults.standard.set("light", forKey: Prefs.theme) }
+        panel.show(sample, anchor: anchor, keyboard: demo == "keyboard")
+        if demo == "light" { UserDefaults.standard.removeObject(forKey: Prefs.theme) }
+        let correct = AIItem.builtIns[0]
+        let header = BarHeader(title: correct.title, icon: correct.icon, tint: correct.color)
         switch demo {
         case "ai": panel.model.setMode(.ai)
         case "loading": panel.model.setMode(.loading(header))

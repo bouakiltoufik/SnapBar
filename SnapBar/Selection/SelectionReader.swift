@@ -1,11 +1,20 @@
 import AppKit
 import ApplicationServices
 
+/// Peut-on écrire là où se trouve la sélection ?
+enum Editability {
+    case yes, no, unknown
+}
+
 /// Le texte sélectionné et ce qu'on sait de son emplacement.
 struct Selection {
     let text: String
-    /// Vrai si le texte est dans un champ modifiable (on peut le remplacer / coller).
-    let isEditable: Bool
+    let editability: Editability
+
+    /// Vrai seulement si on est sûr que le champ est modifiable.
+    var isEditable: Bool { editability == .yes }
+    /// Faux seulement si on est sûr que ce n'est pas modifiable (ex. une page web).
+    var mayBeEditable: Bool { editability != .no }
 }
 
 /// Lit le texte sélectionné dans l'app au premier plan.
@@ -18,12 +27,12 @@ enum SelectionReader {
               let text = value as? String,
               !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         else { return nil }
-        return Selection(text: text, isEditable: isEditable(element))
+        return Selection(text: text, editability: editability(of: element))
     }
 
-    /// Vrai si l'élément ciblé accepte la modification de son texte sélectionné.
-    static func focusedElementIsEditable() -> Bool {
-        focusedElement().map(isEditable) ?? false
+    /// État modifiable de l'élément qui a le focus.
+    static func focusedEditability() -> Editability {
+        focusedElement().map(editability) ?? .unknown
     }
 
     /// 2e méthode (secours) : simule ⌘C, lit le presse-papiers puis le restaure.
@@ -48,6 +57,28 @@ enum SelectionReader {
         return text
     }
 
+    /// Rectangle de la sélection à l'écran (coordonnées Cocoa), si l'app le fournit.
+    static func selectionBounds() -> NSRect? {
+        guard let element = focusedElement() else { return nil }
+        var range: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXSelectedTextRangeAttribute as CFString, &range) == .success,
+              let range
+        else { return nil }
+        var bounds: CFTypeRef?
+        guard AXUIElementCopyParameterizedAttributeValue(
+                  element, kAXBoundsForRangeParameterizedAttribute as CFString, range, &bounds
+              ) == .success,
+              let bounds, CFGetTypeID(bounds) == AXValueGetTypeID()
+        else { return nil }
+
+        var rect = CGRect.zero
+        // swiftlint:disable:next force_cast
+        guard AXValueGetValue(bounds as! AXValue, .cgRect, &rect), rect.height > 0 else { return nil }
+        // L'accessibilité compte depuis le haut de l'écran principal, Cocoa depuis le bas.
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        return NSRect(x: rect.minX, y: primaryHeight - rect.maxY, width: rect.width, height: rect.height)
+    }
+
     private static func focusedElement() -> AXUIElement? {
         let system = AXUIElementCreateSystemWide()
         var value: CFTypeRef?
@@ -58,10 +89,10 @@ enum SelectionReader {
         return (value as! AXUIElement) // type vérifié juste au-dessus
     }
 
-    private static func isEditable(_ element: AXUIElement) -> Bool {
+    private static func editability(of element: AXUIElement) -> Editability {
         var settable: DarwinBoolean = false
         guard AXUIElementIsAttributeSettable(element, kAXSelectedTextAttribute as CFString, &settable) == .success
-        else { return false }
-        return settable.boolValue
+        else { return .unknown }
+        return settable.boolValue ? .yes : .no
     }
 }

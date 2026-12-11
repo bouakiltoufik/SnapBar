@@ -1,10 +1,17 @@
-# Aligné sur SwiftFormat (qui ajoute les virgules finales).
+# Aligné sur SwiftFormat (virgules finales, accolades des conditions multi-lignes).
 disabled_rules:
   - trailing_comma
+  - opening_brace
 line_length:
   warning: 130
   error: 200
 identifier_name:
   min_length: 1
+cyclomatic_complexity:
+  ignores_case_statements: true
+file_length:
+  warning: 500
+type_body_length:
+  warning: 350
 excluded:
   - build

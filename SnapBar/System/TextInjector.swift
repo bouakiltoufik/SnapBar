@@ -8,12 +8,14 @@ enum TextInjector {
     static var ignoreEventsUntil = Date.distantPast
 
     private enum Key: CGKeyCode {
-        case x = 7, c = 8, v = 9
+        case x = 7, c = 8, v = 9, delete = 51
     }
 
     static func copy() { press(.c) }
     static func cut() { press(.x) }
     static func paste() { press(.v) }
+    /// Efface la sélection (touche ⌫).
+    static func deleteBackward() { press(.delete, flags: []) }
 
     /// Remplace la sélection courante par `text` (via un collage), puis restaure le presse-papiers.
     static func replaceSelection(with text: String) {
@@ -32,13 +34,13 @@ enum TextInjector {
         }
     }
 
-    private static func press(_ key: Key) {
+    private static func press(_ key: Key, flags: CGEventFlags = .maskCommand) {
         ignoreEventsUntil = Date().addingTimeInterval(0.4)
         let source = CGEventSource(stateID: .combinedSessionState)
         let down = CGEvent(keyboardEventSource: source, virtualKey: key.rawValue, keyDown: true)
         let up = CGEvent(keyboardEventSource: source, virtualKey: key.rawValue, keyDown: false)
-        down?.flags = .maskCommand
-        up?.flags = .maskCommand
+        down?.flags = flags
+        up?.flags = flags
         down?.post(tap: .cghidEventTap)
         up?.post(tap: .cghidEventTap)
     }

@@ -1,9 +1,13 @@
 import AppKit
 import SwiftUI
 
-/// Fenêtre flottante qui ne vole jamais le focus : l'app où tu as sélectionné le texte reste active,
+/// Fenêtre flottante qui ne vole pas le focus : l'app où tu as sélectionné le texte reste active,
 /// ce qui permet ensuite de coller / remplacer directement dedans.
+/// Appelée par le raccourci clavier, elle prend le clavier le temps de choisir une action.
 final class SnapPanel: NSPanel {
+    var allowsKey = false
+    var keyHandler: ((NSEvent) -> Bool)?
+
     init() {
         super.init(
             contentRect: NSRect(x: 0, y: 0, width: 10, height: 10),
@@ -23,8 +27,13 @@ final class SnapPanel: NSPanel {
         animationBehavior = .none
     }
 
-    override var canBecomeKey: Bool { false }
+    override var canBecomeKey: Bool { allowsKey }
     override var canBecomeMain: Bool { false }
+
+    override func sendEvent(_ event: NSEvent) {
+        if event.type == .keyDown, let keyHandler, keyHandler(event) { return }
+        super.sendEvent(event)
+    }
 }
 
 /// Vue SwiftUI qui réagit dès le premier clic, même si SnapBar n'est pas l'app active.
@@ -36,7 +45,7 @@ final class FirstClickHostingView<Content: View>: NSHostingView<Content> {
 final class PanelController {
     let model = BarModel()
     private let panel = SnapPanel()
-    private var anchor: NSPoint = .zero
+    private var anchor: NSRect = .zero
     private var hosting: FirstClickHostingView<AnyView>!
     private var appObserver: NSObjectProtocol?
 
@@ -48,7 +57,10 @@ final class PanelController {
         hosting.sizingOptions = []
         panel.contentView = hosting
 
-        model.requestHide = { [weak self] in self?.hide() }
+        model.hideAnimated = { [weak self] in self?.hide() }
+        model.hideNow = { [weak self] in self?.hideNow() }
+        model.releaseKeyboard = { [weak self] in self?.releaseKeyboard() }
+        panel.keyHandler = { [weak self] event in self?.handleKey(event) ?? false }
 
         // Masque la barre si l'utilisateur change d'app.
         appObserver = NSWorkspace.shared.notificationCenter.addObserver(
@@ -62,31 +74,54 @@ final class PanelController {
         }
     }
 
-    var isVisible: Bool { panel.isVisible }
+    var visibleFrame: NSRect? { panel.isVisible && panel.alphaValue > 0 ? panel.frame : nil }
 
-    func show(_ selection: Selection, near point: NSPoint) {
-        model.reset(with: selection)
-        anchor = point
+    /// Vrai si on peut masquer la barre quand la souris s'éloigne.
+    var canHideOnMouseAway: Bool {
+        guard !model.keyboardActive else { return false }
+        switch model.mode {
+        case .actions, .ai, .message: return true
+        default: return false
+        }
+    }
+
+    /// Affiche la barre. Retourne faux s'il n'y a aucune action à proposer.
+    @discardableResult
+    func show(_ selection: Selection, anchor: NSRect, keyboard: Bool) -> Bool {
+        model.reset(with: selection, keyboard: keyboard)
+        guard !model.barItems.isEmpty else {
+            hideNow()
+            return false
+        }
+        self.anchor = anchor
+        applyAppearance()
 
         hosting.layoutSubtreeIfNeeded()
-        let size = hosting.fittingSize
-        let target = frame(for: size)
+        let target = frame(for: hosting.fittingSize)
 
-        // Petite animation d'apparition : fondu + léger glissement vers le haut.
+        // Petite animation d'apparition : fondu + léger glissement.
         panel.alphaValue = 0
-        panel.setFrame(target.offsetBy(dx: 0, dy: -6), display: true)
+        panel.setFrame(target.offsetBy(dx: 0, dy: Prefs.barBelow ? 6 : -6), display: true)
+        panel.allowsKey = keyboard
         panel.orderFrontRegardless()
+        if keyboard { panel.makeKey() }
         NSAnimationContext.runAnimationGroup { context in
             context.duration = 0.16
             context.timingFunction = CAMediaTimingFunction(name: .easeOut)
             panel.animator().alphaValue = 1
             panel.animator().setFrame(target, display: true)
         }
+        return true
     }
 
     func hide() {
         model.cancel()
         guard panel.isVisible else { return }
+        // Si la barre a le clavier, on le rend tout de suite à l'app.
+        if panel.isKeyWindow || panel.allowsKey {
+            hideNow()
+            return
+        }
         NSAnimationContext.runAnimationGroup { context in
             context.duration = 0.1
             panel.animator().alphaValue = 0
@@ -98,7 +133,47 @@ final class PanelController {
         }
     }
 
-    /// Debug : enregistre l'apparence actuelle de la barre en PNG (le flou est remplacé par un fond sombre).
+    /// Masque sans animation (avant de simuler une touche dans l'app).
+    func hideNow() {
+        model.cancel()
+        panel.allowsKey = false
+        panel.alphaValue = 0
+        panel.orderOut(nil)
+    }
+
+    /// Rend le clavier à l'app cible en gardant la barre visible.
+    private func releaseKeyboard() {
+        guard panel.isKeyWindow || panel.allowsKey else { return }
+        panel.allowsKey = false
+        panel.orderOut(nil)
+        panel.orderFrontRegardless()
+        model.keyboardIndex = nil
+    }
+
+    /// Touches au clavier : navigation dans la barre ; toute autre touche ferme la barre
+    /// et est renvoyée à l'app (comme si la barre n'avait pas été là).
+    private func handleKey(_ event: NSEvent) -> Bool {
+        if model.handleKey(event) { return true }
+        let replay = event.cgEvent?.copy()
+        hideNow()
+        Task {
+            try? await Task.sleep(for: .milliseconds(80))
+            TextInjector.ignoreEventsUntil = Date().addingTimeInterval(0.2)
+            replay?.post(tap: .cghidEventTap)
+        }
+        return true
+    }
+
+    /// Thème clair / sombre / automatique.
+    private func applyAppearance() {
+        switch Prefs.string(Prefs.theme, default: "dark") {
+        case "light": panel.appearance = NSAppearance(named: .aqua)
+        case "dark": panel.appearance = NSAppearance(named: .darkAqua)
+        default: panel.appearance = nil
+        }
+    }
+
+    /// Debug : enregistre l'apparence actuelle de la barre en PNG (le flou est remplacé par un fond uni).
     func snapshot(to url: URL) {
         hosting.layoutSubtreeIfNeeded()
         let bounds = hosting.bounds
@@ -106,7 +181,8 @@ final class PanelController {
         hosting.cacheDisplay(in: bounds, to: rep)
         let image = NSImage(size: NSSize(width: bounds.width + 40, height: bounds.height + 40))
         image.lockFocus()
-        NSColor(white: 0.18, alpha: 1).setFill()
+        let dark = panel.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+        NSColor(white: dark ? 0.18 : 0.86, alpha: 1).setFill()
         NSRect(origin: .zero, size: image.size).fill()
         rep.draw(in: NSRect(x: 20, y: 20, width: bounds.width, height: bounds.height))
         image.unlockFocus()
@@ -124,17 +200,22 @@ final class PanelController {
         panel.setFrame(frame(for: size), display: true)
     }
 
-    /// Centre la barre au-dessus du point de sélection, sans dépasser de l'écran.
+    /// Place la barre au-dessus (ou en dessous) de la sélection, sans dépasser de l'écran.
     private func frame(for size: CGSize) -> NSRect {
-        let screen = NSScreen.screens.first { NSMouseInRect(anchor, $0.frame, false) } ?? NSScreen.main
+        let center = NSPoint(x: anchor.midX, y: anchor.midY)
+        let screen = NSScreen.screens.first { NSMouseInRect(center, $0.frame, false) } ?? NSScreen.main
         let visible = screen?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
         let margin: CGFloat = 8
+        let gap: CGFloat = 8
 
-        var x = anchor.x - size.width / 2
-        var y = anchor.y + 14
-        if y + size.height > visible.maxY - margin {
-            y = anchor.y - size.height - 24 // pas de place au-dessus : en dessous
-        }
+        let above = anchor.maxY + gap
+        let below = anchor.minY - size.height - gap
+        var y = Prefs.barBelow ? below : above
+        // Pas de place du côté choisi : on passe de l'autre côté.
+        if !Prefs.barBelow, y + size.height > visible.maxY - margin { y = below }
+        if Prefs.barBelow, y < visible.minY + margin { y = above }
+
+        var x = anchor.midX - size.width / 2
         x = min(max(x, visible.minX + margin), visible.maxX - size.width - margin)
         y = min(max(y, visible.minY + margin), visible.maxY - size.height - margin)
         return NSRect(x: x.rounded(), y: y.rounded(), width: size.width, height: size.height)

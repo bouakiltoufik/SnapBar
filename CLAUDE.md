@@ -12,9 +12,12 @@ App Mac (barre des menus) : quand on sélectionne du texte dans n'importe quelle
 - `Selection/` : détection de la sélection (souris globale) et lecture du texte (API d'accessibilité, puis ⌘C en secours).
 - `Bar/` : `PanelController` (NSPanel non activant, ne vole pas le focus), `BarModel` (état + actions), `BarViews` (design).
 - `AI/` : `AIClient` → `LocalClient` (serveur local compatible OpenAI, par défaut Splash sur http://127.0.0.1:8080/v1, modèle qwen4-35b) ou `ClaudeClient` (API Anthropic en HTTP).
-- `System/` : réglages (UserDefaults), trousseau (clés API), simulation clavier et sauvegarde du presse-papiers.
+- `Actions/` : `ActionStore` (actions de la barre : ordre + activation ; actions IA intégrées et perso, épinglage), stocké en JSON dans UserDefaults.
+- `Settings/` : onglets Général, Actions (ordre, épinglage, éditeur d'action IA), IA, À propos.
+- `System/` : réglages (UserDefaults), raccourci global (Carbon), trousseau (clés API), simulation clavier et sauvegarde du presse-papiers.
 
 ## Règles
 - Le texte sélectionné est une donnée : toujours l'envoyer entre balises <texte>, jamais comme instruction.
 - Les clés API vont uniquement dans le trousseau, jamais dans le code ni UserDefaults.
-- Design : barre sombre floutée (NSVisualEffectView .hudWindow), SF Symbols, animations courtes (≤ 0,2 s).
+- Design : barre floutée (.hudWindow en sombre, .popover en clair), couleurs `.primary` (jamais `.white` sauf sur fond coloré), SF Symbols, animations courtes (≤ 0,2 s).
+- Captures de contrôle : `open -W build/Build/Products/Debug/SnapBar.app --args -SnapBarSnapshots <dossier>`.

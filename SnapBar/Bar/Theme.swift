@@ -14,22 +14,40 @@ enum Theme {
         colors: [Color(red: 0.49, green: 0.36, blue: 1.0), Color(red: 0.85, green: 0.35, blue: 0.75)],
         startPoint: .leading, endPoint: .trailing
     )
+
+    /// Échelle selon le réglage « Taille ».
+    static func scale(for size: String) -> CGFloat {
+        switch size {
+        case "small": 0.88
+        case "large": 1.15
+        default: 1
+        }
+    }
 }
 
-/// Fond flouté natif macOS (comme les HUD système), avec coins arrondis.
+extension EnvironmentValues {
+    /// Facteur de taille de la barre (petite / normale / grande).
+    @Entry var barScale: CGFloat = 1
+}
+
+/// Fond flouté natif macOS, avec coins arrondis : HUD en sombre, popover en clair.
 struct VisualEffectBackground: NSViewRepresentable {
     var cornerRadius: CGFloat
 
-    func makeNSView(context _: Context) -> NSVisualEffectView {
+    func makeNSView(context: Context) -> NSVisualEffectView {
         let view = NSVisualEffectView()
-        view.material = .hudWindow
         view.blendingMode = .behindWindow
         view.state = .active // reste flouté même si SnapBar n'est pas l'app active
-        view.maskImage = Self.mask(radius: cornerRadius)
+        update(view, dark: context.environment.colorScheme == .dark)
         return view
     }
 
-    func updateNSView(_ view: NSVisualEffectView, context _: Context) {
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {
+        update(view, dark: context.environment.colorScheme == .dark)
+    }
+
+    private func update(_ view: NSVisualEffectView, dark: Bool) {
+        view.material = dark ? .hudWindow : .popover
         view.maskImage = Self.mask(radius: cornerRadius)
     }
 
